@@ -1,0 +1,248 @@
+/* Styles for /profile/:userId, /me, and /me/edit. Uses tokens from tokens.css. */
+
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 820px;
+}
+
+/* ---------- Header ---------- */
+.profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+.profile-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 220px;
+}
+.profile-hero__name {
+  font-size: var(--text-2xl);
+}
+.profile-hero__pronouns {
+  font-size: var(--text-md);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.profile-hero__headline {
+  font-size: var(--text-lg);
+}
+.profile-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.profile-hero__actions {
+  margin-top: var(--space-2);
+}
+
+.profile-preview-banner {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Contact buttons (each with a one-line description, IR8) ---------- */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.contact-actions__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 240px;
+}
+.contact-actions__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Sections ---------- */
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.profile-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.profile-section__title {
+  font-size: var(--text-lg);
+}
+/* "Saved" sits between the title and the Edit button. */
+.profile-section__status {
+  margin-right: auto;
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.profile-subheading {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.profile-bio {
+  white-space: pre-line;
+}
+
+.profile-details {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.profile-details__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--space-3);
+}
+.profile-details dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.profile-details dd {
+  margin: 0;
+}
+
+.work-history {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.work-history__item {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-border);
+}
+.work-history__title {
+  font-weight: 600;
+}
+
+.profile-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.profile-links__label {
+  display: inline-block;
+  min-width: 80px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Edit forms ---------- */
+.section-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.section-form__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.work-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.work-entry__legend {
+  padding: 0 var(--space-1);
+  font-weight: 600;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.radio-group__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.radio-group__option input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--color-brand);
+}
+.radio-group__option label {
+  display: flex;
+  flex-direction: column;
+}
+.radio-group__label {
+  font-weight: 600;
+}
+.radio-group__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Confirmation dialog ---------- */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 0.45);
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(420px, 100%);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.dialog__title {
+  font-size: var(--text-lg);
+}
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .profile-details__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

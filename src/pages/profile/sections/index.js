@@ -1,0 +1,236 @@
+// The sections of a profile, and everything each one needs:
+//
+//   id, title      – "Edit <title>" is the section's edit button (F-E6)
+//   roles          – which kinds of user have this section
+//   isPublic       – shown on other people's view of the profile (/profile/:id)
+//   View, Fields   – read-only view and edit form (views.jsx, fields.jsx)
+//   pick(user)     – the editable values, as form-friendly strings/arrays (the draft)
+//   validate(d)    – { field: message } for anything wrong (F-E9)
+//   toPatch(d, u)  – the changes to send to updateUser()
+//
+// To add a section: write a View and Fields component, then add an entry here.
+
+import { ROLES } from '../../../constants'
+import { workHistoryKey } from '../profileFormat'
+import {
+  CareerGoalsFields,
+  CurrentRoleFields,
+  EducationFields,
+  LinksFields,
+  NetworkingFields,
+  PersonalInfoFields,
+  SkillsFields,
+  WorkHistorySectionFields,
+} from './fields'
+import * as v from './validation'
+import {
+  CareerGoalsView,
+  CurrentRoleView,
+  EducationView,
+  LinksView,
+  NetworkingView,
+  PersonalInfoView,
+  SkillsView,
+  WorkHistoryView,
+} from './views'
+
+const { STUDENT, ALUMNI } = ROLES
+const str = (value) => (value === null || value === undefined ? '' : String(value))
+const trimmed = (value) => str(value).trim()
+
+export const SECTIONS = [
+  {
+    id: 'personal',
+    title: 'Personal Info',
+    publicTitle: 'About',
+    roles: [STUDENT, ALUMNI],
+    isPublic: true,
+    View: PersonalInfoView,
+    Fields: PersonalInfoFields,
+    pick: (u) => ({
+      firstName: str(u.firstName),
+      lastName: str(u.lastName),
+      pronouns: str(u.pronouns),
+      location: str(u.location),
+      bio: str(u.bio),
+    }),
+    validate: (d) =>
+      v.compactErrors({
+        firstName: v.required(d.firstName, 'First name'),
+        lastName: v.required(d.lastName, 'Last name'),
+      }),
+    toPatch: (d, u) => ({
+      firstName: trimmed(d.firstName),
+      lastName: trimmed(d.lastName),
+      pronouns: trimmed(d.pronouns),
+      bio: trimmed(d.bio),
+      ...(u.role === ALUMNI && { location: trimmed(d.location) }),
+    }),
+  },
+  {
+    id: 'education',
+    title: 'Education',
+    roles: [STUDENT, ALUMNI],
+    isPublic: true,
+    View: EducationView,
+    Fields: EducationFields,
+    pick: (u) => ({
+      major: str(u.major),
+      minor: str(u.minor),
+      secondMajor: str(u.secondMajor),
+      gradYear: str(u.gradYear),
+    }),
+    validate: (d) =>
+      v.compactErrors({
+        major: v.required(d.major, 'Major'),
+        gradYear: v.gradYear(d.gradYear),
+      }),
+    toPatch: (d, u) => ({
+      major: d.major,
+      gradYear: Number(trimmed(d.gradYear)),
+      ...(u.role === ALUMNI ? { secondMajor: d.secondMajor || '' } : { minor: d.minor || '' }),
+    }),
+  },
+  {
+    id: 'currentRole',
+    title: 'Current Role',
+    roles: [ALUMNI],
+    isPublic: false, // already shown in the profile header
+    View: CurrentRoleView,
+    Fields: CurrentRoleFields,
+    pick: (u) => ({ currentTitle: str(u.currentTitle), currentCompany: str(u.currentCompany) }),
+    validate: (d) =>
+      v.compactErrors({
+        currentTitle: v.required(d.currentTitle, 'Job title'),
+        currentCompany: v.required(d.currentCompany, 'Company'),
+      }),
+    toPatch: (d) => ({
+      currentTitle: trimmed(d.currentTitle),
+      currentCompany: trimmed(d.currentCompany),
+    }),
+  },
+  {
+    id: 'workHistory',
+    title: 'Work History',
+    roles: [STUDENT, ALUMNI],
+    isPublic: true,
+    View: WorkHistoryView,
+    Fields: WorkHistorySectionFields,
+    pick: (u) => ({
+      entries: (u[workHistoryKey(u.role)] ?? []).map((job) => ({
+        company: str(job.company),
+        title: str(job.title),
+        startDate: str(job.startDate),
+        endDate: str(job.endDate),
+        description: str(job.description),
+      })),
+    }),
+    validate: (d) => {
+      const errors = {}
+      d.entries.forEach((job, i) => {
+        errors[`entries.${i}.title`] = v.required(job.title, 'Job title')
+        errors[`entries.${i}.company`] = v.required(job.company, 'Company')
+        errors[`entries.${i}.endDate`] = v.dateOrder(job.startDate, job.endDate)
+      })
+      return v.compactErrors(errors)
+    },
+    toPatch: (d, u) => ({
+      [workHistoryKey(u.role)]: d.entries.map((job) => ({
+        company: trimmed(job.company),
+        title: trimmed(job.title),
+        startDate: job.startDate || null,
+        endDate: job.endDate || null,
+        ...(u.role === STUDENT && { description: trimmed(job.description) }),
+      })),
+    }),
+  },
+  {
+    id: 'careerGoals',
+    title: 'Career Goals',
+    roles: [STUDENT],
+    isPublic: true,
+    View: CareerGoalsView,
+    Fields: CareerGoalsFields,
+    pick: (u) => ({
+      targetCompanies: [...(u.targetCompanies ?? [])],
+      targetRoles: [...(u.targetRoles ?? [])],
+    }),
+    validate: () => ({}),
+    toPatch: (d) => ({ targetCompanies: d.targetCompanies, targetRoles: d.targetRoles }),
+  },
+  {
+    id: 'skills',
+    title: 'Skills',
+    roles: [STUDENT, ALUMNI],
+    isPublic: true,
+    View: SkillsView,
+    Fields: SkillsFields,
+    pick: (u) => ({ skills: [...(u.skills ?? [])] }),
+    validate: () => ({}),
+    toPatch: (d) => ({ skills: d.skills }),
+  },
+  {
+    id: 'networking',
+    title: 'Networking Preferences',
+    roles: [ALUMNI],
+    isPublic: false, // status shows as a badge in the header; visibility is private
+    View: NetworkingView,
+    Fields: NetworkingFields,
+    pick: (u) => ({
+      networkingStatus: str(u.networkingStatus),
+      profileVisibleToStudents: u.profileVisibleToStudents !== false,
+    }),
+    validate: (d) =>
+      v.compactErrors({
+        networkingStatus: d.networkingStatus ? '' : 'Choose a networking status',
+      }),
+    toPatch: (d) => ({
+      networkingStatus: d.networkingStatus,
+      profileVisibleToStudents: d.profileVisibleToStudents,
+    }),
+  },
+  {
+    id: 'links',
+    title: 'Links',
+    studentTitle: 'Resume & Links',
+    roles: [STUDENT, ALUMNI],
+    isPublic: true,
+    View: LinksView,
+    Fields: LinksFields,
+    pick: (u) => ({
+      linkedin: str(u.links?.linkedin),
+      github: str(u.links?.github),
+      website: str(u.links?.website),
+      resume: u.resume ?? null,
+      resumeProblem: '',
+    }),
+    validate: (d) =>
+      v.compactErrors({
+        linkedin: v.url(d.linkedin),
+        github: v.url(d.github),
+        website: v.url(d.website),
+        resume: d.resumeProblem,
+      }),
+    toPatch: (d, u) => ({
+      links: {
+        ...u.links,
+        linkedin: trimmed(d.linkedin),
+        github: trimmed(d.github),
+        ...(u.role === ALUMNI && { website: trimmed(d.website) }),
+      },
+      ...(u.role === STUDENT && { resume: d.resume }),
+    }),
+  },
+]
+
+/** The sections for this user. `publicOnly` for other people's view of the profile. */
+export function sectionsFor(user, { publicOnly = false } = {}) {
+  return SECTIONS.filter((s) => s.roles.includes(user.role) && (!publicOnly || s.isPublic))
+}
+
+/** The heading to show for a section, which can depend on role and view. */
+export function sectionTitle(section, user, { publicView = false } = {}) {
+  if (publicView && section.publicTitle) return section.publicTitle
+  if (user.role === STUDENT && section.studentTitle) return section.studentTitle
+  return section.title
+}
