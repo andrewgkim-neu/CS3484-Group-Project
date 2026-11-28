@@ -31,7 +31,9 @@
   --color-focus: #1d5fa8;
 
   /* Type */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -56,6 +58,11 @@
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-md: 0 4px 14px rgb(0 0 0 / 0.08);
+
+  /* Motion. Keep it quick: ~100–200 ms reads as instant feedback (IR5). */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --container-width: 1120px;
   --nav-height: 64px;
