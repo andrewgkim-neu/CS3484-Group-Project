@@ -159,3 +159,24 @@ a {
 .skip-link:focus {
   top: var(--space-2);
 }
+
+/* Logged in: content sits to the right of the fixed side nav (NavBar.css). */
+.app-shell--sidenav {
+  padding-left: var(--sidenav-width);
+}
+.app-shell--sidenav .skip-link:focus {
+  left: calc(var(--sidenav-width) + var(--space-2));
+}
+@media (max-width: 767px) {
+  /* Phones: the side nav is a bottom tab bar instead. */
+  .app-shell--sidenav {
+    padding-left: 0;
+    padding-bottom: var(--tabbar-height);
+  }
+  .app-shell--sidenav .skip-link:focus {
+    left: var(--space-2);
+  }
+  .app-shell--sidenav .dev-toolbar {
+    bottom: calc(var(--tabbar-height) + var(--space-3));
+  }
+}

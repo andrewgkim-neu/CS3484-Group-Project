@@ -4,6 +4,7 @@
 export { default as Avatar } from './Avatar/Avatar'
 export { default as Button } from './Button/Button'
 export { default as Card } from './Card/Card'
+export { default as Icon } from './Icon/Icon'
 export { Spinner, EmptyState, ErrorMessage } from './Feedback/Feedback'
 export * from './Form'
 export { default as PageHeader } from './PageHeader/PageHeader'

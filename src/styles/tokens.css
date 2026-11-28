@@ -66,4 +66,6 @@
 
   --container-width: 1120px;
   --nav-height: 64px;
+  --sidenav-width: 96px; /* logged-in side nav (NavBar.css) */
+  --tabbar-height: 64px; /* the side nav as a bottom tab bar on phones */
 }

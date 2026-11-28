@@ -51,6 +51,7 @@ describe('F-E6–F-E7 My profile', () => {
     await waitFor(() => expect(screen.getByLabelText(/First name/)).toHaveFocus())
   })
 
+  // F-E7 (Profile menu → View/Edit Profile) is tested in tests/routing/routing.test.jsx.
   it.todo('F-E7: Edit Profile Here in Settings opens /me (Settings page not built yet)')
 })
 

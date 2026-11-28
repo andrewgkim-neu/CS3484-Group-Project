@@ -75,29 +75,61 @@ describe('route guards', () => {
 
 describe('nav bar', () => {
   const nav = () => screen.getByRole('navigation', { name: 'Main' })
+  // Look the nav up fresh on each try: right after render the session is still
+  // loading (logged-out top bar), then the side nav replaces it.
+  const findInNav = (role, options) => waitFor(() => within(nav()).getByRole(role, options))
 
   it('shows Log in / Sign up when logged out', async () => {
     renderApp('/')
-    expect(await within(nav()).findByRole('link', { name: 'Sign up' })).toBeInTheDocument()
+    expect(await findInNav('link', { name: 'Sign up' })).toBeInTheDocument()
   })
 
   it('IR9: shows student links for a student', async () => {
     renderApp('/home', { as: 's1' })
-    expect(await within(nav()).findByRole('link', { name: 'Find alumni' })).toBeInTheDocument()
+    expect(await findInNav('link', { name: 'Find alumni' })).toBeInTheDocument()
     expect(within(nav()).queryByRole('link', { name: 'New post' })).not.toBeInTheDocument()
   })
 
   it('IR9: shows alumni links for an alum', async () => {
     renderApp('/home', { as: 'a1' })
-    expect(await within(nav()).findByRole('link', { name: 'New post' })).toBeInTheDocument()
+    expect(await findInNav('link', { name: 'New post' })).toBeInTheDocument()
     expect(within(nav()).queryByRole('link', { name: 'Find alumni' })).not.toBeInTheDocument()
   })
 
-  it('F-A9: logs out and returns to the landing page', async () => {
+  it('F-A9: Sign out in the Profile menu logs out and returns to the landing page', async () => {
     renderApp('/home', { as: 's1' })
-    await userEvent.click(await within(nav()).findByRole('button', { name: 'Log out' }))
+    await userEvent.click(await findInNav('button', { name: /profile menu/ }))
+    await userEvent.click(within(nav()).getByRole('button', { name: 'Sign out' }))
     await expectPath('/')
     expect(localStorage.getItem('hc:session')).toBeNull()
+  })
+
+  it('F-E7: the Profile menu has View/Edit Profile, which opens /me', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const profileButton = await findInNav('button', { name: /profile menu/ })
+    expect(profileButton).toHaveAttribute('aria-expanded', 'false')
+    await user.click(profileButton)
+    expect(profileButton).toHaveAttribute('aria-expanded', 'true')
+    await user.click(within(nav()).getByRole('link', { name: 'View/Edit Profile' }))
+    await expectPath('/me')
+    // The menu closes after navigating
+    expect(within(nav()).queryByRole('link', { name: 'View/Edit Profile' })).toBeNull()
+  })
+
+  it('IR11: Esc closes the Profile menu and returns focus to its button', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const profileButton = await findInNav('button', { name: /profile menu/ })
+    await user.click(profileButton)
+    await user.keyboard('{Escape}')
+    expect(within(nav()).queryByRole('button', { name: 'Sign out' })).toBeNull()
+    expect(profileButton).toHaveFocus()
+  })
+
+  it('IR9: the side nav marks the current page', async () => {
+    renderApp('/search', { as: 's1' })
+    expect(await findInNav('link', { name: 'Find alumni' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('has a skip link to the main content', async () => {
