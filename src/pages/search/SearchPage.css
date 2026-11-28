@@ -1,0 +1,42 @@
+/* Filters on the left, results on the right; stacked on narrow screens (IR1). */
+.search-layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .search-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .search-filters {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+.search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.search-results__count {
+  font-size: var(--text-lg);
+}
+
+.search-results__list {
+  list-style: none;
+  padding: 0;
+}
