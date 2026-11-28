@@ -1,23 +1,112 @@
-import { useParams } from 'react-router'
-import { Placeholder } from '../../components'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { getUser } from '../../api'
+import { Button, EmptyState, ErrorMessage, Spinner } from '../../components'
+import { ROLES } from '../../constants'
+import { useSession } from '../../context/SessionContext'
+import { useApi } from '../../hooks/useApi'
+import { paths } from '../../routes'
+import ContactActions from './components/ContactActions'
+import ProfileHero from './components/ProfileHero'
+import ProfileSection from './components/ProfileSection'
+import { isVisibleToStudents } from './profileFormat'
+import { sectionsFor, sectionTitle } from './sections'
+import './Profile.css'
 
-/** /profile/:userId */
+/**
+ * /profile/:userId: someone else's profile.
+ *
+ *   F-E1 student viewing an alum: details + Send Message (no Schedule button)
+ *   F-E2 Send Message → /chat/:userId (handoff to Christina's chat page)
+ *   F-E3 alum viewing a student: Send Message + Schedule Coffee Chat → /schedule/:userId
+ *   F-E4 alum hid their profile from students → "private" message
+ *   F-E5 unknown id → "We couldn't find that profile"
+ *
+ * Opening your own id redirects to /me, unless it's the preview link from /me.
+ */
 export default function ProfilePage() {
   const { userId } = useParams()
+  const { user: viewer } = useSession()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const isPreview = userId === viewer.id && Boolean(location.state?.preview)
+
+  const {
+    data: profile,
+    loading,
+    error,
+    reload,
+  } = useApi(() => getUser(userId), [userId], { live: true })
+
+  if (userId === viewer.id && !isPreview) return <Navigate to={paths.myProfile} replace />
+
+  // Back returns to wherever you came from (e.g. search results with their
+  // filters, F-D8). If this page was opened directly, offer a sensible link.
+  const canGoBack = location.key !== 'default'
+  const fallback =
+    viewer.role === ROLES.STUDENT
+      ? { to: paths.search, label: 'Search alumni' }
+      : { to: paths.home, label: 'Go home' }
+  const backButton = canGoBack ? (
+    <Button variant="ghost" size="sm" onClick={() => navigate(-1)}>
+      ← Back
+    </Button>
+  ) : (
+    <Button variant="ghost" size="sm" to={fallback.to}>
+      ← {fallback.label}
+    </Button>
+  )
+
+  if (loading) return <Spinner label="Loading profile…" />
+
+  const notFound = error?.status === 404 || (profile && !profile.onboarded)
+  if (notFound) {
+    return (
+      <EmptyState
+        title="We couldn’t find that profile"
+        action={<Button to={fallback.to}>{fallback.label}</Button>}
+      >
+        The link may be wrong, or the account may no longer exist.
+      </EmptyState>
+    )
+  }
+  if (error) return <ErrorMessage error={error} onRetry={reload} />
+
+  const hiddenFromViewer =
+    viewer.role === ROLES.STUDENT && profile.role === ROLES.ALUMNI && !isVisibleToStudents(profile)
+  if (hiddenFromViewer) {
+    return (
+      <div className="stack">
+        <div>{backButton}</div>
+        <EmptyState
+          title="This alum has made their profile private"
+          action={<Button to={paths.search}>Find other alumni</Button>}
+        >
+          You can still connect with other alumni in your field.
+        </EmptyState>
+      </div>
+    )
+  }
+
   return (
-    <Placeholder
-      title="Profile"
-      owner="Lok Ye"
-      todo={[
-        'Load the user with getUser(userId)',
-        'Show their profile details',
-        'Send Message button (with a one-line description) → paths.chat(userId)',
-        'Schedule Coffee Chat button (alum viewing a student only) → paths.schedule(userId)',
-      ]}
-    >
-      <p className="text-muted">
-        URL param <code>userId</code> = <code>{userId}</code>
-      </p>
-    </Placeholder>
+    <div className="profile-page">
+      <div>{backButton}</div>
+      {isPreview && (
+        <p className="profile-preview-banner" role="status">
+          Preview: this is how other people see your profile.
+        </p>
+      )}
+      <ProfileHero
+        user={profile}
+        actions={isPreview ? null : <ContactActions viewer={viewer} profile={profile} />}
+      />
+      {sectionsFor(profile, { publicOnly: true }).map((section) => (
+        <ProfileSection
+          key={section.id}
+          title={sectionTitle(section, profile, { publicView: true })}
+        >
+          <section.View user={profile} isOwn={false} />
+        </ProfileSection>
+      ))}
+    </div>
   )
 }
