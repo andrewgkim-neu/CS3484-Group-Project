@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  activeFilterCount,
   EMPTY_FILTERS,
   hasActiveFilters,
   readFilters,
@@ -71,6 +72,13 @@ describe('F-D1–F-D5 search filters → API arguments', () => {
     expect(hasActiveFilters(EMPTY_FILTERS)).toBe(false)
     expect(hasActiveFilters({ ...EMPTY_FILTERS, q: '   ' })).toBe(false)
     expect(hasActiveFilters({ ...EMPTY_FILTERS, status: 'open_to_chat' })).toBe(true)
+  })
+
+  it('counts active filters for the mobile Filters button', () => {
+    expect(activeFilterCount(EMPTY_FILTERS)).toBe(0)
+    expect(activeFilterCount({ ...EMPTY_FILTERS, q: 'x', major: 'Physics', combined: true })).toBe(
+      2,
+    )
   })
 
   it('F-D5: labels the result count', () => {

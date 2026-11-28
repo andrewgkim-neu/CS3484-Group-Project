@@ -1,32 +1,54 @@
-import { Avatar, Card, StatusBadge, Tag } from '../../../components'
+import { Avatar, StatusBadge, Tag } from '../../../components'
 import { ROLES } from '../../../constants'
-import { fullName, userHeadline } from '../../../utils/format'
+import { fullName } from '../../../utils/format'
 
 /**
- * Top of a profile: photo, name (the page's single <h1>), pronouns, headline,
- * location, and badges. `actions` go underneath (contact buttons, etc.).
+ * Header of My Profile (Final Prototype, "Jordan Mitchell" / "Lok Ye Young"):
+ * photo, name (the page's single <h1>), email, and a row of chips: class year,
+ * major(s), current role, and networking status.
  */
-export default function ProfileHero({ user, actions, children }) {
+export default function ProfileHero({ user, children }) {
   const isAlum = user.role === ROLES.ALUMNI
   return (
-    <Card as="header" padding="lg" className="profile-hero">
+    <header className="profile-hero">
       <Avatar user={user} size="lg" />
       <div className="profile-hero__body">
         <h1 className="profile-hero__name">
           {fullName(user)}
           {user.pronouns && <span className="profile-hero__pronouns"> ({user.pronouns})</span>}
         </h1>
-        {userHeadline(user) && <p className="profile-hero__headline">{userHeadline(user)}</p>}
-        {isAlum && user.location && <p className="text-sm text-muted">{user.location}</p>}
-        <div className="profile-hero__tags">
-          {isAlum && <StatusBadge status={user.networkingStatus} />}
-          {user.major && <Tag variant="major">{user.major}</Tag>}
-          {isAlum && user.secondMajor && <Tag variant="major">{user.secondMajor}</Tag>}
-          {user.gradYear && <Tag tone="neutral">Class of {user.gradYear}</Tag>}
-        </div>
+        <p className="profile-hero__email">{user.email}</p>
+        <ul className="profile-hero__tags" aria-label="Profile highlights">
+          {user.gradYear && (
+            <li>
+              <Tag tone="neutral">Class of {user.gradYear}</Tag>
+            </li>
+          )}
+          {user.major && (
+            <li>
+              <Tag variant="major">{user.major}</Tag>
+            </li>
+          )}
+          {isAlum && user.secondMajor && (
+            <li>
+              <Tag variant="major">{user.secondMajor}</Tag>
+            </li>
+          )}
+          {isAlum && user.currentTitle && (
+            <li>
+              <Tag variant="company">
+                {user.currentTitle} @ {user.currentCompany}
+              </Tag>
+            </li>
+          )}
+          {isAlum && user.networkingStatus && (
+            <li>
+              <StatusBadge status={user.networkingStatus} />
+            </li>
+          )}
+        </ul>
         {children}
-        {actions && <div className="profile-hero__actions">{actions}</div>}
       </div>
-    </Card>
+    </header>
   )
 }

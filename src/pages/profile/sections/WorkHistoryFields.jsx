@@ -46,9 +46,8 @@ export default function WorkHistoryFields({ value = [], onChange, errors = {}, s
               onChange={(e) => update(index, { startDate: e.target.value })}
             />
             <TextField
-              label="End month"
+              label="End month (empty if current)"
               type="month"
-              hint="Leave empty if you still work here"
               value={entry.endDate ?? ''}
               onChange={(e) => update(index, { endDate: e.target.value })}
               error={err(index, 'endDate')}

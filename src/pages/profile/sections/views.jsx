@@ -33,17 +33,21 @@ function Muted({ children }) {
 }
 
 export function PersonalInfoView({ user, isOwn }) {
+  // On other people's profiles the header already shows pronouns and location,
+  // so "About" is just the bio. On /me, show every field you can edit here.
   return (
     <div className="stack-sm">
       {user.bio ? <p className="profile-bio">{user.bio}</p> : <Muted>No bio yet.</Muted>}
-      <Details
-        rows={[
-          ['Name', isOwn && `${user.firstName} ${user.lastName}`],
-          ['Pronouns', user.pronouns],
-          ['Location', user.location],
-          ['Email', isOwn && user.email],
-        ]}
-      />
+      {isOwn && (
+        <Details
+          rows={[
+            ['Name', `${user.firstName} ${user.lastName}`],
+            ['Pronouns', user.pronouns],
+            ['Location', user.location],
+            ['Email', user.email],
+          ]}
+        />
+      )}
     </div>
   )
 }
@@ -119,23 +123,29 @@ export function SkillsView({ user }) {
   return <TagList items={user.skills} variant="skill" label="Skills" />
 }
 
-export function NetworkingView({ user }) {
+export function NetworkingView({ user, isOwn }) {
   const status = NETWORKING_STATUSES.find((s) => s.value === user.networkingStatus)
   return (
     <div className="stack-sm">
       {status ? (
-        <div className="row">
-          <StatusBadge status={status.value} />
-          <span className="text-sm text-muted">{NETWORKING_DESCRIPTIONS[status.value]}</span>
+        <div className="stack-sm">
+          {!isOwn && <p className="text-sm text-muted">I’m open to:</p>}
+          <div className="row">
+            <StatusBadge status={status.value} />
+            <span className="text-sm text-muted">{NETWORKING_DESCRIPTIONS[status.value]}</span>
+          </div>
         </div>
       ) : (
         <Muted>No networking status set.</Muted>
       )}
-      <p className="text-sm">
-        {isVisibleToStudents(user)
-          ? 'Students can view your profile.'
-          : 'Your profile is hidden from students.'}
-      </p>
+      {/* Who can see the profile is a private setting, only shown on /me. */}
+      {isOwn && (
+        <p className="text-sm">
+          {isVisibleToStudents(user)
+            ? 'Students can view your profile.'
+            : 'Your profile is hidden from students.'}
+        </p>
+      )}
     </div>
   )
 }

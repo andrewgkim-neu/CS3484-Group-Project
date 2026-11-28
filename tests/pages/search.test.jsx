@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { getAlumni } from '../../src/api'
 import { currentPath, renderApp } from '../helpers/renderApp'
+import { chooseOption, dropdown } from '../helpers/dropdown'
 
 /** Wait until the live result count says `text`, e.g. "2 alumni found". */
 const expectCount = (text) => screen.findByRole('heading', { name: text })
@@ -42,7 +43,7 @@ describe('F-D1–F-D5 Alumni search filters', () => {
 
   it('F-D2: the Major filter shows only alumni with that major', async () => {
     const user = await openSearch()
-    await user.selectOptions(screen.getByLabelText('Major'), 'Data Science')
+    await chooseOption(user, 'Major', 'Data Science')
     await expectCount('2 alumni found')
     for (const card of screen.getAllByRole('article')) {
       expect(within(card).getByText('Data Science')).toBeInTheDocument()
@@ -51,9 +52,9 @@ describe('F-D1–F-D5 Alumni search filters', () => {
 
   it('F-D3: Combined major shows only alumni whose degree includes both majors', async () => {
     const user = await openSearch()
-    await user.selectOptions(screen.getByLabelText('Major'), 'Computer Science')
+    await chooseOption(user, 'Major', 'Computer Science')
     await user.click(screen.getByLabelText('Combined major (two majors)'))
-    await user.selectOptions(screen.getByLabelText('Second major'), 'Business Administration')
+    await chooseOption(user, 'Second major', 'Business Administration')
     await expectCount('1 alum found')
     expect(resultNames()).toEqual(['Marcus Johnson'])
   })
@@ -73,7 +74,7 @@ describe('F-D1–F-D5 Alumni search filters', () => {
 
   it('F-D5: filters combine with AND, and the count matches the cards shown', async () => {
     const user = await openSearch()
-    await user.selectOptions(screen.getByLabelText('Major'), 'Computer Science')
+    await chooseOption(user, 'Major', 'Computer Science')
     await user.type(screen.getByLabelText('Company'), 'HubSpot')
     await expectCount('1 alum found')
     expect(resultNames()).toEqual(['Marcus Johnson'])
@@ -102,7 +103,7 @@ describe('F-D6–F-D7 No results and clearing filters', () => {
     const user = await openSearch()
     const total = (await getAlumni()).length
     await user.type(screen.getByLabelText('Keyword'), 'engineer')
-    await user.selectOptions(screen.getByLabelText('Major'), 'Computer Science')
+    await chooseOption(user, 'Major', 'Computer Science')
     await user.type(screen.getByLabelText('Company'), 'Google')
     await expectCount('1 alum found')
 
@@ -110,7 +111,7 @@ describe('F-D6–F-D7 No results and clearing filters', () => {
 
     await expectCount(`${total} alumni found`)
     expect(screen.getByLabelText('Keyword')).toHaveValue('')
-    expect(screen.getByLabelText('Major')).toHaveValue('')
+    expect(dropdown('Major')).toHaveTextContent('Any major')
     expect(screen.getByLabelText('Company')).toHaveValue('')
     expect(screen.getByRole('button', { name: 'Clear filters' })).toBeDisabled()
   })
@@ -128,6 +129,21 @@ describe('F-D6–F-D7 No results and clearing filters', () => {
 })
 
 describe('F-D8–F-D9 Results, links, and the URL', () => {
+  it('IR1: the mobile Filters button toggles the panel and shows how many filters are on', async () => {
+    const user = userEvent.setup()
+    renderApp('/search?major=Computer+Science&company=Google', { as: 's1' })
+    await expectCount('1 alum found')
+    const toggle = screen.getByRole('button', { name: /Filters/ })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveTextContent('2')
+    expect(toggle).toHaveAttribute('aria-controls', screen.getByRole('search').id)
+    await user.click(toggle)
+    expect(screen.getByRole('button', { name: /Hide filters/ })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
   it('F-D9: each card shows name, title and company, major, year, and status', async () => {
     await openSearch()
     const card = screen.getByRole('link', { name: 'Maria Gonzalez' }).closest('article')
@@ -152,7 +168,7 @@ describe('F-D8–F-D9 Results, links, and the URL', () => {
   it('F-D8: filters in the URL are applied when the page opens', async () => {
     renderApp('/search?major=Data+Science&company=Spotify', { as: 's1' })
     await expectCount('1 alum found')
-    expect(screen.getByLabelText('Major')).toHaveValue('Data Science')
+    expect(dropdown('Major')).toHaveTextContent('Data Science')
     expect(screen.getByLabelText('Company')).toHaveValue('Spotify')
   })
 })

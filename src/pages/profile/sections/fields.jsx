@@ -4,14 +4,14 @@
 //   errors   – { [field]: message } from the section's validate()
 //   role     – 'student' | 'alumni'
 //
-// They reuse the shared form inputs (TextField, Select, TagInput, …) so labels,
+// They reuse the shared form inputs (TextField, Dropdown, TagInput, …) so labels,
 // hints, and error messages are wired up for screen readers (IR3, IR6).
 
 import {
   Button,
   Checkbox,
   FileInput,
-  Select,
+  Dropdown,
   TagInput,
   TextArea,
   TextField,
@@ -46,14 +46,14 @@ export function PersonalInfoFields({ draft, onChange, errors, role }) {
         />
         <TextField
           label="Pronouns"
-          hint="Optional, e.g. she/her"
+          placeholder="Optional, e.g. she/her"
           value={draft.pronouns}
           onChange={text(onChange, 'pronouns')}
         />
         {role === ROLES.ALUMNI && (
           <TextField
             label="Location"
-            hint="City, or Remote"
+            placeholder="City, or Remote"
             value={draft.location}
             onChange={text(onChange, 'location')}
           />
@@ -74,31 +74,30 @@ export function EducationFields({ draft, onChange, errors, role }) {
   const otherMajors = MAJORS.filter((m) => m !== draft.major)
   return (
     <div className="form-grid">
-      <Select
+      <Dropdown
         label="Major"
         required
         options={MAJORS}
         placeholder="Choose a major"
         value={draft.major}
-        onChange={text(onChange, 'major')}
+        onChange={(major) => onChange({ major })}
         error={errors.major}
       />
       {isAlum ? (
-        <Select
-          label="Second major"
-          hint="For combined majors"
+        <Dropdown
+          label="Second major (optional)"
           options={otherMajors}
           placeholder="None"
           value={draft.secondMajor}
-          onChange={text(onChange, 'secondMajor')}
+          onChange={(secondMajor) => onChange({ secondMajor })}
         />
       ) : (
-        <Select
+        <Dropdown
           label="Minor"
           options={otherMajors}
           placeholder="None"
           value={draft.minor}
-          onChange={text(onChange, 'minor')}
+          onChange={(minor) => onChange({ minor })}
         />
       )}
       <TextField

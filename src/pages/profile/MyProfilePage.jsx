@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
 import { useSession } from '../../context/SessionContext'
 import { paths } from '../../routes'
-import { Button } from '../../components'
 import ConfirmDialog from './components/ConfirmDialog'
 import ProfileHero from './components/ProfileHero'
 import ProfileSection from './components/ProfileSection'
@@ -44,54 +44,62 @@ export default function MyProfilePage({ initialSectionId }) {
     }
   }, [editor.editingId])
 
-  return (
-    <div className="profile-page">
-      <ProfileHero
-        user={user}
-        actions={
-          <Button variant="ghost" size="sm" to={paths.profile(user.id)} state={{ preview: true }}>
-            See how others view your profile
-          </Button>
-        }
+  function renderSection(section) {
+    const title = sectionTitle(section, user)
+    const isEditing = editor.editingId === section.id
+    return (
+      <ProfileSection
+        key={section.id}
+        id={section.id}
+        title={title}
+        icon={section.icon}
+        // The section being edited hides its own Edit button; the others
+        // are disabled until you save or cancel (one section at a time).
+        onEdit={isEditing ? undefined : () => editor.start(section)}
+        editDisabled={editor.editingId !== null}
+        status={editor.savedId === section.id ? 'Saved' : ''}
       >
-        <p className="text-sm text-muted">
-          This is your profile. Use the Edit buttons to update any section.
+        {isEditing ? (
+          <SectionForm
+            title={title}
+            errors={editor.errors}
+            saving={editor.saving}
+            onSave={editor.save}
+            onCancel={editor.requestCancel}
+          >
+            <section.Fields
+              draft={editor.draft}
+              onChange={editor.change}
+              errors={editor.errors}
+              role={user.role}
+            />
+          </SectionForm>
+        ) : (
+          <section.View user={user} isOwn />
+        )}
+      </ProfileSection>
+    )
+  }
+
+  return (
+    <div className="profile-page profile-page--wide">
+      <ProfileHero user={user}>
+        <p className="profile-hero__note">
+          This is your profile. Use the Edit buttons to update any section.{' '}
+          <Link to={paths.profile(user.id)} state={{ preview: true }}>
+            See how others view your profile
+          </Link>
         </p>
       </ProfileHero>
 
-      {sections.map((section) => {
-        const title = sectionTitle(section, user)
-        const isEditing = editor.editingId === section.id
-        return (
-          <ProfileSection
-            key={section.id}
-            id={section.id}
-            title={title}
-            onEdit={() => editor.start(section)}
-            editDisabled={editor.editingId !== null}
-            status={editor.savedId === section.id ? 'Saved' : ''}
-          >
-            {isEditing ? (
-              <SectionForm
-                title={title}
-                errors={editor.errors}
-                saving={editor.saving}
-                onSave={editor.save}
-                onCancel={editor.requestCancel}
-              >
-                <section.Fields
-                  draft={editor.draft}
-                  onChange={editor.change}
-                  errors={editor.errors}
-                  role={user.role}
-                />
-              </SectionForm>
-            ) : (
-              <section.View user={user} isOwn />
-            )}
-          </ProfileSection>
-        )
-      })}
+      {/* Two columns of cards, as in the Final Prototype; one column on phones. */}
+      <div className="profile-columns">
+        {['left', 'right'].map((column) => (
+          <div key={column} className="profile-columns__column">
+            {sections.filter((s) => s.column === column).map(renderSection)}
+          </div>
+        ))}
+      </div>
 
       <ConfirmDialog
         open={editor.confirmingDiscard}

@@ -3,6 +3,8 @@
 //   id, title      – "Edit <title>" is the section's edit button (F-E6)
 //   roles          – which kinds of user have this section
 //   isPublic       – shown on other people's view of the profile (/profile/:id)
+//   column         – 'left' | 'right' column on My Profile (Final Prototype layout)
+//   icon           – heading icon name from components/icons.jsx
 //   View, Fields   – read-only view and edit form (views.jsx, fields.jsx)
 //   pick(user)     – the editable values, as form-friendly strings/arrays (the draft)
 //   validate(d)    – { field: message } for anything wrong (F-E9)
@@ -41,10 +43,12 @@ const trimmed = (value) => str(value).trim()
 export const SECTIONS = [
   {
     id: 'personal',
+    icon: 'user',
     title: 'Personal Info',
-    publicTitle: 'About',
+    publicTitle: 'About Me',
     roles: [STUDENT, ALUMNI],
     isPublic: true,
+    column: 'left',
     View: PersonalInfoView,
     Fields: PersonalInfoFields,
     pick: (u) => ({
@@ -69,9 +73,12 @@ export const SECTIONS = [
   },
   {
     id: 'education',
+    icon: 'cap',
     title: 'Education',
+    publicTitle: 'Northeastern Details',
     roles: [STUDENT, ALUMNI],
     isPublic: true,
+    column: 'left',
     View: EducationView,
     Fields: EducationFields,
     pick: (u) => ({
@@ -93,9 +100,11 @@ export const SECTIONS = [
   },
   {
     id: 'currentRole',
+    icon: 'badge',
     title: 'Current Role',
     roles: [ALUMNI],
-    isPublic: false, // already shown in the profile header
+    isPublic: false, // already shown in the profile sidebar
+    column: 'right',
     View: CurrentRoleView,
     Fields: CurrentRoleFields,
     pick: (u) => ({ currentTitle: str(u.currentTitle), currentCompany: str(u.currentCompany) }),
@@ -111,9 +120,11 @@ export const SECTIONS = [
   },
   {
     id: 'workHistory',
+    icon: 'briefcase',
     title: 'Work History',
     roles: [STUDENT, ALUMNI],
     isPublic: true,
+    column: 'right',
     View: WorkHistoryView,
     Fields: WorkHistorySectionFields,
     pick: (u) => ({
@@ -146,9 +157,11 @@ export const SECTIONS = [
   },
   {
     id: 'careerGoals',
+    icon: 'target',
     title: 'Career Goals',
     roles: [STUDENT],
     isPublic: true,
+    column: 'left',
     View: CareerGoalsView,
     Fields: CareerGoalsFields,
     pick: (u) => ({
@@ -160,9 +173,11 @@ export const SECTIONS = [
   },
   {
     id: 'skills',
+    icon: 'tools',
     title: 'Skills',
     roles: [STUDENT, ALUMNI],
     isPublic: true,
+    column: 'right',
     View: SkillsView,
     Fields: SkillsFields,
     pick: (u) => ({ skills: [...(u.skills ?? [])] }),
@@ -171,9 +186,11 @@ export const SECTIONS = [
   },
   {
     id: 'networking',
+    icon: 'star',
     title: 'Networking Preferences',
     roles: [ALUMNI],
-    isPublic: false, // status shows as a badge in the header; visibility is private
+    isPublic: true, // others see "I'm open to …"; the visibility setting stays private
+    column: 'left',
     View: NetworkingView,
     Fields: NetworkingFields,
     pick: (u) => ({
@@ -191,10 +208,12 @@ export const SECTIONS = [
   },
   {
     id: 'links',
+    icon: 'link',
     title: 'Links',
     studentTitle: 'Resume & Links',
     roles: [STUDENT, ALUMNI],
     isPublic: true,
+    column: 'right',
     View: LinksView,
     Fields: LinksFields,
     pick: (u) => ({
@@ -225,8 +244,25 @@ export const SECTIONS = [
 
 /** The sections for this user. `publicOnly` for other people's view of the profile. */
 export function sectionsFor(user, { publicOnly = false } = {}) {
-  return SECTIONS.filter((s) => s.roles.includes(user.role) && (!publicOnly || s.isPublic))
+  const sections = SECTIONS.filter(
+    (s) => s.roles.includes(user.role) && (!publicOnly || s.isPublic),
+  )
+  if (!publicOnly) return sections
+  // Other people's view follows the prototype's order: About Me, Work History,
+  // Networking Preferences, Northeastern Details, then the rest.
+  return [...sections].sort((a, b) => publicRank(a) - publicRank(b))
 }
+
+const PUBLIC_ORDER = [
+  'personal',
+  'workHistory',
+  'networking',
+  'education',
+  'careerGoals',
+  'skills',
+  'links',
+]
+const publicRank = (section) => PUBLIC_ORDER.indexOf(section.id)
 
 /** The heading to show for a section, which can depend on role and view. */
 export function sectionTitle(section, user, { publicView = false } = {}) {

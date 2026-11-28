@@ -60,9 +60,14 @@ export function toApiFilters(filters) {
   }
 }
 
+/** How many filters are changing the results (shown on the mobile "Filters" button). */
+export function activeFilterCount(filters) {
+  return Object.values(toApiFilters(filters)).filter(Boolean).length
+}
+
 /** True when any filter would change the results. */
 export function hasActiveFilters(filters) {
-  return Object.values(toApiFilters(filters)).some(Boolean)
+  return activeFilterCount(filters) > 0
 }
 
 /** "1 alum found" / "3 alumni found" */

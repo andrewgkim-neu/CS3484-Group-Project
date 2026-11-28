@@ -90,16 +90,35 @@ describe('F-E6 profile sections', () => {
     ])
   })
 
-  it('keeps private sections off the public profile', () => {
-    const publicIds = sectionsFor(alum, { publicOnly: true }).map((s) => s.id)
-    expect(publicIds).not.toContain('networking')
-    expect(publicIds).not.toContain('currentRole')
+  it('shows other people the prototype’s sections, in the prototype’s order', () => {
+    expect(sectionsFor(alum, { publicOnly: true }).map((s) => s.id)).toEqual([
+      'personal',
+      'workHistory',
+      'networking',
+      'education',
+      'skills',
+      'links',
+    ])
+    // Current Role is already in the sidebar
+    expect(sectionsFor(alum, { publicOnly: true }).map((s) => s.id)).not.toContain('currentRole')
+  })
+
+  it('splits My Profile into the prototype’s two columns', () => {
+    const column = (side) =>
+      sectionsFor(alum)
+        .filter((s) => s.column === side)
+        .map((s) => s.id)
+    expect(column('left')).toEqual(['personal', 'education', 'networking'])
+    expect(column('right')).toEqual(['currentRole', 'workHistory', 'skills', 'links'])
   })
 
   it('titles sections for the viewer', () => {
     expect(sectionTitle(section('links'), student)).toBe('Resume & Links')
     expect(sectionTitle(section('links'), alum)).toBe('Links')
-    expect(sectionTitle(section('personal'), alum, { publicView: true })).toBe('About')
+    expect(sectionTitle(section('personal'), alum, { publicView: true })).toBe('About Me')
+    expect(sectionTitle(section('education'), alum, { publicView: true })).toBe(
+      'Northeastern Details',
+    )
   })
 
   it('F-E8: education saves the graduation year as a number and the right extra major field', () => {

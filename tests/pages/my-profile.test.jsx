@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { getUser } from '../../src/api'
 import { renderApp } from '../helpers/renderApp'
+import { chooseOption, dropdown } from '../helpers/dropdown'
 
 async function openMyProfile(as = 's1', route = '/me') {
   // applyAccept: false lets tests "upload" files the input's accept= would filter out
@@ -190,7 +191,7 @@ describe('F-E10 Cancelling an edit', () => {
   it('F-E10: Cancel with unsaved changes asks "Discard changes?"', async () => {
     const { user } = await openMyProfile('s1')
     await user.click(screen.getByRole('button', { name: 'Edit Education' }))
-    await user.selectOptions(screen.getByLabelText('Minor'), 'Physics')
+    await chooseOption(user, 'Minor', 'Physics')
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
 
     const dialog = screen.getByRole('dialog', { name: 'Discard changes?' })
@@ -199,7 +200,7 @@ describe('F-E10 Cancelling an edit', () => {
     // Keep editing → the edit is still there
     await user.click(within(dialog).getByRole('button', { name: 'Keep editing' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Minor')).toHaveValue('Physics')
+    expect(dropdown('Minor')).toHaveTextContent('Physics')
 
     // Discard → back to the saved value, and nothing was saved
     await user.click(screen.getByRole('button', { name: 'Cancel' }))

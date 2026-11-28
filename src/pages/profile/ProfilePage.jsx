@@ -1,13 +1,13 @@
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { getUser } from '../../api'
-import { Button, EmptyState, ErrorMessage, Spinner } from '../../components'
+import { Button, Card, EmptyState, ErrorMessage, Spinner } from '../../components'
 import { ROLES } from '../../constants'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
 import { paths } from '../../routes'
 import ContactActions from './components/ContactActions'
-import ProfileHero from './components/ProfileHero'
 import ProfileSection from './components/ProfileSection'
+import ProfileSidebar from './components/ProfileSidebar'
 import { isVisibleToStudents } from './profileFormat'
 import { sectionsFor, sectionTitle } from './sections'
 import './Profile.css'
@@ -47,11 +47,11 @@ export default function ProfilePage() {
       ? { to: paths.search, label: 'Search alumni' }
       : { to: paths.home, label: 'Go home' }
   const backButton = canGoBack ? (
-    <Button variant="ghost" size="sm" onClick={() => navigate(-1)}>
+    <Button variant="ghost" size="sm" className="profile-back" onClick={() => navigate(-1)}>
       ← Back
     </Button>
   ) : (
-    <Button variant="ghost" size="sm" to={fallback.to}>
+    <Button variant="ghost" size="sm" className="profile-back" to={fallback.to}>
       ← {fallback.label}
     </Button>
   )
@@ -87,26 +87,34 @@ export default function ProfilePage() {
     )
   }
 
+  // Final Prototype layout: summary sidebar on the left, one panel of
+  // sections on the right (stacked on narrow screens).
   return (
-    <div className="profile-page">
-      <div>{backButton}</div>
+    <div className="profile-page profile-page--wide">
+      {backButton}
       {isPreview && (
         <p className="profile-preview-banner" role="status">
           Preview: this is how other people see your profile.
         </p>
       )}
-      <ProfileHero
-        user={profile}
-        actions={isPreview ? null : <ContactActions viewer={viewer} profile={profile} />}
-      />
-      {sectionsFor(profile, { publicOnly: true }).map((section) => (
-        <ProfileSection
-          key={section.id}
-          title={sectionTitle(section, profile, { publicView: true })}
-        >
-          <section.View user={profile} isOwn={false} />
-        </ProfileSection>
-      ))}
+      <div className="profile-layout">
+        <ProfileSidebar
+          user={profile}
+          actions={isPreview ? null : <ContactActions viewer={viewer} profile={profile} />}
+        />
+        <Card padding="none" className="profile-panel">
+          {sectionsFor(profile, { publicOnly: true }).map((section) => (
+            <ProfileSection
+              key={section.id}
+              variant="flat"
+              icon={section.icon}
+              title={sectionTitle(section, profile, { publicView: true })}
+            >
+              <section.View user={profile} isOwn={false} />
+            </ProfileSection>
+          ))}
+        </Card>
+      </div>
     </div>
   )
 }

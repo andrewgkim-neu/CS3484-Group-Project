@@ -1,10 +1,11 @@
+import { useState } from 'react'
 import { searchAlumni } from '../../api'
-import { PageHeader } from '../../components'
+import { Button, PageHeader } from '../../components'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
 import SearchFilters from './SearchFilters'
 import SearchResults from './SearchResults'
-import { hasActiveFilters, toApiFilters } from './filterParams'
+import { activeFilterCount, hasActiveFilters, toApiFilters } from './filterParams'
 import { useSearchFilters } from './useSearchFilters'
 import './SearchPage.css'
 
@@ -29,6 +30,12 @@ export default function SearchPage() {
     reload,
   } = useApi(() => searchAlumni(apiFilters), [queryKey], { live: true })
 
+  // On phones the filter panel is collapsed behind a "Filters" button so the
+  // results are visible without scrolling past every field (IR1). On wider
+  // screens the button is hidden and the panel always shows (see SearchPage.css).
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const activeCount = activeFilterCount(filters)
+
   return (
     <>
       <PageHeader
@@ -36,7 +43,19 @@ export default function SearchPage() {
         subtitle="Search Northeastern alumni by major, company, or role, then reach out."
       />
       <div className="search-layout">
+        <Button
+          variant="secondary"
+          className="search-filters-toggle"
+          aria-expanded={filtersOpen}
+          aria-controls="search-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          {filtersOpen ? 'Hide filters' : 'Filters'}
+          {activeCount > 0 && <span className="search-filters-toggle__count">{activeCount}</span>}
+        </Button>
         <SearchFilters
+          id="search-filters"
+          open={filtersOpen}
           filters={filters}
           onChange={setFilter}
           onClear={clearFilters}

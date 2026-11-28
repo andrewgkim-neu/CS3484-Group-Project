@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { updateUser } from '../../src/api'
 import { currentPath, renderApp } from '../helpers/renderApp'
+import { dropdown } from '../helpers/dropdown'
 
 const expectPath = (path) => waitFor(() => expect(currentPath()).toBe(path))
 const findName = (name) => screen.findByRole('heading', { level: 1, name: new RegExp(name) })
@@ -15,9 +16,19 @@ describe('F-E1–F-E2 Student viewing an alum', () => {
     renderApp('/profile/a1', { as: 's1' })
     expect(await findName('Maria Gonzalez')).toBeInTheDocument()
 
-    expect(screen.getByText('Senior Software Engineer at Google')).toBeInTheDocument()
+    const sidebar = screen.getByRole('complementary', { name: 'Profile summary' })
+    expect(within(sidebar).getByText('Google')).toBeInTheDocument()
+    expect(within(sidebar).getByText('Senior Software Engineer')).toBeInTheDocument()
+    expect(within(sidebar).getByText('Cambridge, MA')).toBeInTheDocument()
     expect(screen.getByText('Open to referrals')).toBeInTheDocument()
-    for (const section of ['About', 'Education', 'Work History', 'Skills', 'Links']) {
+    for (const section of [
+      'About Me',
+      'Work History',
+      'Networking Preferences',
+      'Northeastern Details',
+      'Skills',
+      'Links',
+    ]) {
       expect(screen.getByRole('heading', { level: 2, name: section })).toBeInTheDocument()
     }
     expect(screen.getByText(/Wayfair/)).toBeInTheDocument() // past job
@@ -40,10 +51,12 @@ describe('F-E1–F-E2 Student viewing an alum', () => {
     await expectPath('/chat/a1')
   })
 
-  it('does not show private sections (networking settings, current role) to others', async () => {
+  it('does not show private details (who can see the profile, current role card) to others', async () => {
     renderApp('/profile/a1', { as: 's1' })
     await findName('Maria Gonzalez')
-    expect(screen.queryByRole('heading', { name: 'Networking Preferences' })).toBeNull()
+    expect(screen.getByText('I’m open to:')).toBeInTheDocument()
+    expect(screen.queryByText(/Students can view your profile/)).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Current Role' })).toBeNull()
     expect(screen.queryByRole('button', { name: /^Edit/ })).toBeNull()
   })
 })
@@ -137,7 +150,7 @@ describe('F-D8 Back to search results', () => {
 
     await screen.findByRole('heading', { name: '2 alumni found' })
     expect(currentPath()).toBe('/search')
-    expect(screen.getByLabelText('Major')).toHaveValue('Data Science')
+    expect(dropdown('Major')).toHaveTextContent('Data Science')
   })
 
   it('a profile opened directly offers a link to Search instead of Back', async () => {
