@@ -58,6 +58,33 @@ describe('searchAlumni', () => {
     expect(ids(results)).toEqual(['a8'])
   })
 
+  it('F-D2: the major filter also matches an alum’s second major', async () => {
+    // Marcus (a8) is Computer Science + Business Administration
+    expect(ids(await searchAlumni({ major: 'Business Administration' }))).toEqual([
+      'a2',
+      'a6',
+      'a8',
+    ])
+  })
+
+  it('F-D3: a combined-major search only returns alumni with both majors', async () => {
+    const results = await searchAlumni({
+      major: 'Computer Science',
+      secondMajor: 'Business Administration',
+    })
+    expect(ids(results)).toEqual(['a8'])
+    // Order of the two majors doesn't matter
+    expect(
+      ids(
+        await searchAlumni({ major: 'Business Administration', secondMajor: 'Computer Science' }),
+      ),
+    ).toEqual(['a8'])
+  })
+
+  it('F-D3: a second major on its own is ignored', async () => {
+    expect(ids(await searchAlumni({ secondMajor: 'Mathematics' }))).toEqual(ids(await getAlumni()))
+  })
+
   it('F-D6: returns an empty list when nothing matches', async () => {
     expect(await searchAlumni({ company: 'No Such Company' })).toEqual([])
   })

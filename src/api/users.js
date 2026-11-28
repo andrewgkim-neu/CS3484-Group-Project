@@ -32,17 +32,21 @@ export async function getStudents() {
 /**
  * Search alumni. Every filter is optional; empty filters are ignored.
  * (Lok Ye owns the search UI and may change this filtering.)
- * @param {{ query?: string, major?: string, company?: string, role?: string, networkingStatus?: string }} filters
- *   query   – free text matched against name, title, company, bio, skills
- *   company – matches current company or any past company
- *   role    – matches current title or any past title
+ * @param {{ query?: string, major?: string, secondMajor?: string, company?: string, role?: string, networkingStatus?: string }} filters
+ *   query       – free text matched against name, title, company, majors, bio, skills
+ *   major       – matches the alum's major or second major (F-D2)
+ *   secondMajor – with `major`, only alumni whose degree includes BOTH majors (F-D3)
+ *   company     – matches current company or any past company
+ *   role        – matches current title or any past title
  */
 export async function searchAlumni(filters = {}) {
   await delay()
-  const { query, major, company, role, networkingStatus } = filters
+  const { query, major, secondMajor, company, role, networkingStatus } = filters
+  const majorsOf = (u) => [u.major, u.secondMajor].filter(Boolean)
   return db()
     .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded)
-    .filter((u) => !major || u.major === major)
+    .filter((u) => !major || majorsOf(u).includes(major))
+    .filter((u) => !major || !secondMajor || majorsOf(u).includes(secondMajor))
     .filter((u) => !networkingStatus || u.networkingStatus === networkingStatus)
     .filter(
       (u) =>
@@ -63,6 +67,7 @@ export async function searchAlumni(filters = {}) {
         u.currentTitle,
         u.currentCompany,
         u.major,
+        u.secondMajor,
         u.bio,
         ...(u.skills ?? []),
       ]
