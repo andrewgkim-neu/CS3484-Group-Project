@@ -11,15 +11,16 @@ npm run test:run    # run once (what CI runs)
 
 ## Layout
 
-| Folder        | What's tested                                                                                                             | Status                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `api/`        | The fake API: auth, users/search, posts, conversations/referrals, meetings/availability                                   | Implemented                                           |
-| `components/` | Shared components: Button, form inputs, ProfileCard                                                                       | Implemented                                           |
-| `routing/`    | Route guards (login, verification, onboarding, role checks) and the role-aware nav bar                                    | Implemented                                           |
-| `pages/`      | One file per team member's pages                                                                                          | `it.todo` placeholders, to be filled in by each owner |
-| `e2e/`        | Planned Playwright tests for layout, timing, and cross-browser requirements (IR1, IR5, IR10, CR6)                         | Planned, see `e2e/README.md`                          |
-| `helpers/`    | `renderApp(route, { as })` renders the whole app logged in as any mock user; `renderWithRouter(ui)` for single components |                                                       |
-| `setup.js`    | Runs before every test: resets mock data, logs out, and freezes the clock at `2026-11-19T12:00Z`                          |                                                       |
+| Folder        | What's tested                                                                                                             | Status                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `api/`        | The fake API: auth, users/search, posts, conversations/referrals, meetings/availability                                   | Implemented                                               |
+| `components/` | Shared components: Button, form inputs, ProfileCard                                                                       | Implemented                                               |
+| `routing/`    | Route guards (login, verification, onboarding, role checks) and the role-aware nav bar                                    | Implemented                                               |
+| `pages/`      | Page tests that drive the real app like a user. Search and profiles: `search`, `profile`, `my-profile`                    | Search/profile implemented; others `it.todo` placeholders |
+| `unit/`       | Pure functions with no React (filter ↔ URL helpers, profile validation and formatting)                                    | Implemented                                               |
+| `e2e/`        | Planned Playwright tests for layout, timing, and cross-browser requirements (IR1, IR5, IR10, CR6)                         | Planned, see `e2e/README.md`                              |
+| `helpers/`    | `renderApp(route, { as })` renders the whole app logged in as any mock user; `renderWithRouter(ui)` for single components |                                                           |
+| `setup.js`    | Runs before every test: resets mock data, logs out, and freezes the clock at `2026-11-19T12:00Z`                          |                                                           |
 
 Every test starts from the original JSON seed data, so tests can't affect each other.
 
