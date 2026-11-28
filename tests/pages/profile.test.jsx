@@ -153,10 +153,10 @@ describe('F-D8 Back to search results', () => {
     expect(dropdown('Major')).toHaveTextContent('Data Science')
   })
 
-  it('a profile opened directly offers a link to Search instead of Back', async () => {
+  it('a profile opened directly offers a link Home instead of Back', async () => {
     renderApp('/profile/a1', { as: 's1' })
     await findName('Maria Gonzalez')
-    expect(screen.getByRole('link', { name: '← Search alumni' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/home')
     expect(screen.queryByRole('button', { name: '← Back' })).not.toBeInTheDocument()
   })
 

@@ -194,9 +194,9 @@
   .sidenav__brand {
     display: none;
   }
-  /* Five equal tabs: the four links + Profile. */
+  /* Equal tabs: one per link (--link-count is set in NavBar.jsx) + Profile. */
   .sidenav__links {
-    flex: 4 1 0;
+    flex: var(--link-count, 3) 1 0;
     flex-direction: row;
     gap: 0;
   }

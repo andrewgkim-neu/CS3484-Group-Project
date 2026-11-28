@@ -172,3 +172,29 @@ describe('F-D8–F-D9 Results, links, and the URL', () => {
     expect(screen.getByLabelText('Company')).toHaveValue('Spotify')
   })
 })
+
+describe('F-C5 Search box on Home', () => {
+  it('F-C5: typing in the Home search box and pressing Enter opens filtered results', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    await user.type(
+      await screen.findByRole('searchbox', { name: 'Search alumni' }),
+      'Google{Enter}',
+    )
+    await waitFor(() => expect(currentPath()).toBe('/search'))
+    await expectCount('1 alum found')
+    expect(screen.getByLabelText('Keyword')).toHaveValue('Google')
+  })
+
+  it('an empty search opens every alum', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    await user.click(await screen.findByRole('button', { name: 'Search' }))
+    await expectCount(`${(await getAlumni()).length} alumni found`)
+  })
+
+  it('the results page links back Home', async () => {
+    renderApp('/search', { as: 's1' })
+    expect(await screen.findByRole('link', { name: '← Home' })).toHaveAttribute('href', '/home')
+  })
+})

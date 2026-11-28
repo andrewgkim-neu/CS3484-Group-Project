@@ -108,3 +108,38 @@
     transform: none;
   }
 }
+
+/* ---------- Search box on the Home page (HomeSearchBar.jsx) ---------- */
+.home-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.home-search__label {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.home-search__row {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+}
+.home-search__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  display: flex;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.home-search__input {
+  flex: 1;
+  min-height: 44px;
+  padding-left: calc(var(--space-3) + 26px);
+}
+
+/* "← Home" link, aligned with the page's left edge. */
+.search-back {
+  margin: 0 0 var(--space-2) calc(-1 * var(--space-3));
+}

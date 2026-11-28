@@ -84,16 +84,19 @@ describe('nav bar', () => {
     expect(await findInNav('link', { name: 'Sign up' })).toBeInTheDocument()
   })
 
-  it('IR9: shows student links for a student', async () => {
+  it('IR9: students get Home, Messages, and Calendar (search starts from Home)', async () => {
     renderApp('/home', { as: 's1' })
-    expect(await findInNav('link', { name: 'Find alumni' })).toBeInTheDocument()
+    expect(await findInNav('link', { name: 'Home' })).toBeInTheDocument()
+    expect(within(nav()).getByRole('link', { name: 'Messages' })).toBeInTheDocument()
+    expect(within(nav()).getByRole('link', { name: 'Calendar' })).toBeInTheDocument()
     expect(within(nav()).queryByRole('link', { name: 'New post' })).not.toBeInTheDocument()
+    expect(within(nav()).queryByRole('link', { name: /find alumni|search/i })).toBeNull()
   })
 
   it('IR9: shows alumni links for an alum', async () => {
     renderApp('/home', { as: 'a1' })
     expect(await findInNav('link', { name: 'New post' })).toBeInTheDocument()
-    expect(within(nav()).queryByRole('link', { name: 'Find alumni' })).not.toBeInTheDocument()
+    expect(within(nav()).queryByRole('link', { name: /find alumni|search/i })).toBeNull()
   })
 
   it('F-A9: Sign out in the Profile menu logs out and returns to the landing page', async () => {
@@ -128,8 +131,14 @@ describe('nav bar', () => {
   })
 
   it('IR9: the side nav marks the current page', async () => {
+    renderApp('/calendar', { as: 's1' })
+    expect(await findInNav('link', { name: 'Calendar' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav()).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('IR9: Home stays marked on search results (search is part of Home)', async () => {
     renderApp('/search', { as: 's1' })
-    expect(await findInNav('link', { name: 'Find alumni' })).toHaveAttribute('aria-current', 'page')
+    expect(await findInNav('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('has a skip link to the main content', async () => {

@@ -10,7 +10,7 @@ describe('F-C1–F-C5 Student home', () => {
   it.todo('F-C2: the › arrow shows the next set of recommendations')
   it.todo('F-C3: shows the Open Referrals feed newest first, with company and apply-by date')
   it.todo('F-C4: clicking an alum card opens /profile/:id; Message on a post opens /chat/:authorId')
-  it.todo('F-C5: Enter in the home search bar opens /search?q=… with results filtered')
+  // F-C5 (Home search box → /search?q=…) is implemented and tested in search.test.jsx.
   it.todo('shows an empty state when there are no suggestions')
 })
 

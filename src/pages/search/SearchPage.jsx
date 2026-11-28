@@ -3,6 +3,7 @@ import { searchAlumni } from '../../api'
 import { Button, PageHeader } from '../../components'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
+import { paths } from '../../routes'
 import SearchFilters from './SearchFilters'
 import SearchResults from './SearchResults'
 import { activeFilterCount, hasActiveFilters, toApiFilters } from './filterParams'
@@ -36,11 +37,17 @@ export default function SearchPage() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const activeCount = activeFilterCount(filters)
 
+  // Search starts from the Search box on Home (Diagram 2: Home → Search →
+  // Search Results), so this page links back there instead of having its own
+  // spot in the side nav.
   return (
     <>
+      <Button variant="ghost" size="sm" className="search-back" to={paths.home}>
+        ← Home
+      </Button>
       <PageHeader
-        title="Find alumni"
-        subtitle="Search Northeastern alumni by major, company, or role, then reach out."
+        title="Search alumni"
+        subtitle="Narrow down by major, company, or role, then reach out."
       />
       <div className="search-layout">
         <Button

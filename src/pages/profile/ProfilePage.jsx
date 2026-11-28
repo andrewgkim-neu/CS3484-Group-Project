@@ -40,21 +40,23 @@ export default function ProfilePage() {
   if (userId === viewer.id && !isPreview) return <Navigate to={paths.myProfile} replace />
 
   // Back returns to wherever you came from (e.g. search results with their
-  // filters, F-D8). If this page was opened directly, offer a sensible link.
+  // filters, F-D8). If this page was opened directly, link Home instead.
   const canGoBack = location.key !== 'default'
-  const fallback =
-    viewer.role === ROLES.STUDENT
-      ? { to: paths.search, label: 'Search alumni' }
-      : { to: paths.home, label: 'Go home' }
   const backButton = canGoBack ? (
     <Button variant="ghost" size="sm" className="profile-back" onClick={() => navigate(-1)}>
       ← Back
     </Button>
   ) : (
-    <Button variant="ghost" size="sm" className="profile-back" to={fallback.to}>
-      ← {fallback.label}
+    <Button variant="ghost" size="sm" className="profile-back" to={paths.home}>
+      ← Home
     </Button>
   )
+  // For a missing profile, students are offered Search (F-E5); alumni can't
+  // use Search, so they get Home.
+  const fallback =
+    viewer.role === ROLES.STUDENT
+      ? { to: paths.search, label: 'Search alumni' }
+      : { to: paths.home, label: 'Go home' }
 
   if (loading) return <Spinner label="Loading profile…" />
 
