@@ -19,6 +19,9 @@ export {
   verifyEmail,
   completeOnboarding,
   devLoginAs,
+  resetPassword,
+  changePassword,
+  deleteAccount,
 } from './auth'
 
 export {
@@ -26,11 +29,15 @@ export {
   getAlumni,
   getStudents,
   searchAlumni,
+  searchStudents,
   getSuggestedAlumni,
+  dismissSuggestion,
+  restoreSuggestion,
   updateUser,
+  updateSettings,
 } from './users'
 
-export { getPosts, createPost, deletePost } from './posts'
+export { getPosts, getPost, createPost, deletePost } from './posts'
 
 export {
   getConversations,
@@ -40,13 +47,10 @@ export {
   sendReferralRequest,
   respondToReferral,
   getPendingReferralRequests,
+  sendCoffeeInvite,
+  respondToCoffeeInvite,
+  cancelCoffeeInvite,
+  getPendingCoffeeInvites,
 } from './conversations'
 
-export {
-  getAvailability,
-  addAvailabilitySlot,
-  removeAvailabilitySlot,
-  getMeetings,
-  createMeeting,
-  cancelMeeting,
-} from './meetings'
+export { getMeetings, cancelMeeting } from './meetings'

@@ -3,7 +3,7 @@
   place-items: center;
   flex-shrink: 0;
   border-radius: 50%;
-  color: #fff;
+  color: var(--color-text-inverse);
   font-weight: 700;
   object-fit: cover;
   user-select: none;

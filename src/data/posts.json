@@ -6,6 +6,7 @@
     "title": "Open to giving referrals at Google",
     "body": "I can refer 2–3 students for Summer 2027 SWE internships. Message me with your resume and the role you're targeting.",
     "company": "Google",
+    "applyBy": "2026-12-15",
     "tags": ["Software Engineering", "Internship"],
     "createdAt": "2026-11-17T15:00:00.000Z"
   },
@@ -16,6 +17,7 @@
     "title": "Spotify ML internship referrals",
     "body": "Our ML team is hiring interns. If you have recsys or NLP project experience, reach out.",
     "company": "Spotify",
+    "applyBy": "2026-12-05",
     "tags": ["Machine Learning", "Internship"],
     "createdAt": "2026-11-15T18:30:00.000Z"
   },
@@ -36,6 +38,7 @@
     "title": "Datadog is hiring new grads in Boston",
     "body": "We're opening new-grad SWE roles on my team next month. Happy to do coffee chats beforehand.",
     "company": "Datadog",
+    "applyBy": "2026-12-20",
     "tags": ["Software Engineering", "New Grad"],
     "createdAt": "2026-11-10T16:45:00.000Z"
   },
@@ -48,5 +51,38 @@
     "company": "Boston Dynamics",
     "tags": ["Robotics", "Advice"],
     "createdAt": "2026-11-05T11:00:00.000Z"
+  },
+  {
+    "id": "p6",
+    "authorId": "a9",
+    "type": "referral",
+    "title": "Referrals for Microsoft SWE internships",
+    "body": "I can refer a few students for Summer 2027 Azure internships. Send me your resume and the team you're interested in.",
+    "company": "Microsoft",
+    "applyBy": "2026-12-10",
+    "tags": ["Software Engineering", "Internship"],
+    "createdAt": "2026-11-08T14:00:00.000Z"
+  },
+  {
+    "id": "p7",
+    "authorId": "a11",
+    "type": "hiring",
+    "title": "Apple is hiring iOS co-ops",
+    "body": "Our performance team takes two co-ops each cycle. Happy to answer questions about the interview loop.",
+    "company": "Apple",
+    "applyBy": "2026-12-18",
+    "tags": ["iOS", "Co-op"],
+    "createdAt": "2026-11-06T17:30:00.000Z"
+  },
+  {
+    "id": "p8",
+    "authorId": "a13",
+    "type": "referral",
+    "title": "Tesla hardware co-op referrals",
+    "body": "Mechanical and electrical students: I can refer you for spring hardware co-ops in Austin. Portfolio required.",
+    "company": "Tesla",
+    "applyBy": "2026-12-01",
+    "tags": ["Mechanical Engineering", "Co-op"],
+    "createdAt": "2026-11-03T12:00:00.000Z"
   }
 ]

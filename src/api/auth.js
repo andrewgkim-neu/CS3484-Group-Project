@@ -5,7 +5,9 @@
 // rather than calling these directly, so the nav bar etc. stay in sync.
 
 import { MOCK_VERIFICATION_CODE, NU_EMAIL_DOMAIN, ROLES } from '../constants'
+import { passwordError } from '../utils/password'
 import { ApiError, commit, db, delay, findUser, newId, now, requireUser, toPublicUser } from './db'
+import { assertValidNetworkingStatus } from './users'
 
 const SESSION_KEY = 'hc:session'
 
@@ -71,9 +73,8 @@ export async function signup({ email, password, firstName, lastName, role }) {
   if (!isNortheasternEmail(normalized)) {
     throw new ApiError(`Please use your ${NU_EMAIL_DOMAIN} email address`)
   }
-  if (!password || password.length < 8) {
-    throw new ApiError('Password must be at least 8 characters')
-  }
+  const problem = passwordError(password ?? '')
+  if (problem) throw new ApiError(problem)
   if (![ROLES.STUDENT, ROLES.ALUMNI].includes(role)) {
     throw new ApiError('Choose whether you are a student or an alum')
   }
@@ -138,11 +139,55 @@ export async function verifyEmail(userId, code) {
 export async function completeOnboarding(userId, profile) {
   await delay()
   const user = requireUser(userId)
+  assertValidNetworkingStatus(profile)
   // eslint-disable-next-line no-unused-vars
   const { id, role, email, password, ...safe } = profile ?? {}
   Object.assign(user, safe, { onboarded: true })
   commit()
   return toPublicUser(user)
+}
+
+/**
+ * Reset a forgotten password. A real app would email a reset link; this mock
+ * sets the new password directly (Diagram 1: "Reset Your Password").
+ */
+export async function resetPassword(email, newPassword) {
+  await delay()
+  const user = db().users.find((u) => u.email === normalizeEmail(email))
+  if (!user) throw new ApiError('No account uses that email', 404)
+  const problem = passwordError(newPassword ?? '')
+  if (problem) throw new ApiError(problem)
+  user.password = newPassword
+  commit()
+  return { reset: true }
+}
+
+/** Change the password from Settings; the current password must be right (F-I1). */
+export async function changePassword(userId, currentPassword, newPassword) {
+  await delay()
+  const user = requireUser(userId)
+  if (user.password !== currentPassword) {
+    throw new ApiError('Your current password is incorrect', 401)
+  }
+  const problem = passwordError(newPassword ?? '')
+  if (problem) throw new ApiError(problem)
+  user.password = newPassword
+  commit()
+  return { changed: true }
+}
+
+/** Delete your account and everything only you can see; logs you out (F-I3). */
+export async function deleteAccount(userId) {
+  await delay()
+  const tables = db()
+  requireUser(userId)
+  tables.users = tables.users.filter((u) => u.id !== userId)
+  tables.posts = tables.posts.filter((p) => p.authorId !== userId)
+  tables.conversations = tables.conversations.filter((c) => !c.participantIds.includes(userId))
+  tables.meetings = tables.meetings.filter((m) => m.alumniId !== userId && m.studentId !== userId)
+  setSessionUserId(null)
+  commit()
+  return { deleted: true }
 }
 
 /** DEV ONLY: log in as any user without a password (used by the dev toolbar). */

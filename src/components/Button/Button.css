@@ -11,9 +11,15 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 .btn:disabled {
   cursor: not-allowed;
@@ -42,18 +48,26 @@
 .btn--primary {
   background: var(--color-brand);
   color: var(--color-text-inverse);
+  box-shadow:
+    0 1px 2px rgb(165 13 38 / 0.25),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-brand-hover);
+  box-shadow:
+    0 4px 12px -2px rgb(165 13 38 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
 .btn--secondary {
   background: var(--color-surface);
   border-color: var(--color-border-strong);
   color: var(--color-text);
+  box-shadow: var(--shadow-xs);
 }
 .btn--secondary:hover:not(:disabled) {
-  border-color: var(--color-text);
+  border-color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn--ghost {
@@ -67,6 +81,7 @@
 .btn--danger {
   background: var(--color-danger);
   color: var(--color-text-inverse);
+  box-shadow: 0 1px 2px rgb(180 35 24 / 0.25);
 }
 .btn--danger:hover:not(:disabled) {
   filter: brightness(0.92);

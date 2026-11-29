@@ -10,11 +10,16 @@ export function Spinner({ label = 'Loading…' }) {
   )
 }
 
-/** <EmptyState title="No messages yet" action={<Button to="/search">Find alumni</Button>} /> */
-export function EmptyState({ title, children, action }) {
+/**
+ * <EmptyState title="No messages yet" action={<Button to="/search">Find alumni</Button>} />
+ * Pass headingLevel={1} when the empty state is the whole page (e.g. "Page not
+ * found"), so the page still has its one <h1>.
+ */
+export function EmptyState({ title, children, action, headingLevel = 2 }) {
+  const Heading = `h${headingLevel}`
   return (
     <div className="empty-state">
-      <h2 className="empty-state__title">{title}</h2>
+      <Heading className="empty-state__title">{title}</Heading>
       {children && <p className="text-muted">{children}</p>}
       {action}
     </div>

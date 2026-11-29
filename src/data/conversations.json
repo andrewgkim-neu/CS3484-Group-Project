@@ -18,6 +18,23 @@
         "createdAt": "2026-11-17T17:12:00.000Z"
       },
       {
+        "id": "m23",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Let's talk through the Google referral process and what the team looks for.",
+        "invite": {
+          "start": "2026-12-02T15:00:00.000Z",
+          "end": "2026-12-02T15:45:00.000Z",
+          "durationMinutes": 45,
+          "description": "Let's talk through the Google referral process and what the team looks for.",
+          "meetingLink": "https://meet.google.com/abc-defg-hij",
+          "status": "accepted",
+          "respondedAt": "2026-11-17T17:25:00.000Z",
+          "meetingId": "mt3"
+        },
+        "createdAt": "2026-11-17T17:20:00.000Z"
+      },
+      {
         "id": "m3",
         "senderId": "s1",
         "type": "referral_request",
@@ -44,6 +61,40 @@
         "type": "text",
         "body": "Hey Alex, thanks for the coffee chat request. Looking forward to it!",
         "createdAt": "2026-11-14T10:00:00.000Z"
+      },
+      {
+        "id": "m20",
+        "senderId": "a5",
+        "type": "coffee_invite",
+        "body": "Happy to talk about new-grad roles at Datadog and how I prepped for interviews.",
+        "invite": {
+          "start": "2026-11-21T16:00:00.000Z",
+          "end": "2026-11-21T16:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Happy to talk about new-grad roles at Datadog and how I prepped for interviews.",
+          "meetingLink": "https://zoom.us/j/4815162342",
+          "status": "accepted",
+          "respondedAt": "2026-11-14T10:30:00.000Z",
+          "meetingId": "mt1"
+        },
+        "createdAt": "2026-11-14T10:15:00.000Z"
+      },
+      {
+        "id": "m22",
+        "senderId": "a5",
+        "type": "coffee_invite",
+        "body": "And a follow-up closer to your deadline: we can go over your resume together.",
+        "invite": {
+          "start": "2026-12-09T17:00:00.000Z",
+          "end": "2026-12-09T17:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "And a follow-up closer to your deadline: we can go over your resume together.",
+          "meetingLink": "https://zoom.us/j/2718281828",
+          "status": "pending",
+          "respondedAt": null,
+          "meetingId": null
+        },
+        "createdAt": "2026-11-14T10:40:00.000Z"
       }
     ]
   },

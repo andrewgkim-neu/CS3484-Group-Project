@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  dismissSuggestion,
   getAlumni,
   getSuggestedAlumni,
+  restoreSuggestion,
   getUser,
   searchAlumni,
   updateUser,
@@ -58,6 +60,33 @@ describe('searchAlumni', () => {
     expect(ids(results)).toEqual(['a8'])
   })
 
+  it('F-D2: the major filter also matches an alum’s second major', async () => {
+    // Marcus (a8) is Computer Science + Business Administration
+    expect(ids(await searchAlumni({ major: 'Business Administration' }))).toEqual([
+      'a2',
+      'a6',
+      'a8',
+    ])
+  })
+
+  it('F-D3: a combined-major search only returns alumni with both majors', async () => {
+    const results = await searchAlumni({
+      major: 'Computer Science',
+      secondMajor: 'Business Administration',
+    })
+    expect(ids(results)).toEqual(['a8'])
+    // Order of the two majors doesn't matter
+    expect(
+      ids(
+        await searchAlumni({ major: 'Business Administration', secondMajor: 'Computer Science' }),
+      ),
+    ).toEqual(['a8'])
+  })
+
+  it('F-D3: a second major on its own is ignored', async () => {
+    expect(ids(await searchAlumni({ secondMajor: 'Mathematics' }))).toEqual(ids(await getAlumni()))
+  })
+
   it('F-D6: returns an empty list when nothing matches', async () => {
     expect(await searchAlumni({ company: 'No Such Company' })).toEqual([])
   })
@@ -75,6 +104,51 @@ describe('getSuggestedAlumni', () => {
   it('F-C1: respects the limit', async () => {
     expect((await getSuggestedAlumni('s1', 2)).length).toBe(2)
   })
+
+  it('tops up with alumni open to helping when there are too few matches (never "not available")', async () => {
+    await updateUser('s1', { major: '', targetCompanies: [], targetRoles: [] })
+    const suggestions = await getSuggestedAlumni('s1', 6)
+    expect(suggestions).toHaveLength(6)
+    expect(suggestions.every((s) => !s.matched)).toBe(true)
+    expect(suggestions.every((s) => s.networkingStatus !== 'not_available')).toBe(true)
+    // Open to referrals before open to chat
+    const statuses = suggestions.map((s) => s.networkingStatus)
+    const firstChat = statuses.indexOf('open_to_chat')
+    expect(statuses.slice(firstChat === -1 ? statuses.length : firstChat)).not.toContain(
+      'open_to_referrals',
+    )
+    expect(suggestions[0].matchReasons).toEqual(['Open to giving referrals'])
+  })
+
+  it('real matches always come before top-ups', async () => {
+    await updateUser('s1', { targetCompanies: [], targetRoles: [] }) // keep the CS major only
+    const suggestions = await getSuggestedAlumni('s1', 100)
+    const firstTopUp = suggestions.findIndex((s) => !s.matched)
+    expect(firstTopUp).toBeGreaterThan(0)
+    expect(suggestions.slice(firstTopUp).every((s) => !s.matched)).toBe(true)
+    expect(suggestions.slice(0, firstTopUp).every((s) => s.major === 'Computer Science')).toBe(true)
+  })
+
+  it('leaves out alumni the student dismissed, and the next match takes the spot', async () => {
+    const before = await getSuggestedAlumni('s1', 6)
+    await dismissSuggestion('s1', before[0].id)
+    const after = await getSuggestedAlumni('s1', 6)
+    expect(after.map((a) => a.id)).not.toContain(before[0].id)
+    expect(after).toHaveLength(6) // a 7th match fills the gap
+  })
+
+  it('restoring a dismissed alum shows them again', async () => {
+    const [top] = await getSuggestedAlumni('s1', 6)
+    await dismissSuggestion('s1', top.id)
+    await restoreSuggestion('s1', top.id)
+    expect((await getSuggestedAlumni('s1', 6))[0].id).toBe(top.id)
+  })
+
+  it('dismissing the same alum twice keeps one entry; only students can dismiss', async () => {
+    await dismissSuggestion('s1', 'a1')
+    expect(await dismissSuggestion('s1', 'a1')).toEqual(['a1'])
+    await expect(dismissSuggestion('a2', 'a1')).rejects.toMatchObject({ status: 403 })
+  })
 })
 
 describe('updateUser', () => {
@@ -89,5 +163,27 @@ describe('updateUser', () => {
     const user = await getUser('s1')
     expect(user).toMatchObject({ id: 's1', role: 'student', email: 'alex.chen@northeastern.edu' })
     expect((await login('alex.chen@northeastern.edu', 'password')).id).toBe('s1')
+  })
+})
+
+describe('settings (F-I2)', () => {
+  it('merges preferences over the defaults and ignores unknown keys', async () => {
+    const { updateSettings } = await import('../../src/api')
+    const user = await updateSettings('a1', { meetingLength: 45, isAdmin: true })
+    expect(user.settings).toMatchObject({ meetingLength: 45, profileVisible: true, timeZone: '' })
+    expect(user.settings).not.toHaveProperty('isAdmin')
+    const again = await updateSettings('a1', { timeZone: 'UTC' })
+    expect(again.settings).toMatchObject({ meetingLength: 45, timeZone: 'UTC' })
+  })
+
+  it('hides people who turned off "Show my profile" from lists and suggestions', async () => {
+    const { updateSettings, updateUser, getAlumni, getStudents, getSuggestedAlumni, searchAlumni } =
+      await import('../../src/api')
+    await updateUser('a1', { profileVisibleToStudents: false })
+    await updateSettings('s2', { profileVisible: false })
+    expect((await getAlumni()).map((u) => u.id)).not.toContain('a1')
+    expect((await searchAlumni({})).map((u) => u.id)).not.toContain('a1')
+    expect((await getSuggestedAlumni('s1')).map((u) => u.id)).not.toContain('a1')
+    expect((await getStudents()).map((u) => u.id)).not.toContain('s2')
   })
 })

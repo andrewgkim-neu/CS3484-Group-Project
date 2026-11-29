@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createPost, deletePost, getPosts } from '../../src/api'
+import { createPost, deletePost, getPost, getPosts } from '../../src/api'
 
 describe('posts', () => {
   it('F-C3: lists posts newest first with their author attached', async () => {
@@ -31,6 +31,12 @@ describe('posts', () => {
     await expect(
       createPost({ authorId: 'a1', type: 'advice', title: ' ', body: '' }),
     ).rejects.toThrow()
+  })
+
+  it('gets one post with its author, or 404s', async () => {
+    const post = await getPost('p1')
+    expect(post).toMatchObject({ id: 'p1', applyBy: '2026-12-15', author: { id: 'a1' } })
+    await expect(getPost('nope')).rejects.toMatchObject({ status: 404 })
   })
 
   it('deletes a post', async () => {

@@ -12,7 +12,6 @@ import students from '../data/students.json'
 import alumni from '../data/alumni.json'
 import posts from '../data/posts.json'
 import conversations from '../data/conversations.json'
-import availability from '../data/availability.json'
 import meetings from '../data/meetings.json'
 
 const STORAGE_KEY = 'hc:db'
@@ -25,7 +24,6 @@ function buildSeed() {
     users: [...students, ...alumni],
     posts,
     conversations,
-    availability,
     meetings,
   })
 }

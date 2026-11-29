@@ -1,0 +1,253 @@
+/* Sign in, sign up, verify, reset password, and onboarding. */
+
+/* Full-bleed split screen, like the prototype's "Welcome to AlumNU" page:
+   the brand panel fills the left half of the window, the form the right half.
+   The page's main area drops its usual width cap and padding for it. */
+.app-shell .app-main:has(> .auth) {
+  max-width: none;
+  padding: 0;
+}
+.auth {
+  display: grid;
+  min-height: calc(100dvh - var(--nav-height));
+  background: var(--color-surface);
+}
+@media (min-width: 860px) {
+  .auth {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+/* ---------- Brand panel ---------- */
+.auth__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  gap: var(--space-4);
+  padding: var(--space-8) clamp(var(--space-6), 5vw, 80px);
+  /* Lifts the panel above the form, so the two halves read as layers. */
+  box-shadow:
+    4px 0 12px -4px rgb(80 4 18 / 0.25),
+    16px 0 48px -16px rgb(80 4 18 / 0.35);
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.14), transparent 45%),
+    radial-gradient(circle at 90% 95%, rgb(0 0 0 / 0.18), transparent 50%), var(--color-brand);
+  color: var(--color-text-inverse);
+}
+.auth__welcome {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.auth__wordmark {
+  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* the prototype's outlined lettering */
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-text-inverse);
+}
+.auth__tagline {
+  max-width: 32ch;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  opacity: 0.95;
+}
+.auth__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.auth__highlights li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- Form panel ---------- */
+.auth__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+}
+/* Keep the form a comfortable reading width, centred in its half. */
+.auth__panel > * {
+  width: 100%;
+  max-width: 480px;
+}
+.auth--wide .auth__panel > * {
+  max-width: 560px;
+}
+.auth__title {
+  font-size: var(--text-3xl);
+  line-height: 1.2;
+}
+.auth__title:focus {
+  outline: none;
+}
+.auth__subtitle {
+  color: var(--color-text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.auth-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.auth-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.auth-form__actions--split {
+  justify-content: space-between;
+}
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.auth-links a {
+  font-weight: 600;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+.auth-demo {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  font-size: var(--text-sm);
+}
+.auth-notice {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.auth-alert {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.auth-alert a {
+  color: inherit;
+}
+
+@media (max-width: 859px) {
+  /* Stacked: the brand panel becomes a banner above the form. */
+  .auth {
+    min-height: 0;
+  }
+  .auth__brand {
+    padding: var(--space-6) var(--space-5);
+    box-shadow: 0 8px 24px -12px rgb(80 4 18 / 0.45);
+  }
+}
+@media (max-width: 600px) {
+  .auth__brand,
+  .auth__panel {
+    padding: var(--space-5) var(--space-4);
+  }
+  .auth__highlights {
+    display: none;
+  }
+  .auth__tagline {
+    font-size: var(--text-lg);
+  }
+}
+
+/* ---------- Onboarding ---------- */
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 760px;
+  margin: 0 auto;
+}
+.onboarding__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.onboarding__title {
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+}
+.onboarding__title:focus {
+  outline: none;
+}
+.onboarding__subtitle {
+  color: var(--color-text-muted);
+}
+.onboarding__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.onboarding__step-title {
+  font-size: var(--text-xl);
+}
+.onboarding__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.onboarding__group:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+.onboarding__group-title {
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+.onboarding__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}

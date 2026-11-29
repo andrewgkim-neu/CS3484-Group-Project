@@ -17,6 +17,9 @@ import './ProfileCard.css'
  * <ProfileCard user={alum} compact />            (one-line version, no tags)
  *
  * The name links to the user's profile page unless linkToProfile={false}.
+ * That link is stretched over the whole card, so clicking anywhere on the card
+ * opens the profile (buttons in `actions` still work on their own). Screen
+ * readers and keyboards still see a single link: the name.
  */
 export default function ProfileCard({
   user,
@@ -24,6 +27,7 @@ export default function ProfileCard({
   footer,
   compact = false,
   linkToProfile = true,
+  linkState,
   maxSkills = 4,
 }) {
   if (!user) return null
@@ -31,12 +35,27 @@ export default function ProfileCard({
   const isAlum = user.role === ROLES.ALUMNI
 
   return (
-    <Card as="article" className={`profile-card ${compact ? 'profile-card--compact' : ''}`}>
+    <Card
+      as="article"
+      className={[
+        'profile-card',
+        compact && 'profile-card--compact',
+        linkToProfile && 'profile-card--clickable',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <div className="profile-card__header">
         <Avatar user={user} size={compact ? 'sm' : 'md'} />
         <div className="profile-card__identity">
           <h3 className="profile-card__name">
-            {linkToProfile ? <Link to={paths.profile(user.id)}>{name}</Link> : name}
+            {linkToProfile ? (
+              <Link to={paths.profile(user.id)} state={linkState}>
+                {name}
+              </Link>
+            ) : (
+              name
+            )}
           </h3>
           <p className="profile-card__headline">{userHeadline(user)}</p>
         </div>

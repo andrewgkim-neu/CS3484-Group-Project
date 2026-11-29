@@ -22,7 +22,7 @@ describe('route guards', () => {
   it('F-A7: sends unverified users to /verify', async () => {
     const user = await signup({
       email: 'fresh@northeastern.edu',
-      password: 'password123',
+      password: 'password123!',
       role: 'student',
     })
     renderApp('/home', { as: user.id })
@@ -33,7 +33,7 @@ describe('route guards', () => {
     const { verifyEmail } = await import('../../src/api')
     const user = await signup({
       email: 'fresh.alum@northeastern.edu',
-      password: 'password123',
+      password: 'password123!',
       role: 'alumni',
     })
     await verifyEmail(user.id, '123456')
@@ -41,9 +41,12 @@ describe('route guards', () => {
     await expectPath('/onboarding/alumni')
   })
 
-  it('keeps alumni out of student-only pages', async () => {
+  it('F-D10: alumni opening Search get the student search instead', async () => {
     renderApp('/search', { as: 'a1' })
-    await expectPath('/home')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Search students' }),
+    ).toBeInTheDocument()
+    expect(currentPath()).toBe('/search')
   })
 
   it('F-G5, CR4: keeps students out of alumni-only pages', async () => {
@@ -64,7 +67,10 @@ describe('route guards', () => {
   it('passes the :userId URL param through to the chat page', async () => {
     renderApp('/chat/a1', { as: 's1' })
     await expectPath('/chat/a1')
-    expect(await screen.findByText('a1')).toBeInTheDocument()
+    // The thread for user a1 (Maria Gonzalez) opens.
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Maria Gonzalez, view profile' }),
+    ).toBeInTheDocument()
   })
 
   it('shows a 404 page for unknown URLs', async () => {
@@ -75,29 +81,70 @@ describe('route guards', () => {
 
 describe('nav bar', () => {
   const nav = () => screen.getByRole('navigation', { name: 'Main' })
+  // Look the nav up fresh on each try: right after render the session is still
+  // loading (logged-out top bar), then the side nav replaces it.
+  const findInNav = (role, options) => waitFor(() => within(nav()).getByRole(role, options))
 
   it('shows Log in / Sign up when logged out', async () => {
     renderApp('/')
-    expect(await within(nav()).findByRole('link', { name: 'Sign up' })).toBeInTheDocument()
+    expect(await findInNav('link', { name: 'Sign up' })).toBeInTheDocument()
   })
 
-  it('IR9: shows student links for a student', async () => {
+  it('IR9: students get Home, Messages, and Calendar (search starts from Home)', async () => {
     renderApp('/home', { as: 's1' })
-    expect(await within(nav()).findByRole('link', { name: 'Find alumni' })).toBeInTheDocument()
+    expect(await findInNav('link', { name: 'Home' })).toBeInTheDocument()
+    expect(within(nav()).getByRole('link', { name: 'Messages' })).toBeInTheDocument()
+    expect(within(nav()).getByRole('link', { name: 'Calendar' })).toBeInTheDocument()
     expect(within(nav()).queryByRole('link', { name: 'New post' })).not.toBeInTheDocument()
+    expect(within(nav()).queryByRole('link', { name: /find alumni|search/i })).toBeNull()
   })
 
   it('IR9: shows alumni links for an alum', async () => {
     renderApp('/home', { as: 'a1' })
-    expect(await within(nav()).findByRole('link', { name: 'New post' })).toBeInTheDocument()
-    expect(within(nav()).queryByRole('link', { name: 'Find alumni' })).not.toBeInTheDocument()
+    expect(await findInNav('link', { name: 'New post' })).toBeInTheDocument()
+    expect(within(nav()).queryByRole('link', { name: /find alumni|search/i })).toBeNull()
   })
 
-  it('F-A9: logs out and returns to the landing page', async () => {
+  it('F-A9: Sign out in the Profile menu logs out and returns to the landing page', async () => {
     renderApp('/home', { as: 's1' })
-    await userEvent.click(await within(nav()).findByRole('button', { name: 'Log out' }))
+    await userEvent.click(await findInNav('button', { name: /profile menu/ }))
+    await userEvent.click(within(nav()).getByRole('button', { name: 'Sign out' }))
     await expectPath('/')
     expect(localStorage.getItem('hc:session')).toBeNull()
+  })
+
+  it('F-E7: the Profile menu has View/Edit Profile, which opens /me', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const profileButton = await findInNav('button', { name: /profile menu/ })
+    expect(profileButton).toHaveAttribute('aria-expanded', 'false')
+    await user.click(profileButton)
+    expect(profileButton).toHaveAttribute('aria-expanded', 'true')
+    await user.click(within(nav()).getByRole('link', { name: 'View/Edit Profile' }))
+    await expectPath('/me')
+    // The menu closes after navigating
+    expect(within(nav()).queryByRole('link', { name: 'View/Edit Profile' })).toBeNull()
+  })
+
+  it('IR11: Esc closes the Profile menu and returns focus to its button', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const profileButton = await findInNav('button', { name: /profile menu/ })
+    await user.click(profileButton)
+    await user.keyboard('{Escape}')
+    expect(within(nav()).queryByRole('button', { name: 'Sign out' })).toBeNull()
+    expect(profileButton).toHaveFocus()
+  })
+
+  it('IR9: the side nav marks the current page', async () => {
+    renderApp('/calendar', { as: 's1' })
+    expect(await findInNav('link', { name: 'Calendar' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav()).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('IR9: Home stays marked on search results (search is part of Home)', async () => {
+    renderApp('/search', { as: 's1' })
+    expect(await findInNav('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('has a skip link to the main content', async () => {

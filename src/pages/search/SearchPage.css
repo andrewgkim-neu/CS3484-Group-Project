@@ -1,0 +1,183 @@
+/* Filters on the left, results on the right; stacked on narrow screens (IR1). */
+.search-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long titles truncate, no sideways scroll */
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* ---------- Filter panel ---------- */
+.search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-filters__checkbox {
+  margin-top: calc(-1 * var(--space-2)); /* sits with the Major field above it */
+  font-size: var(--text-sm);
+}
+
+/* Mobile "Filters" toggle: collapses the panel so results show first. */
+.search-filters-toggle {
+  justify-self: start;
+}
+.search-filters-toggle__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 767px) {
+  .search-filters:not(.search-filters--open) {
+    display: none;
+  }
+  .search-filters--open {
+    animation: search-fade-in var(--duration-base) var(--ease-out);
+  }
+}
+
+@media (min-width: 768px) {
+  .search-layout {
+    grid-template-columns: 272px minmax(0, 1fr);
+  }
+  .search-filters-toggle {
+    display: none;
+  }
+  .search-filters {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+/* ---------- Results ---------- */
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.search-results__count {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.search-results__list {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: search-fade-in var(--duration-base) var(--ease-out);
+}
+
+/* Equal-height cards in each row, with a subtle lift on hover. */
+.search-results__list > li {
+  display: flex;
+  min-width: 0; /* grid/flex children may shrink below long titles (reflow at 320px) */
+}
+.search-results__list .profile-card {
+  flex: 1;
+  min-width: 0;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.search-results__list .profile-card:hover,
+.search-results__list .profile-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+@keyframes search-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Search box on the Home page (HomeSearchBar.jsx) ---------- */
+.home-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.home-search__label {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.home-search__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.home-search__field {
+  position: relative;
+  display: flex;
+  flex: 1 1 260px;
+}
+.home-search__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  display: flex;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.home-search__input {
+  flex: 1;
+  min-height: 44px;
+  padding-left: calc(var(--space-3) + 26px);
+}
+
+/* Filters panel under the Home search box. */
+.home-search__filters-button[aria-expanded='true'] {
+  border-color: var(--color-text);
+  background: var(--color-neutral-soft);
+}
+.home-search__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: end;
+  gap: var(--space-4);
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  animation: search-fade-in var(--duration-base) var(--ease-out);
+}
+.home-search__clear {
+  justify-self: start;
+}
+
+/* ---------- Student search (alumni, F-D10) ---------- */
+.student-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.student-search__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  align-items: end;
+  gap: var(--space-4);
+}

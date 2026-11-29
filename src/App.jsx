@@ -12,12 +12,14 @@ import StyleguidePage from './pages/StyleguidePage'
 // Aidan: auth + onboarding
 import AlumniOnboardingPage from './pages/auth/AlumniOnboardingPage'
 import LoginPage from './pages/auth/LoginPage'
+import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import SignupPage from './pages/auth/SignupPage'
 import StudentOnboardingPage from './pages/auth/StudentOnboardingPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 // Kevin: home + posts
 import CreatePostPage from './pages/home/CreatePostPage'
 import HomePage from './pages/home/HomePage'
+import PostPage from './pages/home/PostPage'
 import LandingPage from './pages/landing/LandingPage'
 // Lok Ye: search + profiles
 import EditProfilePage from './pages/profile/EditProfilePage'
@@ -28,6 +30,7 @@ import SearchPage from './pages/search/SearchPage'
 import CalendarPage from './pages/calendar/CalendarPage'
 import ScheduleCoffeePage from './pages/calendar/ScheduleCoffeePage'
 import ChatPage from './pages/chat/ChatPage'
+import SettingsPage from './pages/settings/SettingsPage'
 
 export default function App() {
   return (
@@ -38,6 +41,7 @@ export default function App() {
           <Route path={paths.landing} element={<LandingPage />} />
           <Route path={paths.login} element={<LoginPage />} />
           <Route path={paths.signup} element={<SignupPage />} />
+          <Route path={paths.resetPassword} element={<ResetPasswordPage />} />
         </Route>
 
         {/* Logged in, but not verified/onboarded yet */}
@@ -56,10 +60,9 @@ export default function App() {
           <Route path={paths.chatList} element={<ChatPage />} />
           <Route path={paths.chat()} element={<ChatPage />} />
           <Route path={paths.calendar} element={<CalendarPage />} />
-        </Route>
-
-        {/* Students only */}
-        <Route element={<RequireAuth role={ROLES.STUDENT} />}>
+          <Route path={paths.post()} element={<PostPage />} />
+          <Route path={paths.settings} element={<SettingsPage />} />
+          {/* Students search alumni; alumni search students (F-D10). */}
           <Route path={paths.search} element={<SearchPage />} />
         </Route>
 

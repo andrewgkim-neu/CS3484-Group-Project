@@ -31,10 +31,26 @@ export async function getPosts({ authorId, type } = {}) {
     .map(withAuthor)
 }
 
+/** One post with its `author`. Throws a 404 ApiError if it doesn't exist. */
+export async function getPost(postId) {
+  await delay()
+  const post = db().posts.find((p) => p.id === postId)
+  if (!post) throw new ApiError('Post not found', 404)
+  return withAuthor(post)
+}
+
 /**
- * @param {{ authorId: string, type: string, title: string, body: string, company?: string, tags?: string[] }} input
+ * @param {{ authorId: string, type: string, title: string, body: string, company?: string, applyBy?: string, tags?: string[] }} input
  */
-export async function createPost({ authorId, type, title, body, company = '', tags = [] }) {
+export async function createPost({
+  authorId,
+  type,
+  title,
+  body,
+  company = '',
+  applyBy = '',
+  tags = [],
+}) {
   await delay()
   const author = requireUser(authorId)
   if (author.role !== ROLES.ALUMNI) throw new ApiError('Only alumni can create posts', 403)
@@ -47,6 +63,7 @@ export async function createPost({ authorId, type, title, body, company = '', ta
     title: title.trim(),
     body: body.trim(),
     company: company || author.currentCompany || '',
+    ...(applyBy && { applyBy }),
     tags,
     createdAt: now(),
   }

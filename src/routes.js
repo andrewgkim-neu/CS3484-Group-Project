@@ -14,17 +14,20 @@ export const paths = {
   landing: '/',
   login: '/login',
   signup: '/signup',
+  resetPassword: '/reset-password',
   verify: '/verify',
   onboardingStudent: '/onboarding/student',
   onboardingAlumni: '/onboarding/alumni',
 
   home: '/home',
   newPost: '/posts/new',
+  post: (postId = ':postId') => `/posts/${postId}`,
 
   search: '/search',
   profile: (userId = ':userId') => `/profile/${userId}`,
   myProfile: '/me',
   editProfile: '/me/edit',
+  settings: '/settings',
 
   chatList: '/chat',
   chat: (userId = ':userId') => `/chat/${userId}`,

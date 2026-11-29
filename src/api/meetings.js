@@ -1,76 +1,20 @@
-// Coffee chats: alumni publish availability slots, students book one,
-// and the booking becomes a meeting on both users' calendars.
+// Coffee chats on the calendar.
+//
+// How a coffee chat happens (prototype testing finding TF2, requirements F-G1–F-G5):
+//   1. An alum sends a coffee-chat invite in a conversation (sendCoffeeInvite).
+//   2. The student accepts or declines it (respondToCoffeeInvite).
+//   3. Accepting creates a meeting here, on both people's calendars.
+// Invites live in conversations.js because they show up as cards in the chat.
 //
 // All times are ISO 8601 strings in UTC (e.g. "2026-11-24T14:00:00.000Z").
-// Format them for display with toLocaleString / Intl.DateTimeFormat.
+// Format them for display with formatDateTime() from src/utils/format.js.
 
-import { ROLES } from '../constants'
-import {
-  ApiError,
-  clone,
-  commit,
-  db,
-  delay,
-  findUser,
-  newId,
-  now,
-  requireUser,
-  toPublicUser,
-} from './db'
+import { MESSAGE_TYPES } from '../constants'
+import { ApiError, clone, commit, db, delay, findUser, newId, now, toPublicUser } from './db'
 
 const byStart = (a, b) => a.start.localeCompare(b.start)
 
-/**
- * An alum's slots, soonest first.
- * @param {string} alumniId
- * @param {{ includeBooked?: boolean, includePast?: boolean }} options
- */
-export async function getAvailability(
-  alumniId,
-  { includeBooked = false, includePast = false } = {},
-) {
-  await delay()
-  const nowIso = now()
-  return db()
-    .availability.filter((s) => s.alumniId === alumniId)
-    .filter((s) => includeBooked || !s.isBooked)
-    .filter((s) => includePast || s.end > nowIso)
-    .sort(byStart)
-    .map(clone)
-}
-
-/** @param {{ alumniId: string, start: string, end: string }} input */
-export async function addAvailabilitySlot({ alumniId, start, end }) {
-  await delay()
-  if (requireUser(alumniId).role !== ROLES.ALUMNI) {
-    throw new ApiError('Only alumni can set availability', 403)
-  }
-  const startIso = new Date(start).toISOString()
-  const endIso = new Date(end).toISOString()
-  if (endIso <= startIso) throw new ApiError('End time must be after start time')
-
-  const overlaps = db().availability.some(
-    (s) => s.alumniId === alumniId && s.start < endIso && startIso < s.end,
-  )
-  if (overlaps) throw new ApiError('That time overlaps an existing slot')
-
-  const slot = { id: newId('slot'), alumniId, start: startIso, end: endIso, isBooked: false }
-  db().availability.push(slot)
-  commit()
-  return clone(slot)
-}
-
-export async function removeAvailabilitySlot(slotId) {
-  await delay()
-  const tables = db()
-  const slot = tables.availability.find((s) => s.id === slotId)
-  if (!slot) throw new ApiError('Slot not found', 404)
-  if (slot.isBooked) throw new ApiError('Cancel the meeting before removing a booked slot')
-  tables.availability = tables.availability.filter((s) => s.id !== slotId)
-  commit()
-}
-
-function withPeople(meeting) {
+export function withPeople(meeting) {
   return {
     ...clone(meeting),
     alumni: toPublicUser(findUser(meeting.alumniId)),
@@ -92,45 +36,52 @@ export async function getMeetings(userId, { includeCancelled = false } = {}) {
     .map(withPeople)
 }
 
-/**
- * Student books an open slot. Marks the slot as booked and returns the meeting.
- * @param {{ slotId: string, studentId: string, topic?: string, location?: string }} input
- */
-export async function createMeeting({ slotId, studentId, topic = '', location = 'Zoom' }) {
-  await delay()
-  if (requireUser(studentId).role !== ROLES.STUDENT) {
-    throw new ApiError('Only students can book coffee chats', 403)
-  }
-  const slot = db().availability.find((s) => s.id === slotId)
-  if (!slot) throw new ApiError('That time slot no longer exists', 404)
-  if (slot.isBooked) throw new ApiError('That time slot was just booked by someone else', 409)
-
-  slot.isBooked = true
-  const meeting = {
-    id: newId('mt'),
-    slotId,
-    alumniId: slot.alumniId,
-    studentId,
-    start: slot.start,
-    end: slot.end,
-    topic: topic.trim(),
-    location,
-    status: 'scheduled',
-    createdAt: now(),
-  }
-  db().meetings.push(meeting)
-  commit()
-  return withPeople(meeting)
+/** True if [start, end) overlaps one of the user's scheduled meetings. */
+export function overlapsMeeting(userId, start, end) {
+  return db().meetings.some(
+    (m) =>
+      m.status === 'scheduled' &&
+      (m.alumniId === userId || m.studentId === userId) &&
+      m.start < end &&
+      start < m.end,
+  )
 }
 
-/** Either participant can cancel. Frees the slot so someone else can book it. */
-export async function cancelMeeting(meetingId) {
+/**
+ * Either participant can cancel a scheduled chat (F-H3). The other person
+ * sees a note in their conversation, so nobody is left waiting.
+ */
+export async function cancelMeeting(meetingId, cancelledById) {
   await delay()
   const meeting = db().meetings.find((m) => m.id === meetingId)
   if (!meeting) throw new ApiError('Meeting not found', 404)
+  if (cancelledById && ![meeting.alumniId, meeting.studentId].includes(cancelledById)) {
+    throw new ApiError('Only the people in this chat can cancel it', 403)
+  }
   meeting.status = 'cancelled'
-  const slot = db().availability.find((s) => s.id === meeting.slotId)
-  if (slot) slot.isBooked = false
+
+  const convo = db().conversations.find(
+    (c) =>
+      c.participantIds.includes(meeting.alumniId) && c.participantIds.includes(meeting.studentId),
+  )
+  if (convo && cancelledById) {
+    const when = new Date(meeting.start).toLocaleString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    })
+    convo.messages.push({
+      id: newId('m'),
+      senderId: cancelledById,
+      type: MESSAGE_TYPES.TEXT,
+      body: `I cancelled our coffee chat on ${when}.`,
+      createdAt: now(),
+    })
+    const invite = convo.messages.find((m) => m.invite?.meetingId === meetingId)
+    if (invite) invite.invite.status = 'cancelled'
+  }
   commit()
   return withPeople(meeting)
 }

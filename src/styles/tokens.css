@@ -7,6 +7,8 @@
   --color-brand: #c8102e; /* Northeastern red */
   --color-brand-hover: #a50d26;
   --color-brand-soft: #fbe9ec;
+  --color-brand-light: #d01534; /* top of the gradient on my chat bubbles */
+  --color-brand-tint: #fdf3f5; /* faintest red, e.g. the chosen calendar day */
 
   /* Neutrals */
   --color-bg: #f7f7f8;
@@ -31,7 +33,9 @@
   --color-focus: #1d5fa8;
 
   /* Type */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -49,14 +53,46 @@
   --space-6: 2rem;
   --space-8: 3rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* One corner radius for every box and control: buttons, inputs, cards,
+     menus, dialogs, bubbles. --radius-full is only for things that are
+     round by nature (avatars, tags and badges, the switch). The -sm/-md/-lg
+     names are kept so older styles still work, and all equal --radius. */
+  --radius: 10px;
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
   --radius-full: 999px;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.08);
+  /* One stroke width for borders, and one focus ring. */
+  --stroke: 1px;
+
+  /* Elevation: soft, layered shadows (a tight contact shadow plus a wide,
+     faint ambient one) read as depth without looking heavy. */
+  --shadow-color: 220 30% 15%;
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.06);
+  --shadow-sm:
+    0 1px 2px hsl(var(--shadow-color) / 0.05), 0 2px 8px -2px hsl(var(--shadow-color) / 0.08);
+  --shadow-md:
+    0 2px 4px -1px hsl(var(--shadow-color) / 0.05), 0 10px 24px -6px hsl(var(--shadow-color) / 0.14);
+  --shadow-lg:
+    0 4px 8px -2px hsl(var(--shadow-color) / 0.06),
+    0 20px 40px -12px hsl(var(--shadow-color) / 0.22);
+  --shadow-xl:
+    0 8px 16px -4px hsl(var(--shadow-color) / 0.08),
+    0 32px 64px -16px hsl(var(--shadow-color) / 0.3);
+  /* Hairline for cards that already have a shadow: just enough edge. */
+  --color-hairline: hsl(var(--shadow-color) / 0.08);
+
+  /* Motion. Keep it quick: ~100–200 ms reads as instant feedback (IR5). */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --container-width: 1120px;
   --nav-height: 64px;
+  --sidenav-width: 96px; /* logged-in side nav (NavBar.css) */
+  --page-gutter: 44px; /* space between the side nav and page content (every page) */
+  --page-top: 32px; /* space above page content */
+  --card-padding: 24px; /* inner padding for every card and panel */
+  --tabbar-height: 64px; /* the side nav as a bottom tab bar on phones */
 }

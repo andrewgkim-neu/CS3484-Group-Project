@@ -1,0 +1,396 @@
+/*
+ * Styles for /profile/:userId, /me, and /me/edit. Layouts follow the Final
+ * Prototype: a summary sidebar + one section panel for other people's
+ * profiles, and a header + two columns of section cards for My Profile.
+ * Uses tokens from tokens.css only.
+ */
+
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.profile-preview-banner {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  font-size: var(--text-sm);
+}
+
+/* =====================================================================
+   Someone else's profile: sidebar + panel
+   ===================================================================== */
+.profile-layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .profile-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .profile-sidebar {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.profile-sidebar__name {
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+.profile-sidebar__pronouns {
+  margin-top: calc(-1 * var(--space-2));
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.profile-sidebar .avatar {
+  width: 112px;
+  height: 112px;
+  font-size: var(--text-3xl);
+}
+.profile-sidebar__role {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.profile-sidebar__company {
+  font-weight: 600;
+}
+.profile-sidebar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.profile-sidebar__actions {
+  width: 100%;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Contact buttons, each with a one-line description (IR8, TF2). */
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.contact-actions__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.contact-actions__item .btn {
+  width: 100%;
+}
+.contact-actions__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* The right-hand panel: sections stacked inside one card, divided by lines. */
+.profile-panel {
+  overflow: hidden;
+}
+.profile-section--flat {
+  padding: var(--card-padding);
+}
+.profile-section--flat + .profile-section--flat {
+  border-top: 1px solid var(--color-border);
+}
+
+/* =====================================================================
+   My Profile: header + two columns of cards
+   ===================================================================== */
+.profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+}
+.profile-hero .avatar {
+  width: 88px;
+  height: 88px;
+  font-size: var(--text-2xl);
+}
+.profile-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 220px;
+}
+.profile-hero__name {
+  font-size: var(--text-2xl);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.profile-hero__pronouns {
+  font-size: var(--text-md);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+.profile-hero__email {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.profile-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.profile-hero__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.profile-hero__note a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-columns {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+.profile-columns__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .profile-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =====================================================================
+   Sections (shared by both pages)
+   ===================================================================== */
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.profile-section__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+}
+.profile-section__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+.profile-section__title .icon {
+  color: var(--color-brand);
+}
+
+/* "Saved" sits between the title and the Edit button. */
+.profile-section__status {
+  margin-right: auto;
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.profile-section__status:not(:empty) {
+  animation: profile-fade-in var(--duration-base) var(--ease-out);
+}
+.profile-section__status:not(:empty)::before {
+  content: '✓ ';
+  content: '✓ ' / ''; /* decorative: screen readers just hear "Saved" */
+}
+
+/* Pencil + "Edit" in the card's corner (the prototype's pencil, but labeled). */
+.profile-section__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.profile-section__edit:hover:not(:disabled) {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-hover);
+}
+.profile-section__edit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.profile-subheading {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.profile-bio {
+  white-space: pre-line;
+}
+
+.profile-details {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.profile-details__row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+.profile-details dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.profile-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Work history as a timeline, like the prototype. */
+.work-history {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 0 var(--space-5);
+  list-style: none;
+}
+.work-history::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 5px;
+  width: 2px;
+  background: var(--color-border);
+}
+.work-history__item {
+  position: relative;
+}
+.work-history__item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: calc(-1 * var(--space-5) + 1px);
+  width: 10px;
+  height: 10px;
+  border: 0;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-soft);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.work-history__title {
+  font-weight: 600;
+}
+
+.profile-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.profile-links__label {
+  display: inline-block;
+  min-width: 80px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* =====================================================================
+   Edit forms
+   ===================================================================== */
+.section-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-1);
+  animation: profile-fade-in var(--duration-base) var(--ease-out);
+}
+.section-form__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.work-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+.work-entry__legend {
+  padding: 0 var(--space-1);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .profile-details__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ---------- Motion (turned off by the reduced-motion rule in global.css) ---------- */
+@keyframes profile-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
