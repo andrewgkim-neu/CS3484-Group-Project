@@ -28,10 +28,16 @@ export default function AlumniHomePage() {
         title={`Welcome back, ${user.firstName}`}
         subtitle="Here’s who’s reached out and what’s coming up."
         actions={
-          <Button to={paths.newPost}>
-            <Icon name="plus" />
-            New post
-          </Button>
+          <>
+            <Button variant="secondary" to={paths.search}>
+              <Icon name="search" />
+              Find students
+            </Button>
+            <Button to={paths.newPost}>
+              <Icon name="plus" />
+              New post
+            </Button>
+          </>
         }
       />
 

@@ -7,6 +7,8 @@
   --color-brand: #c8102e; /* Northeastern red */
   --color-brand-hover: #a50d26;
   --color-brand-soft: #fbe9ec;
+  --color-brand-light: #d01534; /* top of the gradient on my chat bubbles */
+  --color-brand-tint: #fdf3f5; /* faintest red, e.g. the chosen calendar day */
 
   /* Neutrals */
   --color-bg: #f7f7f8;

@@ -21,6 +21,7 @@ import ProfileSidebar from './components/ProfileSidebar'
 import { isVisibleToStudents } from './profileFormat'
 import { sectionsFor, sectionTitle } from './sections'
 import './Profile.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /**
  * /profile/:userId: someone else's profile.
@@ -45,6 +46,7 @@ export default function ProfilePage() {
     error,
     reload,
   } = useApi(() => getUser(userId), [userId], { live: true })
+  useDocumentTitle(profile ? fullName(profile) : 'Profile')
 
   if (userId === viewer.id && !isPreview) return <Navigate to={paths.myProfile} replace />
 

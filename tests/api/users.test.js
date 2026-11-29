@@ -177,9 +177,9 @@ describe('settings (F-I2)', () => {
   })
 
   it('hides people who turned off "Show my profile" from lists and suggestions', async () => {
-    const { updateSettings, getAlumni, getStudents, getSuggestedAlumni, searchAlumni } =
+    const { updateSettings, updateUser, getAlumni, getStudents, getSuggestedAlumni, searchAlumni } =
       await import('../../src/api')
-    await updateSettings('a1', { profileVisible: false })
+    await updateUser('a1', { profileVisibleToStudents: false })
     await updateSettings('s2', { profileVisible: false })
     expect((await getAlumni()).map((u) => u.id)).not.toContain('a1')
     expect((await searchAlumni({})).map((u) => u.id)).not.toContain('a1')

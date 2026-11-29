@@ -1,23 +1,31 @@
 import { useState } from 'react'
 import { searchAlumni } from '../../api'
 import { Button, PageHeader, Breadcrumbs, HOME_CRUMB } from '../../components'
+import { ROLES } from '../../constants'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
 import SearchFilters from './SearchFilters'
 import SearchResults from './SearchResults'
+import StudentSearchPage from './StudentSearchPage'
 import { activeFilterCount, hasActiveFilters, toApiFilters } from './filterParams'
 import { useSearchFilters } from './useSearchFilters'
 import './SearchPage.css'
 
 /**
  * /search: find alumni by keyword, major (incl. combined majors), company,
- * role, and networking status. Students only (see the route guard in App.jsx).
+ * role, and networking status, for students. Alumni get StudentSearchPage on
+ * the same URL (F-D10).
  *
  * Requirements: F-D1 – F-D9. Filters live in the URL (useSearchFilters), so
  * the page can be linked to (/search?q=google) and Back restores it.
  */
 export default function SearchPage() {
   const { user } = useSession()
+  return user.role === ROLES.ALUMNI ? <StudentSearchPage /> : <AlumniSearchPage user={user} />
+}
+
+/** Students searching alumni (F-D1 – F-D9). */
+function AlumniSearchPage({ user }) {
   const { filters, setFilter, clearFilters } = useSearchFilters()
 
   // Refetch only when the actual query changes (not on a trailing space).

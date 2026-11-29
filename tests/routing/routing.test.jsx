@@ -41,9 +41,12 @@ describe('route guards', () => {
     await expectPath('/onboarding/alumni')
   })
 
-  it('keeps alumni out of student-only pages', async () => {
+  it('F-D10: alumni opening Search get the student search instead', async () => {
     renderApp('/search', { as: 'a1' })
-    await expectPath('/home')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Search students' }),
+    ).toBeInTheDocument()
+    expect(currentPath()).toBe('/search')
   })
 
   it('F-G5, CR4: keeps students out of alumni-only pages', async () => {

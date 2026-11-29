@@ -1,10 +1,31 @@
 // Users: students and alumni share one table, distinguished by `role`.
 
-import { DEFAULT_SETTINGS, ROLES } from '../constants'
+import { DEFAULT_SETTINGS, NETWORKING_STATUSES, ROLES } from '../constants'
 import { commit, db, delay, requireUser, toPublicUser, ApiError, findUser } from './db'
 
-/** Users who turned off "Show my profile" (Settings, F-I2) stay out of lists and search. */
-const isListed = (u) => u.settings?.profileVisible !== false
+/**
+ * DR5: an alum's networking status must be one of NETWORKING_STATUSES.
+ * Shared with completeOnboarding() so both ways of saving a profile check it.
+ */
+export function assertValidNetworkingStatus(patch) {
+  if (
+    patch &&
+    'networkingStatus' in patch &&
+    !NETWORKING_STATUSES.some((s) => s.value === patch.networkingStatus)
+  ) {
+    throw new ApiError('Choose a valid networking status')
+  }
+}
+
+/**
+ * People who hid their profile stay out of lists, search, and suggestions.
+ * Alumni: profileVisibleToStudents (Settings → Privacy, or the profile's
+ * Networking section; F-E4, F-I2). Students: settings.profileVisible.
+ */
+const isListed = (u) =>
+  u.role === ROLES.ALUMNI
+    ? u.profileVisibleToStudents !== false
+    : u.settings?.profileVisible !== false
 
 const includes = (haystack, needle) =>
   String(haystack ?? '')
@@ -29,6 +50,38 @@ export async function getStudents() {
   await delay()
   return db()
     .users.filter((u) => u.role === ROLES.STUDENT && u.onboarded && isListed(u))
+    .map(toPublicUser)
+}
+
+/**
+ * Search students (F-D10, for alumni who recruit). Every filter is optional.
+ * @param {{ query?: string, major?: string, gradYear?: number|string, skill?: string }} filters
+ *   query    – free text matched against name, majors, bio, skills, target companies and roles
+ *   major    – the student's major or minor
+ *   gradYear – class year, e.g. 2027
+ *   skill    – one of the student's skills (partial match)
+ */
+export async function searchStudents(filters = {}) {
+  await delay()
+  const { query, major, gradYear, skill } = filters
+  return db()
+    .users.filter((u) => u.role === ROLES.STUDENT && u.onboarded && isListed(u))
+    .filter((u) => !major || u.major === major || u.minor === major)
+    .filter((u) => !gradYear || String(u.gradYear) === String(gradYear))
+    .filter((u) => !skill || u.skills?.some((s) => includes(s, skill)))
+    .filter(
+      (u) =>
+        !query ||
+        [
+          `${u.firstName} ${u.lastName}`,
+          u.major,
+          u.minor,
+          u.bio,
+          ...(u.skills ?? []),
+          ...(u.targetCompanies ?? []),
+          ...(u.targetRoles ?? []),
+        ].some((field) => includes(field, query)),
+    )
     .map(toPublicUser)
 }
 
@@ -179,6 +232,7 @@ export async function restoreSuggestion(studentId, alumniId) {
 export async function updateUser(id, patch) {
   await delay()
   const user = requireUser(id)
+  assertValidNetworkingStatus(patch)
   // eslint-disable-next-line no-unused-vars
   const { id: _id, role, email, password, ...safe } = patch ?? {}
   Object.assign(user, safe)

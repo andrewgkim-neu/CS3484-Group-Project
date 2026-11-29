@@ -7,6 +7,7 @@
 import { MOCK_VERIFICATION_CODE, NU_EMAIL_DOMAIN, ROLES } from '../constants'
 import { passwordError } from '../utils/password'
 import { ApiError, commit, db, delay, findUser, newId, now, requireUser, toPublicUser } from './db'
+import { assertValidNetworkingStatus } from './users'
 
 const SESSION_KEY = 'hc:session'
 
@@ -138,6 +139,7 @@ export async function verifyEmail(userId, code) {
 export async function completeOnboarding(userId, profile) {
   await delay()
   const user = requireUser(userId)
+  assertValidNetworkingStatus(profile)
   // eslint-disable-next-line no-unused-vars
   const { id, role, email, password, ...safe } = profile ?? {}
   Object.assign(user, safe, { onboarded: true })

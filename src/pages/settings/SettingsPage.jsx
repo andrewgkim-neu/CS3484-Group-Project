@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { changePassword, updateSettings } from '../../api'
+import { changePassword, updateSettings, updateUser } from '../../api'
 import {
   Avatar,
   Button,
@@ -184,6 +184,23 @@ export default function SettingsPage() {
   const linkTimer = useRef(null)
   const isAlum = user.role === ROLES.ALUMNI
 
+  // Alumni visibility is the same field the profile's Networking section
+  // edits (profileVisibleToStudents), so the two can never disagree.
+  const [visible, setVisible] = useState(
+    isAlum ? user.profileVisibleToStudents !== false : settings.profileVisible,
+  )
+  const saveVisibility = async (on) => {
+    setVisible(on)
+    setStatus((s) => ({ ...s, privacy: 'saving' }))
+    try {
+      if (isAlum) await updateUser(user.id, { profileVisibleToStudents: on })
+      else await updateSettings(user.id, { profileVisible: on })
+      setStatus((s) => ({ ...s, privacy: 'saved' }))
+    } catch {
+      setStatus((s) => ({ ...s, privacy: 'error' }))
+    }
+  }
+
   const save = async (section, patch) => {
     setSettings((s) => ({ ...s, ...patch }))
     setStatus((s) => ({ ...s, [section]: 'saving' }))
@@ -247,8 +264,8 @@ export default function SettingsPage() {
               ? 'When off, you won’t appear in student search or suggestions. People you already chat with can still message you.'
               : 'When off, alumni won’t see you when choosing who to invite to a coffee chat.'
           }
-          checked={settings.profileVisible}
-          onChange={(on) => save('privacy', { profileVisible: on })}
+          checked={visible}
+          onChange={saveVisibility}
         />
       </Section>
 

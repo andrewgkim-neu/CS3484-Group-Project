@@ -67,7 +67,7 @@ describe('sending a coffee chat invite (F-G1–F-G3)', () => {
 })
 
 describe('answering an invite (F-G4)', () => {
-  it('accepting puts the chat on both calendars', async () => {
+  it('F-G4, DR6: accepting puts exactly one chat on both calendars', async () => {
     const { conversationId, message } = await invite()
     const { message: answered, meeting } = await respondToCoffeeInvite({
       conversationId,

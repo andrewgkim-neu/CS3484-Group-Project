@@ -29,6 +29,7 @@ export {
   getAlumni,
   getStudents,
   searchAlumni,
+  searchStudents,
   getSuggestedAlumni,
   dismissSuggestion,
   restoreSuggestion,

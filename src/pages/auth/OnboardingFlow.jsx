@@ -6,6 +6,7 @@ import { useSession } from '../../context/SessionContext'
 import { onboardingPathFor, paths } from '../../routes'
 import { SECTIONS, sectionTitle } from '../profile/sections'
 import './Auth.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 const sectionById = (id) => SECTIONS.find((s) => s.id === id)
 
@@ -51,6 +52,8 @@ export default function OnboardingFlow({ role, steps, intro }) {
     focusInvalid.current = false
     formRef.current?.querySelector('[aria-invalid="true"]')?.focus()
   }, [errors])
+
+  useDocumentTitle(steps[stepIndex]?.title)
 
   if (user.role !== role) return <Navigate to={onboardingPathFor(user.role)} replace />
   if (user.onboarded) return <Navigate to={paths.home} replace />

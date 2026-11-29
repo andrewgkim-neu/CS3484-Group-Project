@@ -287,7 +287,7 @@
   overflow-wrap: anywhere;
 }
 .msg--mine .msg__bubble {
-  background: linear-gradient(180deg, #d01534, var(--color-brand));
+  background: linear-gradient(180deg, var(--color-brand-light), var(--color-brand));
   color: var(--color-text-inverse);
   box-shadow: 0 2px 8px -2px rgb(165 13 38 / 0.35);
 }

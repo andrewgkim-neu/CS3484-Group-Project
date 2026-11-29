@@ -2,6 +2,7 @@ import { Button, Icon } from '../../components'
 import { APP_NAME } from '../../constants'
 import { paths } from '../../routes'
 import './Landing.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 const STEPS = [
   {
@@ -44,6 +45,7 @@ const AUDIENCES = [
 
 /** `/` for logged-out visitors: what AlumNU is, and how to start. */
 export default function LandingPage() {
+  useDocumentTitle('Welcome')
   return (
     <div className="landing">
       <section className="landing-hero" aria-labelledby="landing-title">

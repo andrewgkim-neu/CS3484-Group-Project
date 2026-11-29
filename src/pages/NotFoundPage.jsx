@@ -1,7 +1,9 @@
 import { Button, EmptyState } from '../components'
 import { paths } from '../routes'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function NotFoundPage() {
+  useDocumentTitle('Page not found')
   return (
     <EmptyState
       title="Page not found"

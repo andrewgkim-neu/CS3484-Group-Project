@@ -9,6 +9,7 @@ import SectionForm from './components/SectionForm'
 import { sectionsFor, sectionTitle } from './sections'
 import { useSectionEditor } from './useSectionEditor'
 import './Profile.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /**
  * /me: your own profile. Every section has a visible "Edit <Section>" button
@@ -20,6 +21,7 @@ import './Profile.css'
 export default function MyProfilePage({ initialSectionId }) {
   const { user } = useSession()
   const editor = useSectionEditor(user)
+  useDocumentTitle('My Profile')
   const sections = sectionsFor(user)
   const editingSection = sections.find((s) => s.id === editor.editingId)
 

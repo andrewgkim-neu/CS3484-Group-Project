@@ -62,10 +62,7 @@ export default function App() {
           <Route path={paths.calendar} element={<CalendarPage />} />
           <Route path={paths.post()} element={<PostPage />} />
           <Route path={paths.settings} element={<SettingsPage />} />
-        </Route>
-
-        {/* Students only */}
-        <Route element={<RequireAuth role={ROLES.STUDENT} />}>
+          {/* Students search alumni; alumni search students (F-D10). */}
           <Route path={paths.search} element={<SearchPage />} />
         </Route>
 

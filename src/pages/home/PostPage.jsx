@@ -23,6 +23,7 @@ import { useApi } from '../../hooks/useApi'
 import { paths } from '../../routes'
 import { daysUntil, formatPlainDate, fullName, timeAgo } from '../../utils/format'
 import './Post.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** "Apply by Dec 15 · 17 days left", or a closed notice once the date passes. */
 function Deadline({ applyBy }) {
@@ -51,6 +52,7 @@ export default function PostPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { data: post, loading, error, reload } = useApi(() => getPost(postId), [postId])
+  useDocumentTitle(post?.title ?? 'Post')
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
 

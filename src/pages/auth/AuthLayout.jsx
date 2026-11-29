@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Icon } from '../../components'
 import { APP_NAME } from '../../constants'
 import './Auth.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 const HIGHLIGHTS = [
   { icon: 'search', text: 'Find alumni by major, company, or role' },
@@ -18,6 +19,7 @@ const HIGHLIGHTS = [
  */
 export default function AuthLayout({ title, subtitle, children, focusKey, wide = false }) {
   const headingRef = useRef(null)
+  useDocumentTitle(title)
   const first = useRef(true)
   useEffect(() => {
     if (first.current) {

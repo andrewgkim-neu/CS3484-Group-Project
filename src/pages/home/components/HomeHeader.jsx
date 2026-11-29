@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useDocumentTitle } from '../../../hooks/useDocumentTitle'
 
 /** Re-render once a minute so the clock stays current. */
 function useNow() {
@@ -17,6 +18,7 @@ function useNow() {
  */
 export default function HomeHeader({ title, subtitle, actions }) {
   const now = useNow()
+  useDocumentTitle('Home')
   const date = now.toLocaleDateString(undefined, {
     month: 'short',
     day: 'numeric',
