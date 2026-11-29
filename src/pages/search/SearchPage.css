@@ -1,6 +1,7 @@
 /* Filters on the left, results on the right; stacked on narrow screens (IR1). */
 .search-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long titles truncate, no sideways scroll */
   gap: var(--space-5);
   align-items: start;
 }
@@ -10,7 +11,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: var(--space-5);
+  padding: var(--card-padding);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -74,6 +75,7 @@
 }
 
 .search-results__list {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -83,9 +85,11 @@
 /* Equal-height cards in each row, with a subtle lift on hover. */
 .search-results__list > li {
   display: flex;
+  min-width: 0; /* grid/flex children may shrink below long titles (reflow at 320px) */
 }
 .search-results__list .profile-card {
   flex: 1;
+  min-width: 0;
   transition:
     transform var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out),
@@ -159,7 +163,7 @@
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   align-items: end;
   gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--card-padding);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);

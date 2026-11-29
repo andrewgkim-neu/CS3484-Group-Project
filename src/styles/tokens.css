@@ -67,5 +67,8 @@
   --container-width: 1120px;
   --nav-height: 64px;
   --sidenav-width: 96px; /* logged-in side nav (NavBar.css) */
+  --page-gutter: 36px; /* space between the side nav and page content (every page) */
+  --page-top: 28px; /* space above page content */
+  --card-padding: 20px; /* inner padding for every card and panel */
   --tabbar-height: 64px; /* the side nav as a bottom tab bar on phones */
 }

@@ -53,6 +53,7 @@ export function PersonalInfoFields({ draft, onChange, errors, role }) {
         {role === ROLES.ALUMNI && (
           <TextField
             label="Location"
+            autoComplete="address-level2"
             placeholder="City, or Remote"
             value={draft.location}
             onChange={text(onChange, 'location')}
@@ -243,6 +244,7 @@ export function LinksFields({ draft, onChange, errors, role }) {
         <TextField
           label="LinkedIn"
           type="url"
+          autoComplete="url"
           placeholder="https://linkedin.com/in/you"
           value={draft.linkedin}
           onChange={text(onChange, 'linkedin')}
@@ -251,6 +253,7 @@ export function LinksFields({ draft, onChange, errors, role }) {
         <TextField
           label="GitHub"
           type="url"
+          autoComplete="url"
           placeholder="https://github.com/you"
           value={draft.github}
           onChange={text(onChange, 'github')}
@@ -260,6 +263,7 @@ export function LinksFields({ draft, onChange, errors, role }) {
           <TextField
             label="Website"
             type="url"
+            autoComplete="url"
             placeholder="https://"
             value={draft.website}
             onChange={text(onChange, 'website')}

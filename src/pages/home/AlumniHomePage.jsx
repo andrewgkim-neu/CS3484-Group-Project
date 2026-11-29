@@ -52,7 +52,12 @@ export default function AlumniHomePage() {
                       </p>
                       <p className="home-list__meta">{timeAgo(message.createdAt)}</p>
                     </div>
-                    <Button size="sm" variant="secondary" to={paths.chat(student.id)}>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      to={paths.chat(student.id)}
+                      aria-label={`Review ${fullName(student)}’s referral request`}
+                    >
                       Review
                     </Button>
                   </li>

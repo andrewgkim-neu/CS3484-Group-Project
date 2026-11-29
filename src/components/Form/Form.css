@@ -19,6 +19,11 @@
   font-size: var(--text-sm);
   color: var(--color-danger);
 }
+/* An icon as well as red, so errors don't rely on color alone. */
+.field__error::before {
+  content: '⚠ ';
+  content: '⚠ ' / ''; /* decorative: screen readers just read the message */
+}
 
 .input {
   width: 100%;

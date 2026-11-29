@@ -143,7 +143,7 @@ a {
 
 .app-main {
   flex: 1;
-  padding-block: var(--space-6);
+  padding-block: var(--page-top);
 }
 
 .skip-link {
@@ -160,9 +160,15 @@ a {
   top: var(--space-2);
 }
 
-/* Logged in: content sits to the right of the fixed side nav (NavBar.css). */
+/* Logged in: content sits to the right of the fixed side nav (NavBar.css),
+   one consistent gutter away from it on every page (no extra centering gap). */
 .app-shell--sidenav {
   padding-left: var(--sidenav-width);
+}
+.app-shell--sidenav .app-main {
+  max-width: calc(var(--container-width) + 2 * var(--page-gutter));
+  margin-inline: 0;
+  padding-inline: var(--page-gutter);
 }
 .app-shell--sidenav .skip-link:focus {
   left: calc(var(--sidenav-width) + var(--space-2));
@@ -172,6 +178,9 @@ a {
   .app-shell--sidenav {
     padding-left: 0;
     padding-bottom: var(--tabbar-height);
+  }
+  .app-shell--sidenav .app-main {
+    padding-inline: var(--space-4);
   }
   .app-shell--sidenav .skip-link:focus {
     left: var(--space-2);

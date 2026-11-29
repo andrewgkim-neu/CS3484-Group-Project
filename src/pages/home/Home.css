@@ -52,6 +52,7 @@
 }
 .card-row__header {
   display: flex;
+  flex-wrap: wrap; /* arrows drop below the title on narrow screens (reflow) */
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -98,7 +99,8 @@
 }
 .card-row__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* min(…, 100%) lets a card shrink on very narrow screens instead of overflowing */
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -107,6 +109,7 @@
 }
 .card-row__list > li {
   display: flex;
+  min-width: 0;
 }
 
 /* ---------- Cards (Recommended Connections, Open Referrals) ---------- */
@@ -252,6 +255,7 @@
   }
 }
 .home-panel {
+  min-width: 0; /* let long previews truncate instead of widening the page */
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

@@ -11,7 +11,7 @@ import { Icon } from './icons'
 export default function ProfileSidebar({ user, actions }) {
   const isAlum = user.role === ROLES.ALUMNI
   return (
-    <Card as="aside" padding="lg" className="profile-sidebar" aria-label="Profile summary">
+    <Card as="aside" className="profile-sidebar" aria-label="Profile summary">
       <h1 className="profile-sidebar__name">{fullName(user)}</h1>
       {user.pronouns && <p className="profile-sidebar__pronouns">{user.pronouns}</p>}
       <Avatar user={user} size="lg" />

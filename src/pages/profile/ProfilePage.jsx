@@ -64,6 +64,7 @@ export default function ProfilePage() {
   if (notFound) {
     return (
       <EmptyState
+        headingLevel={1}
         title="We couldn’t find that profile"
         action={<Button to={fallback.to}>{fallback.label}</Button>}
       >
@@ -80,6 +81,7 @@ export default function ProfilePage() {
       <div className="stack">
         <div>{backButton}</div>
         <EmptyState
+          headingLevel={1}
           title="This alum has made their profile private"
           action={<Button to={paths.search}>Find other alumni</Button>}
         >
@@ -92,7 +94,7 @@ export default function ProfilePage() {
   // Final Prototype layout: summary sidebar on the left, one panel of
   // sections on the right (stacked on narrow screens).
   return (
-    <div className="profile-page profile-page--wide">
+    <div className="profile-page">
       {backButton}
       {isPreview && (
         <p className="profile-preview-banner" role="status">

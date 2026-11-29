@@ -59,7 +59,9 @@
   flex-direction: column;
   align-items: stretch;
   height: 100%;
-  padding: var(--space-4) var(--space-2);
+  /* No left padding: links reach the screen edge, so you can "throw" the
+     pointer against the edge to hit them (Fitts' law barrier effect, lecture 7). */
+  padding: var(--space-4) var(--space-2) var(--space-4) 0;
 }
 
 .sidenav__brand {
@@ -93,9 +95,9 @@
   align-items: center;
   gap: var(--space-1);
   width: 100%;
-  padding: var(--space-2) var(--space-1);
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-2);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: transparent;
   color: var(--color-text-muted);
   font: inherit;
@@ -193,6 +195,10 @@
   }
   .sidenav__brand {
     display: none;
+  }
+  .sidenav__item {
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
   }
   /* Equal tabs: one per link (--link-count is set in NavBar.jsx) + Profile. */
   .sidenav__links {

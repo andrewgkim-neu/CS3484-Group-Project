@@ -82,7 +82,7 @@ export default function MyProfilePage({ initialSectionId }) {
   }
 
   return (
-    <div className="profile-page profile-page--wide">
+    <div className="profile-page">
       <ProfileHero user={user}>
         <p className="profile-hero__note">
           This is your profile. Use the Edit buttons to update any section.{' '}

@@ -141,7 +141,9 @@ describe('F-C6 Alumni home', () => {
     const section = await region(/Referral requests/)
     const item = (await within(section).findByRole('link', { name: 'Alex Chen' })).closest('li')
     expect(within(item).getByText(/ at /)).toBeInTheDocument() // "<role> at <company>"
-    await user.click(within(item).getByRole('link', { name: 'Review' }))
+    await user.click(
+      within(item).getByRole('link', { name: 'Review Alex Chen’s referral request' }),
+    )
     await expectPath('/chat/s1')
   })
 
