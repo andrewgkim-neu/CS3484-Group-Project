@@ -153,7 +153,14 @@ describe('F-E8–F-E9 Saving a section', () => {
 
     await user.upload(input, new File(['pdf'], 'new_resume.pdf', { type: 'application/pdf' }))
     expect(screen.queryByText('Upload your resume as a PDF')).not.toBeInTheDocument()
-    expect(screen.getByText('Current file: new_resume.pdf')).toBeVisible()
+    const resumeForm = form('Resume & Links')
+    expect(within(resumeForm).getByText(/new_resume\.pdf/)).toHaveTextContent(
+      'Current file: new_resume.pdf',
+    )
+    // The file card can remove it again, which brings back the drop zone.
+    await user.click(within(resumeForm).getByRole('button', { name: 'Remove new_resume.pdf' }))
+    expect(within(resumeForm).getByText(/Drag your file here/)).toBeInTheDocument()
+    await user.upload(input, new File(['pdf'], 'new_resume.pdf', { type: 'application/pdf' }))
     await user.click(screen.getByRole('button', { name: 'Save' }))
     expect(await within(section('Resume & Links')).findByText('new_resume.pdf')).toBeVisible()
   })

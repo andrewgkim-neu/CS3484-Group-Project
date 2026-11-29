@@ -101,13 +101,24 @@ export default function ChatThread({ userId }) {
   const renderMessage = (m) => {
     const mine = m.senderId === user.id
     if (m.type === MESSAGE_TYPES.TEXT) {
-      return <MessageBubble key={m.id} message={m} mine={mine} senderName={other.firstName} />
+      return (
+        <MessageBubble
+          key={m.id}
+          message={m}
+          mine={mine}
+          sender={mine ? user : other}
+          senderName={other.firstName}
+        />
+      )
     }
     const Card = m.type === MESSAGE_TYPES.REFERRAL_REQUEST ? ReferralRequestCard : CoffeeInviteCard
     return (
       <li key={m.id} className={`msg msg--card ${mine ? 'msg--mine' : 'msg--theirs'}`}>
-        <span className="visually-hidden">{mine ? 'You sent' : `${other.firstName} sent`}:</span>
-        <Card message={m} conversationId={convo.id} viewer={user} otherUser={other} />
+        <Avatar user={mine ? user : other} size="sm" />
+        <div className="msg__body">
+          <span className="visually-hidden">{mine ? 'You sent' : `${other.firstName} sent`}:</span>
+          <Card message={m} conversationId={convo.id} viewer={user} otherUser={other} />
+        </div>
       </li>
     )
   }
@@ -166,6 +177,7 @@ export default function ChatThread({ userId }) {
                 key={m.localId}
                 message={m}
                 mine
+                sender={user}
                 status={m.status}
                 onRetry={() => deliver(m)}
                 onDelete={() => {

@@ -8,7 +8,6 @@
 // hints, and error messages are wired up for screen readers (IR3, IR6).
 
 import {
-  Button,
   Checkbox,
   FileInput,
   LinkListField,
@@ -223,6 +222,7 @@ export function LinksFields({ draft, onChange, errors, role }) {
             accept=".pdf,application/pdf"
             fileName={draft.resume?.fileName}
             error={draft.resumeProblem || errors.resume}
+            onRemove={() => onChange({ resume: null, resumeProblem: '' })}
             onFileSelect={(file) => {
               const problem = resumeFile(file)
               onChange(
@@ -235,17 +235,6 @@ export function LinksFields({ draft, onChange, errors, role }) {
               )
             }}
           />
-          {draft.resume && (
-            <div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => onChange({ resume: null, resumeProblem: '' })}
-              >
-                Remove resume
-              </Button>
-            </div>
-          )}
         </div>
       )}
       <LinkListField

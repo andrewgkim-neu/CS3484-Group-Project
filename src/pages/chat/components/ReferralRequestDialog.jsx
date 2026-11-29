@@ -131,6 +131,7 @@ export default function ReferralRequestDialog({
           hint={form.resumeFileName ? undefined : 'Optional, but it helps them refer you.'}
           fileName={form.resumeFileName}
           onFileSelect={(file) => setForm((f) => ({ ...f, resumeFileName: file.name }))}
+          onRemove={() => setForm((f) => ({ ...f, resumeFileName: '' }))}
         />
         <TextArea
           label="Note (optional)"
