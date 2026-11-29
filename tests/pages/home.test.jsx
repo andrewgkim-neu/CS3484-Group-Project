@@ -148,6 +148,34 @@ describe('F-C1–F-C5 Student home', () => {
     expect(links[1]).toHaveAccessibleName(/^Message /)
   })
 
+  it('F-C2: Open Referrals also pages with its side arrows', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const section = await region('Open Referrals')
+    const first = cardNames(section)
+    await user.click(within(section).getByRole('button', { name: 'More open referrals' }))
+    expect(cardNames(section)).not.toEqual(first)
+    expect(within(section).getByRole('status')).toHaveTextContent('Showing 4–6 of 6')
+  })
+
+  it('IR11: when › reaches the last page it is disabled, and focus moves to ‹', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const section = await region('Open Referrals')
+    const next = within(section).getByRole('button', { name: 'More open referrals' })
+    await user.click(next)
+    expect(next).toBeDisabled()
+    expect(within(section).getByRole('button', { name: 'Previous open referrals' })).toHaveFocus()
+  })
+
+  it('referral cards are clickable as a whole, with one link (Message <alum>)', async () => {
+    renderApp('/home', { as: 's1' })
+    const section = await region('Open Referrals')
+    const card = within(section).getAllByRole('article')[0]
+    expect(card).toHaveClass('home-card--post-link') // stretched link, see Home.css
+    expect(within(card).getAllByRole('link')).toHaveLength(1)
+  })
+
   it('F-C4: Message on a referral opens a chat with the alum who posted it', async () => {
     const user = userEvent.setup()
     renderApp('/home', { as: 's1' })
