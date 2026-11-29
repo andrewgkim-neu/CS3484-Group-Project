@@ -4,7 +4,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { dismissSuggestion, getSuggestedAlumni, updateUser } from '../../src/api'
+import { dismissSuggestion, getPosts, getSuggestedAlumni, updateUser } from '../../src/api'
 import { TEST_NOW } from '../setup'
 import { currentPath, renderApp } from '../helpers/renderApp'
 
@@ -256,10 +256,63 @@ describe('F-C6 Alumni home', () => {
 })
 
 describe('F-C7 Create post', () => {
-  it.todo('F-C7: an empty title or body shows field errors and nothing is posted')
-  it.todo('F-C7: publishes the post and shows it at the top of the feed')
+  it('F-C7: an empty title or description shows field errors and nothing is posted', async () => {
+    const user = userEvent.setup()
+    renderApp('/posts/new', { as: 'a1' })
+    await user.click(await screen.findByRole('button', { name: 'Publish post' }))
+    expect(screen.getByText('Give your post a title')).toBeVisible()
+    expect(screen.getByText('Describe the opportunity')).toBeVisible()
+    expect(screen.getByLabelText(/^Title/)).toHaveFocus()
+    expect(currentPath()).toBe('/posts/new')
+  })
+
+  it('F-C7: publishes the post, opens it, and it tops the Open Referrals feed', async () => {
+    const user = userEvent.setup()
+    renderApp('/posts/new', { as: 'a1' })
+    await user.type(await screen.findByLabelText(/^Title/), 'Google is hiring SRE co-ops')
+    await user.type(screen.getByLabelText(/^Description/), 'Reach out with your resume.')
+    // The live preview updates as you type
+    const preview = screen.getByRole('complementary', { name: 'Preview' })
+    expect(preview).toHaveTextContent('Google is hiring SRE co-ops')
+    await user.click(screen.getByRole('button', { name: 'Publish post' }))
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Google is hiring SRE co-ops' }),
+    ).toBeInTheDocument()
+    const posts = await getPosts({ type: 'referral' })
+    expect(posts[0].title).toBe('Google is hiring SRE co-ops')
+  })
+
+  it('Cancel with unsaved changes asks before discarding', async () => {
+    const user = userEvent.setup()
+    renderApp('/posts/new', { as: 'a1' })
+    await user.type(await screen.findByLabelText(/^Title/), 'Draft')
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.getByRole('dialog', { name: 'Discard this post?' })).toBeInTheDocument()
+  })
+
+  it('students can’t open the New post page', async () => {
+    renderApp('/posts/new', { as: 's1' })
+    await expectPath('/home')
+  })
 })
 
 describe('Landing page', () => {
-  it.todo('shows Log in and Sign up calls to action to logged-out visitors')
+  it('explains AlumNU and offers Create an account and Log in to logged-out visitors', async () => {
+    renderApp('/')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Northeastern network/ }),
+    ).toBeInTheDocument()
+    const main = screen.getByRole('main')
+    expect(within(main).getByRole('link', { name: /Create an account/ })).toHaveAttribute(
+      'href',
+      '/signup',
+    )
+    expect(within(main).getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login')
+  })
+
+  it('logged-in users who open / go to Home', async () => {
+    renderApp('/', { as: 's1' })
+    await expectPath('/home')
+  })
 })
