@@ -50,6 +50,11 @@ export default function StudentHomePage() {
           items={suggestions.data ?? []}
           getKey={(alum) => alum.id}
           renderItem={(alum) => <RecommendedCard alum={alum} />}
+          action={
+            <Link to={paths.search} className="card-row__see-all">
+              See all alumni
+            </Link>
+          }
           empty={
             <p className="home-empty">
               No suggestions yet. Add your target companies and roles to{' '}

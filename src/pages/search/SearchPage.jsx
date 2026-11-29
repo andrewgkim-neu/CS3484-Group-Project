@@ -55,10 +55,17 @@ export default function SearchPage() {
           className="search-filters-toggle"
           aria-expanded={filtersOpen}
           aria-controls="search-filters"
+          aria-label={`${filtersOpen ? 'Hide filters' : 'Filters'}${
+            activeCount ? `, ${activeCount} selected` : ''
+          }`}
           onClick={() => setFiltersOpen((open) => !open)}
         >
           {filtersOpen ? 'Hide filters' : 'Filters'}
-          {activeCount > 0 && <span className="search-filters-toggle__count">{activeCount}</span>}
+          {activeCount > 0 && (
+            <span className="search-filters-toggle__count" aria-hidden="true">
+              {activeCount}
+            </span>
+          )}
         </Button>
         <SearchFilters
           id="search-filters"

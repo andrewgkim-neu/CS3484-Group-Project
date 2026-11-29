@@ -133,12 +133,12 @@ describe('F-D8–F-D9 Results, links, and the URL', () => {
     const user = userEvent.setup()
     renderApp('/search?major=Computer+Science&company=Google', { as: 's1' })
     await expectCount('1 alum found')
-    const toggle = screen.getByRole('button', { name: /Filters/ })
+    const toggle = screen.getByRole('button', { name: 'Filters, 2 selected' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(toggle).toHaveTextContent('2')
     expect(toggle).toHaveAttribute('aria-controls', screen.getByRole('search').id)
     await user.click(toggle)
-    expect(screen.getByRole('button', { name: /Hide filters/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Hide filters, 2 selected' })).toHaveAttribute(
       'aria-expanded',
       'true',
     )
@@ -191,6 +191,26 @@ describe('F-C5 Search box on Home', () => {
     await waitFor(() => expect(currentPath()).toBe('/search'))
     await expectCount('1 alum found')
     expect(screen.getByLabelText('Keyword')).toHaveValue('Google')
+  })
+
+  it('the Filters button by the Home search box opens filters that carry into the results', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const filtersButton = await screen.findByRole('button', { name: 'Filters' })
+    expect(filtersButton).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('combobox', { name: 'Major' })).toBeNull()
+
+    await user.click(filtersButton)
+    expect(filtersButton).toHaveAttribute('aria-expanded', 'true')
+    await chooseOption(user, 'Major', 'Data Science')
+    await user.type(screen.getByLabelText('Company'), 'Spotify')
+    expect(screen.getByRole('button', { name: 'Filters, 2 selected' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Search' }))
+    await waitFor(() => expect(currentPath()).toBe('/search'))
+    await expectCount('1 alum found')
+    expect(dropdown('Major')).toHaveTextContent('Data Science')
+    expect(screen.getByLabelText('Company')).toHaveValue('Spotify')
   })
 
   it('an empty search opens every alum', async () => {

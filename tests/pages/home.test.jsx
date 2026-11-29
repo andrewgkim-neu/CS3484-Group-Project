@@ -66,6 +66,18 @@ describe('F-C1–F-C5 Student home', () => {
     expect(cardNames(section)).toEqual(first)
   })
 
+  it('F-C1: there are enough suggestions to page through (6, in two sets of 3)', async () => {
+    expect(await getSuggestedAlumni('s1', 6)).toHaveLength(6)
+  })
+
+  it('See all alumni opens the full search results', async () => {
+    const user = userEvent.setup()
+    renderApp('/home', { as: 's1' })
+    const section = await region('Recommended Connections')
+    await user.click(within(section).getByRole('link', { name: 'See all alumni' }))
+    await expectPath('/search')
+  })
+
   it('F-C3: Open Referrals lists openings newest first, with company and apply-by date', async () => {
     renderApp('/home', { as: 's1' })
     const section = await region('Open Referrals')
