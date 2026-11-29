@@ -9,14 +9,16 @@ See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the system design: components, ho
 ## Team
 
 **Andrew Kim: foundation, mock data, and integration**
+
 - Set up the project in React + Vite, including routing and the nav bar.
 - Build shared components: profile cards, buttons, tag/chip components for majors and skills, and form inputs.
 - Create mock data JSON files for students, alumni, posts, conversations, and meetings.
-- Write a "fake API" module (`getAlumni()`, `sendMessage()`, `createMeeting()`, etc.) that everyone calls instead of reading the JSON directly.
+- Write a "fake API" module (`getAlumni()`, `sendMessage()`, `sendCoffeeInvite()`, etc.) that everyone calls instead of reading the JSON directly.
 - Handle mock session state: who's logged in and whether they're a student or an alum.
 - Later, act as integration and QA lead: merge branches, run an accessibility and usability pass, and handle deployment.
 
 **Aidan: sign up, sign in, and onboarding**
+
 - Build the login and account creation pages.
 - Add mock Northeastern email verification (require an `@northeastern.edu` address and accept a fake code).
 - Build the student onboarding flow: grad year, major, work history, and resume upload.
@@ -24,6 +26,7 @@ See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the system design: components, ho
 - Make the form components reusable so Lok Ye can use them for profile editing.
 
 **Kevin: home page and alumni posts**
+
 - Build the student home page with suggested alumni, matched on major, target company, or role.
 - Build the feed of alumni posts (e.g., "Open to giving referrals at X").
 - Build the alumni home view showing incoming requests and recent messages.
@@ -31,6 +34,7 @@ See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the system design: components, ho
 - Lead visual polish on the landing experience.
 
 **Lok Ye: search and profiles**
+
 - Build alumni search with filters for major, keywords, company, and job role.
 - Build the search results list.
 - Build the page for viewing someone else's profile: Send Message for everyone, plus Schedule Coffee Chat when an alum views a student.
@@ -38,6 +42,7 @@ See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the system design: components, ho
 - Agree with Christina on how the profile buttons hand off to chat and scheduling (e.g., Message goes to `/chat/:userId`).
 
 **Christina: messaging, referral requests, and calendar**
+
 - Build the chat page: conversation list, message thread, and sending messages.
 - Build referral requests as a structured message type (company, role, job link, attached resume) that alumni can accept or decline.
 - Build the calendar page.
@@ -54,15 +59,15 @@ npm install
 npm run dev        # open http://localhost:5173
 ```
 
-| Command            | What it does                                    |
-| ------------------ | ----------------------------------------------- |
-| `npm run dev`      | Dev server with hot reload                      |
-| `npm test`         | Run tests in watch mode (reruns on save)        |
-| `npm run test:run` | Run all tests once                              |
-| `npm run build`    | Production build into `dist/`                   |
-| `npm run preview`  | Serve the production build locally              |
-| `npm run lint`     | Lint with oxlint                                |
-| `npm run format`   | Auto-format `src/` and `tests/` with Prettier   |
+| Command            | What it does                                  |
+| ------------------ | --------------------------------------------- |
+| `npm run dev`      | Dev server with hot reload                    |
+| `npm test`         | Run tests in watch mode (reruns on save)      |
+| `npm run test:run` | Run all tests once                            |
+| `npm run build`    | Production build into `dist/`                 |
+| `npm run preview`  | Serve the production build locally            |
+| `npm run lint`     | Lint with oxlint                              |
+| `npm run format`   | Auto-format `src/` and `tests/` with Prettier |
 
 ## Testing
 
@@ -80,12 +85,12 @@ While the login page is still a placeholder, use the **🛠 Dev** button in the 
 
 Demo accounts (all passwords are `password`):
 
-| Role    | Email                             | Notes                                   |
-| ------- | --------------------------------- | --------------------------------------- |
-| Student | `alex.chen@northeastern.edu`      | CS '27, has conversations + a meeting   |
-| Student | `priya.patel@northeastern.edu`    | Data Science, has an accepted referral  |
-| Alum    | `maria.gonzalez@northeastern.edu` | Google, has a pending referral request  |
-| Alum    | `rachel.levine@northeastern.edu`  | Datadog, has a meeting with Alex        |
+| Role    | Email                             | Notes                                  |
+| ------- | --------------------------------- | -------------------------------------- |
+| Student | `alex.chen@northeastern.edu`      | CS '27, has conversations + a meeting  |
+| Student | `priya.patel@northeastern.edu`    | Data Science, has an accepted referral |
+| Alum    | `maria.gonzalez@northeastern.edu` | Google, has a pending referral request |
+| Alum    | `rachel.levine@northeastern.edu`  | Datadog, has a meeting with Alex       |
 
 The fake email verification code is always **`123456`**.
 
@@ -93,15 +98,15 @@ The fake email verification code is always **`123456`**.
 
 Every person builds their own pages inside their own folder, so you'll rarely edit the same files as someone else.
 
-| Owner  | Area                              | Your folder(s)                         | Routes                                                                                        |
-| ------ | --------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Andrew | Foundation, mock data, integration | `src/api`, `src/components`, `src/data`, `src/context`, `App.jsx`, `routes.js` | `/styleguide`                                                                      |
-| Aidan | Sign up, sign in, onboarding      | `src/pages/auth`                       | `/login`, `/signup`, `/verify`, `/onboarding/student`, `/onboarding/alumni`                    |
-| Kevin | Home page and alumni posts        | `src/pages/home`, `src/pages/landing`  | `/`, `/home`, `/posts/new`                                                                     |
-| Lok Ye | Search and profiles               | `src/pages/search`, `src/pages/profile`| `/search`, `/profile/:userId`, `/me`, `/me/edit`                                               |
-| Christina | Messaging, referrals, calendar    | `src/pages/chat`, `src/pages/calendar` | `/chat`, `/chat/:userId`, `/calendar`, `/schedule/:userId`                                     |
+| Owner     | Area                               | Your folder(s)                                                                 | Routes                                                                      |
+| --------- | ---------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Andrew    | Foundation, mock data, integration | `src/api`, `src/components`, `src/data`, `src/context`, `App.jsx`, `routes.js` | `/styleguide`                                                               |
+| Aidan     | Sign up, sign in, onboarding       | `src/pages/auth`                                                               | `/login`, `/signup`, `/verify`, `/onboarding/student`, `/onboarding/alumni` |
+| Kevin     | Home page and alumni posts         | `src/pages/home`, `src/pages/landing`                                          | `/`, `/home`, `/posts/new`                                                  |
+| Lok Ye    | Search and profiles                | `src/pages/search`, `src/pages/profile`                                        | `/search`, `/profile/:userId`, `/me`, `/me/edit`                            |
+| Christina | Messaging, referrals, calendar     | `src/pages/chat`, `src/pages/calendar`                                         | `/chat`, `/chat/:userId`, `/calendar`, `/schedule/:userId`                  |
 
-Each page starts out as a `<Placeholder>` listing what it should contain. Replace it with your real page.
+Every page in the table is built. For a brand-new page, start from `<Placeholder>` (it lists what the page should contain) and replace it as you go.
 
 Put components that only your pages use in your own folder (e.g. `src/pages/chat/MessageBubble.jsx`). If you need something shared, or a change to a shared component or the API, ask Andrew or open a small separate PR for it.
 
@@ -110,7 +115,7 @@ Put components that only your pages use in your own folder (e.g. `src/pages/chat
 ```
 src/
   api/            Fake API. The ONLY way pages get or change data.
-  data/           JSON seed data (students, alumni, posts, conversations, availability, meetings)
+  data/           JSON seed data (students, alumni, posts, conversations with invites, meetings)
   components/     Shared building blocks: Button, ProfileCard, Tag, form inputs, NavBar...
   context/        SessionContext: who's logged in
   hooks/          useApi: loading/error handling for API calls
@@ -175,16 +180,16 @@ try {
 
 Every function is `async` and throws an `ApiError` on failure. Returned objects are copies, and user objects never include passwords. See the JSDoc in each file for full details.
 
-| Area | Functions (`src/api/…`) |
-| ---- | ----------------------- |
-| **Auth** (`auth.js`) | `getCurrentUser()`, `login(email, password)`, `logout()`, `signup({ email, password, firstName, lastName, role })`, `isNortheasternEmail(email)`, `sendVerificationCode(email)`, `verifyEmail(userId, code)`, `completeOnboarding(userId, profile)` |
-| **Users** (`users.js`) | `getUser(id)`, `getAlumni()`, `getStudents()`, `searchAlumni({ query, major, company, role, networkingStatus })`, `getSuggestedAlumni(studentId, limit)`, `dismissSuggestion(studentId, alumniId)`, `restoreSuggestion(studentId, alumniId)`, `updateUser(id, patch)` |
-| **Posts** (`posts.js`) | `getPosts({ authorId, type })`, `createPost({ authorId, type, title, body, company, tags })`, `deletePost(id)` |
-| **Chat** (`conversations.js`) | `getConversations(userId)`, `getConversation(conversationId, viewerId)`, `getOrCreateConversation(userId, otherUserId)`, `sendMessage({ conversationId, senderId, body })`, `sendReferralRequest({ conversationId, senderId, company, role, jobLink, resumeFileName, body })`, `respondToReferral({ conversationId, messageId, responderId, status })`, `getPendingReferralRequests(alumniId)` |
-| **Calendar** (`meetings.js`) | `getAvailability(alumniId, { includeBooked, includePast })`, `addAvailabilitySlot({ alumniId, start, end })`, `removeAvailabilitySlot(slotId)`, `getMeetings(userId, { includeCancelled })`, `createMeeting({ slotId, studentId, topic, location })`, `cancelMeeting(meetingId)` |
-| **Misc** | `resetMockData()`, `subscribe(fn)` |
+| Area                          | Functions (`src/api/…`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Auth** (`auth.js`)          | `getCurrentUser()`, `login(email, password)`, `logout()`, `signup({ email, password, firstName, lastName, role })`, `isNortheasternEmail(email)`, `sendVerificationCode(email)`, `verifyEmail(userId, code)`, `completeOnboarding(userId, profile)`, `resetPassword(email, newPassword)`, `changePassword(userId, current, next)`, `deleteAccount(userId)`                                                                                                                                                                                                                                                                                                                   |
+| **Users** (`users.js`)        | `getUser(id)`, `getAlumni()`, `getStudents()`, `searchAlumni({ query, major, company, role, networkingStatus })`, `getSuggestedAlumni(studentId, limit)`, `dismissSuggestion(studentId, alumniId)`, `restoreSuggestion(studentId, alumniId)`, `updateUser(id, patch)`, `updateSettings(userId, patch)`                                                                                                                                                                                                                                                                                                                                                                       |
+| **Posts** (`posts.js`)        | `getPosts({ authorId, type })`, `getPost(id)`, `createPost({ authorId, type, title, body, company, applyBy, tags })`, `deletePost(id)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Chat** (`conversations.js`) | `getConversations(userId)`, `getConversation(conversationId, viewerId)`, `getOrCreateConversation(userId, otherUserId)`, `sendMessage({ conversationId, senderId, body })`, `sendReferralRequest({ conversationId, senderId, company, role, jobLink, resumeFileName, body })`, `respondToReferral({ conversationId, messageId, responderId, status })`, `getPendingReferralRequests(alumniId)`, `sendCoffeeInvite({ alumniId, studentId, start, durationMinutes, description, meetingLink })`, `respondToCoffeeInvite({ conversationId, messageId, responderId, status })`, `cancelCoffeeInvite({ conversationId, messageId, alumniId })`, `getPendingCoffeeInvites(userId)` |
+| **Calendar** (`meetings.js`)  | `getMeetings(userId, { includeCancelled })`, `cancelMeeting(meetingId, cancelledById)`. Meetings are created by accepting a coffee chat invite (`respondToCoffeeInvite`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Misc**                      | `resetMockData()`, `subscribe(fn)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
-All dates are ISO strings in UTC. Display them with `formatDateTime()` / `timeAgo()` from `src/utils/format.js`.
+All dates are ISO strings in UTC. Display them with `formatDateTime()` / `formatTime()` / `timeAgo()` from `src/utils/format.js`, which use the time zone the user picked in Settings (or the device's).
 
 ### Data shapes
 
@@ -192,10 +197,10 @@ Look at the JSON files in `src/data` for full examples.
 
 - **Student:** `id, role: 'student', email, firstName, lastName, pronouns, gradYear, major, minor, bio, targetCompanies[], targetRoles[], skills[], workHistory[{ company, title, startDate, endDate, description }], resume{ fileName, uploadedAt } | null, links{ linkedin, github }, emailVerified, onboarded`
 - **Alum:** `id, role: 'alumni', email, firstName, lastName, pronouns, gradYear, major, currentTitle, currentCompany, location, bio, jobHistory[{ company, title, startDate, endDate }], skills[], networkingStatus ('open_to_referrals' | 'open_to_chat' | 'not_available'), links{ linkedin, github, website }, emailVerified, onboarded`
+- **Settings (any user):** `settings{ profileVisible, timeZone, meetingLength, meetingLink, reduceMotion, largeText }`, defaults in `DEFAULT_SETTINGS` (`src/constants.js`)
 - **Post:** `id, authorId, type ('referral' | 'hiring' | 'advice' | 'event'), title, body, company, applyBy (YYYY-MM-DD, optional), tags[], createdAt`, plus `author` when returned from the API
-- **Conversation:** `id, participantIds[2], messages[]`, where a message is `{ id, senderId, type: 'text', body, createdAt }` or `{ ..., type: 'referral_request', referral: { company, role, jobLink, resumeFileName, status: 'pending' | 'accepted' | 'declined', respondedAt } }`
-- **Availability slot:** `id, alumniId, start, end, isBooked`
-- **Meeting:** `id, slotId, alumniId, studentId, start, end, topic, location, status ('scheduled' | 'cancelled')`, plus `alumni` and `student` when returned from the API
+- **Conversation:** `id, participantIds[2], messages[]`, where a message is `{ id, senderId, type: 'text', body, createdAt }` or `{ ..., type: 'referral_request', referral: { company, role, jobLink, resumeFileName, status: 'pending' | 'accepted' | 'declined', respondedAt } }` or `{ ..., type: 'coffee_invite', invite: { start, end, durationMinutes, description, meetingLink, status: 'pending' | 'accepted' | 'declined' | 'cancelled', respondedAt, meetingId } }`
+- **Meeting:** `id, alumniId, studentId, start, end, topic, location, meetingLink, status ('scheduled' | 'cancelled')`, plus `alumni` and `student` when returned from the API
 
 Edited a JSON seed file? The app notices and re-seeds automatically on the next page load.
 
