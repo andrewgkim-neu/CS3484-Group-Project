@@ -219,3 +219,176 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+/* ---------- PasswordField ---------- */
+.password-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.password-field__row {
+  position: relative;
+  display: flex;
+}
+.password-field__input {
+  padding-right: 48px;
+}
+.password-field__toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.password-field__toggle:hover {
+  background: var(--color-neutral-soft);
+  color: var(--color-text);
+}
+.password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+.password-rules__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.password-rules__item--met {
+  color: var(--color-success);
+}
+
+/* ---------- ChoiceCards ---------- */
+.choice-cards {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice-cards__legend {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.choice-cards__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.choice-card:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+.choice-card--checked {
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+.choice-card:has(.choice-card__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.choice-card__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice-card__icon {
+  color: var(--color-brand);
+}
+.choice-card__label {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.choice-card__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.choice-card__check {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.choice-card--checked .choice-card__check {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- LinkListField ---------- */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.link-list__row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.4fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.link-list__remove {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 26px; /* line up with the inputs under their labels */
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.link-list__remove:hover {
+  background: var(--color-neutral-soft);
+  color: var(--color-text);
+}
+@media (max-width: 600px) {
+  .link-list__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .link-list__url {
+    grid-column: 1 / 2;
+  }
+}

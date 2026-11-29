@@ -170,18 +170,31 @@ describe('F-E6 profile sections', () => {
     })
   })
 
-  it('links keep other saved links and only save a resume for students', () => {
+  it('links are edited as Platform + URL rows and saved as an object (F-B7)', () => {
     const links = section('links')
-    const user = { ...student, links: { linkedin: 'old', other: 'keep' } }
+    const user = { ...student, links: { linkedin: 'https://linkedin.com/in/a', github: '' } }
+    expect(links.pick(user).links).toEqual([
+      { platform: 'linkedin', url: 'https://linkedin.com/in/a' },
+    ])
     const draft = {
-      linkedin: 'https://linkedin.com/in/a',
-      github: '',
-      website: '',
+      links: [
+        { platform: 'linkedin', url: ' https://linkedin.com/in/b ' },
+        { platform: 'portfolio', url: '' }, // empty rows are dropped
+      ],
       resume: { fileName: 'cv.pdf' },
     }
     expect(links.toPatch(draft, user)).toEqual({
-      links: { linkedin: 'https://linkedin.com/in/a', github: '', other: 'keep' },
+      links: { linkedin: 'https://linkedin.com/in/b' },
       resume: { fileName: 'cv.pdf' },
     })
+    expect(links.validate({ links: [{ platform: 'github', url: 'github.com/a' }] })).toEqual({
+      'links.0': 'Enter a full link, like https://linkedin.com/in/you',
+    })
+  })
+
+  it('a profile with no links starts with one empty LinkedIn row', () => {
+    expect(section('links').pick({ ...student, links: {} }).links).toEqual([
+      { platform: 'linkedin', url: '' },
+    ])
   })
 })

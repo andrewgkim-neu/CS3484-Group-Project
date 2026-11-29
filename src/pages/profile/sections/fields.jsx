@@ -11,13 +11,14 @@ import {
   Button,
   Checkbox,
   FileInput,
+  LinkListField,
   Dropdown,
   RadioGroup,
   TagInput,
   TextArea,
   TextField,
 } from '../../../components'
-import { MAJORS, NETWORKING_STATUSES, ROLES } from '../../../constants'
+import { DEGREES, MAJORS, NETWORKING_STATUSES, ROLES } from '../../../constants'
 import { NETWORKING_DESCRIPTIONS } from './networking'
 import { resumeFile } from './validation'
 import WorkHistoryFields from './WorkHistoryFields'
@@ -75,6 +76,13 @@ export function EducationFields({ draft, onChange, errors, role }) {
   const otherMajors = MAJORS.filter((m) => m !== draft.major)
   return (
     <div className="form-grid">
+      <Dropdown
+        label="Degree"
+        options={DEGREES}
+        placeholder="Choose a degree"
+        value={draft.degree}
+        onChange={(degree) => onChange({ degree })}
+      />
       <Dropdown
         label="Major"
         required
@@ -240,37 +248,11 @@ export function LinksFields({ draft, onChange, errors, role }) {
           )}
         </div>
       )}
-      <div className="form-grid">
-        <TextField
-          label="LinkedIn"
-          type="url"
-          autoComplete="url"
-          placeholder="https://linkedin.com/in/you"
-          value={draft.linkedin}
-          onChange={text(onChange, 'linkedin')}
-          error={errors.linkedin}
-        />
-        <TextField
-          label="GitHub"
-          type="url"
-          autoComplete="url"
-          placeholder="https://github.com/you"
-          value={draft.github}
-          onChange={text(onChange, 'github')}
-          error={errors.github}
-        />
-        {!isStudent && (
-          <TextField
-            label="Website"
-            type="url"
-            autoComplete="url"
-            placeholder="https://"
-            value={draft.website}
-            onChange={text(onChange, 'website')}
-            error={errors.website}
-          />
-        )}
-      </div>
+      <LinkListField
+        value={draft.links}
+        onChange={(links) => onChange({ links })}
+        errors={errors}
+      />
     </div>
   )
 }

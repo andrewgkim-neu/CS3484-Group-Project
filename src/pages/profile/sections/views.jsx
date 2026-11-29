@@ -3,7 +3,7 @@
 // `isOwn` (true on /me, where private details like email are shown).
 
 import { StatusBadge, TagList } from '../../../components'
-import { NETWORKING_STATUSES, ROLES } from '../../../constants'
+import { LINK_PLATFORMS, NETWORKING_STATUSES, ROLES } from '../../../constants'
 import {
   formatMonthRange,
   isVisibleToStudents,
@@ -57,6 +57,7 @@ export function EducationView({ user }) {
   return (
     <Details
       rows={[
+        ['Degree', user.degree],
         [isAlum && user.secondMajor ? 'Majors' : 'Major', majorsLabel(user)],
         ['Minor', !isAlum && user.minor],
         ['Class of', user.gradYear],
@@ -150,7 +151,7 @@ export function NetworkingView({ user, isOwn }) {
   )
 }
 
-const LINK_LABELS = { linkedin: 'LinkedIn', github: 'GitHub', website: 'Website' }
+const linkLabel = (key) => LINK_PLATFORMS.find((p) => p.value === key)?.label ?? key
 
 export function LinksView({ user }) {
   const links = Object.entries(user.links ?? {}).filter(([, href]) => href)
@@ -165,7 +166,7 @@ export function LinksView({ user }) {
       )}
       {links.map(([key, href]) => (
         <li key={key}>
-          <span className="profile-links__label">{LINK_LABELS[key] ?? key}</span>{' '}
+          <span className="profile-links__label">{linkLabel(key)}</span>{' '}
           <a href={href} target="_blank" rel="noreferrer">
             {href.replace(/^https?:\/\/(www\.)?/, '')}
             <span className="visually-hidden"> (opens in a new tab)</span>

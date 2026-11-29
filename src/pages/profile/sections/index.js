@@ -82,6 +82,7 @@ export const SECTIONS = [
     View: EducationView,
     Fields: EducationFields,
     pick: (u) => ({
+      degree: str(u.degree),
       major: str(u.major),
       minor: str(u.minor),
       secondMajor: str(u.secondMajor),
@@ -93,6 +94,7 @@ export const SECTIONS = [
         gradYear: v.gradYear(d.gradYear),
       }),
     toPatch: (d, u) => ({
+      degree: d.degree,
       major: d.major,
       gradYear: Number(trimmed(d.gradYear)),
       ...(u.role === ALUMNI ? { secondMajor: d.secondMajor || '' } : { minor: d.minor || '' }),
@@ -216,27 +218,29 @@ export const SECTIONS = [
     column: 'right',
     View: LinksView,
     Fields: LinksFields,
-    pick: (u) => ({
-      linkedin: str(u.links?.linkedin),
-      github: str(u.links?.github),
-      website: str(u.links?.website),
-      resume: u.resume ?? null,
-      resumeProblem: '',
-    }),
-    validate: (d) =>
-      v.compactErrors({
-        linkedin: v.url(d.linkedin),
-        github: v.url(d.github),
-        website: v.url(d.website),
-        resume: d.resumeProblem,
-      }),
+    // Links are edited as rows of { platform, url } (LinkListField, F-B7) and
+    // saved as user.links = { linkedin: '…', github: '…' }.
+    pick: (u) => {
+      const rows = Object.entries(u.links ?? {})
+        .filter(([, url]) => url)
+        .map(([platform, url]) => ({ platform, url }))
+      return {
+        links: rows.length ? rows : [{ platform: 'linkedin', url: '' }],
+        resume: u.resume ?? null,
+        resumeProblem: '',
+      }
+    },
+    validate: (d) => {
+      const errors = { resume: d.resumeProblem }
+      d.links.forEach((row, i) => {
+        errors[`links.${i}`] = v.url(row.url)
+      })
+      return v.compactErrors(errors)
+    },
     toPatch: (d, u) => ({
-      links: {
-        ...u.links,
-        linkedin: trimmed(d.linkedin),
-        github: trimmed(d.github),
-        ...(u.role === ALUMNI && { website: trimmed(d.website) }),
-      },
+      links: Object.fromEntries(
+        d.links.filter((row) => trimmed(row.url)).map((row) => [row.platform, trimmed(row.url)]),
+      ),
       ...(u.role === STUDENT && { resume: d.resume }),
     }),
   },

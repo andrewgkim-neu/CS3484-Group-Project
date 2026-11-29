@@ -124,11 +124,24 @@ describe('F-E8–F-E9 Saving a section', () => {
   it('F-E9: links must be full URLs', async () => {
     const { user } = await openMyProfile('s1')
     await user.click(screen.getByRole('button', { name: 'Edit Resume & Links' }))
-    const linkedin = screen.getByLabelText('LinkedIn')
-    await user.clear(linkedin)
-    await user.type(linkedin, 'linkedin.com/in/alex')
+    const firstLink = screen.getByRole('group', { name: 'Link 1' })
+    const url = within(firstLink).getByLabelText('URL')
+    await user.clear(url)
+    await user.type(url, 'linkedin.com/in/alex')
     await user.click(screen.getByRole('button', { name: 'Save' }))
     expect(await screen.findByText(/Enter a full link/)).toBeVisible()
+  })
+
+  it('F-B7: links use a Platform dropdown (not "Type"), and you can add another', async () => {
+    const { user } = await openMyProfile('s1')
+    await user.click(screen.getByRole('button', { name: 'Edit Resume & Links' }))
+    expect(screen.getAllByRole('combobox', { name: 'Platform' })).toHaveLength(2) // LinkedIn, GitHub
+    expect(screen.queryByLabelText('Type')).toBeNull()
+    await user.click(screen.getByRole('button', { name: '+ Add a link' }))
+    const third = screen.getByRole('group', { name: 'Link 3' })
+    await user.type(within(third).getByLabelText('URL'), 'https://alexchen.dev')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await within(section('Resume & Links')).findByText('alexchen.dev')).toBeVisible()
   })
 
   it('F-B8 (reused in editing): a non-PDF resume is rejected; a PDF shows its name', async () => {
