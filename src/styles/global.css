@@ -161,13 +161,13 @@ a {
 }
 
 /* Logged in: content sits to the right of the fixed side nav (NavBar.css),
-   one consistent gutter away from it on every page (no extra centering gap). */
+   centered in the remaining space, and never closer than one gutter to it. */
 .app-shell--sidenav {
   padding-left: var(--sidenav-width);
 }
 .app-shell--sidenav .app-main {
   max-width: calc(var(--container-width) + 2 * var(--page-gutter));
-  margin-inline: 0;
+  margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
 .app-shell--sidenav .skip-link:focus {

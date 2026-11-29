@@ -99,8 +99,9 @@
 }
 .card-row__list {
   display: grid;
-  /* min(…, 100%) lets a card shrink on very narrow screens instead of overflowing */
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  /* Exactly as many columns as cards per page, so a row always fills the width
+     (3 on desktop, 2 on tablets, 1 on phones). */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -110,6 +111,16 @@
 .card-row__list > li {
   display: flex;
   min-width: 0;
+}
+@media (max-width: 1000px) {
+  .card-row__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .card-row__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Cards (Recommended Connections, Open Referrals) ---------- */
