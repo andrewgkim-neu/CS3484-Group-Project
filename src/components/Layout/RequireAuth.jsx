@@ -32,10 +32,18 @@ export default function RequireAuth({ role, allowIncomplete = false }) {
   return <Outlet />
 }
 
-/** Opposite of RequireAuth: for login/signup/landing. Sends logged-in users to /home. */
+/**
+ * Opposite of RequireAuth: for login/signup/landing. Sends logged-in users on,
+ * to the page they originally asked for (state.from, set by RequireAuth) if
+ * there was one, otherwise /home (F-A3).
+ */
 export function RedirectIfLoggedIn() {
   const { user, loading } = useSession()
+  const location = useLocation()
   if (loading) return <Spinner />
-  if (user) return <Navigate to={paths.home} replace />
+  if (user) {
+    const from = location.state?.from
+    return <Navigate to={from ? `${from.pathname}${from.search ?? ''}` : paths.home} replace />
+  }
   return <Outlet />
 }

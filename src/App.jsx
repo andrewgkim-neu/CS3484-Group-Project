@@ -12,6 +12,7 @@ import StyleguidePage from './pages/StyleguidePage'
 // Aidan: auth + onboarding
 import AlumniOnboardingPage from './pages/auth/AlumniOnboardingPage'
 import LoginPage from './pages/auth/LoginPage'
+import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import SignupPage from './pages/auth/SignupPage'
 import StudentOnboardingPage from './pages/auth/StudentOnboardingPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
@@ -39,6 +40,7 @@ export default function App() {
           <Route path={paths.landing} element={<LandingPage />} />
           <Route path={paths.login} element={<LoginPage />} />
           <Route path={paths.signup} element={<SignupPage />} />
+          <Route path={paths.resetPassword} element={<ResetPasswordPage />} />
         </Route>
 
         {/* Logged in, but not verified/onboarded yet */}

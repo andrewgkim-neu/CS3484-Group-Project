@@ -160,6 +160,19 @@ a {
   top: var(--space-2);
 }
 
+/* A button that looks like a text link (for actions that don't navigate,
+   e.g. "Send a new code"). Keeps button semantics (lecture 16). */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* "← Back" / "← Home" ghost link at the top of a page; its text lines up with
    the page's left edge. */
 .page-back {

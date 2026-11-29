@@ -14,6 +14,7 @@ export const paths = {
   landing: '/',
   login: '/login',
   signup: '/signup',
+  resetPassword: '/reset-password',
   verify: '/verify',
   onboardingStudent: '/onboarding/student',
   onboardingAlumni: '/onboarding/alumni',
