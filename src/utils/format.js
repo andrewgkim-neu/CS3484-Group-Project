@@ -63,3 +63,46 @@ export function daysUntil(yyyyMmDd, today = new Date()) {
   const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
   return Math.round((target - start) / 86_400_000)
 }
+
+/** True if two dates fall on the same day in the viewer's time zone. */
+export function isSameDay(a, b) {
+  const x = new Date(a)
+  const y = new Date(b)
+  return (
+    x.getFullYear() === y.getFullYear() &&
+    x.getMonth() === y.getMonth() &&
+    x.getDate() === y.getDate()
+  )
+}
+
+/** "Today", "Yesterday", or "Monday, November 17" (chat day dividers). */
+export function formatDayHeading(iso, today = new Date()) {
+  if (isSameDay(iso, today)) return 'Today'
+  const yesterday = new Date(today)
+  yesterday.setDate(today.getDate() - 1)
+  if (isSameDay(iso, yesterday)) return 'Yesterday'
+  return new Date(iso).toLocaleDateString(undefined, {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    ...(new Date(iso).getFullYear() !== today.getFullYear() && { year: 'numeric' }),
+  })
+}
+
+/** "Tue, Dec 9, 12:00 PM – 12:30 PM" */
+export function formatTimeRange(startIso, endIso) {
+  return `${formatDateTime(startIso)} – ${formatTime(endIso)}`
+}
+
+/** 30 → "30 minutes", 60 → "1 hour" */
+export function formatDuration(minutes) {
+  if (minutes === 60) return '1 hour'
+  return `${minutes} minutes`
+}
+
+/** A Date → "YYYY-MM-DD" in the viewer's time zone (for <input type="date">). */
+export function toDateInputValue(date) {
+  const d = new Date(date)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}

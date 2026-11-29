@@ -21,7 +21,11 @@ export default function ReferralCard({ post }) {
       <p className="home-card__body">{post.body}</p>
       <div className="home-card__footer">
         {author && (
-          <Link to={paths.chat(author.id)} className="home-card__action">
+          <Link
+            to={paths.chat(author.id)}
+            state={{ aboutPost: { id: post.id, title: post.title, company: post.company } }}
+            className="home-card__action"
+          >
             <Icon name="chat" />
             Message {author.firstName}
           </Link>

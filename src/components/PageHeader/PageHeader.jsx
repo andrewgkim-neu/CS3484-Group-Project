@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import './PageHeader.css'
 
 /**
@@ -5,7 +6,9 @@ import './PageHeader.css'
  * <PageHeader title="Search alumni" subtitle="Find people by major, company, or role"
  *             actions={<Button>New post</Button>} />
  */
-export default function PageHeader({ title, subtitle, actions }) {
+export default function PageHeader({ title, subtitle, actions, documentTitle }) {
+  // Also names the browser tab (IR12). Pass documentTitle when title isn't plain text.
+  useDocumentTitle(documentTitle ?? (typeof title === 'string' ? title : undefined))
   return (
     <header className="page-header">
       <div>

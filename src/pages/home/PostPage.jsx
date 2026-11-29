@@ -136,6 +136,7 @@ export default function PostPage() {
               <div className="post-author__actions">
                 <Button
                   to={paths.chat(author.id)}
+                  state={{ aboutPost: { id: post.id, title: post.title, company: post.company } }}
                   aria-describedby="post-message-hint"
                   className="post-author__message"
                 >

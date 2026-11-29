@@ -64,7 +64,10 @@ describe('route guards', () => {
   it('passes the :userId URL param through to the chat page', async () => {
     renderApp('/chat/a1', { as: 's1' })
     await expectPath('/chat/a1')
-    expect(await screen.findByText('a1')).toBeInTheDocument()
+    // The thread for user a1 (Maria Gonzalez) opens.
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Maria Gonzalez, view profile' }),
+    ).toBeInTheDocument()
   })
 
   it('shows a 404 page for unknown URLs', async () => {
