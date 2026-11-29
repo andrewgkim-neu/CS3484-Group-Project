@@ -34,7 +34,7 @@ export default function ChatThread({ userId }) {
   } = useApi(() => getOrCreateConversation(user.id, userId), [user.id, userId], { live: true })
   const [outbox, setOutbox] = useState([])
   const [askingReferral, setAskingReferral] = useState(false)
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState(location.state?.notice ?? '')
   const [showAbout, setShowAbout] = useState(Boolean(aboutPost))
   const logRef = useRef(null)
   const composerRef = useRef(null)

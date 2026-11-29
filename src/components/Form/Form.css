@@ -392,3 +392,57 @@
     grid-column: 1 / 2;
   }
 }
+
+/* ---------- SegmentedControl ---------- */
+.segmented {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.segmented__options {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-neutral-soft);
+  border-radius: var(--radius-md);
+}
+.segmented__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+.segmented__option:hover {
+  color: var(--color-text);
+}
+.segmented__option--checked {
+  background: var(--color-surface);
+  color: var(--color-brand-hover);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 0 0 2px var(--color-brand);
+}
+.segmented__option:has(.segmented__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.segmented__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
