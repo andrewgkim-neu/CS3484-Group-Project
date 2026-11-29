@@ -2,8 +2,7 @@ import { useId } from 'react'
 
 /**
  * Single-choice list with a visible description under each option (F-B6, TF3).
- * There's no shared radio component yet; if Aidan's onboarding needs one too,
- * this can move to src/components/Form.
+ * Shared by profile editing and alumni onboarding (Networking Status).
  *
  * <RadioGroup legend="Networking status" name="status" value={v} onChange={setV}
  *             options={[{ value, label, description }]} error={errors.status} required />

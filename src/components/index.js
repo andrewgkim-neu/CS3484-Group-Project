@@ -4,6 +4,8 @@
 export { default as Avatar } from './Avatar/Avatar'
 export { default as Button } from './Button/Button'
 export { default as Card } from './Card/Card'
+export { default as Dialog } from './Dialog/Dialog'
+export { default as ConfirmDialog } from './Dialog/ConfirmDialog'
 export { default as Icon } from './Icon/Icon'
 export { Spinner, EmptyState, ErrorMessage } from './Feedback/Feedback'
 export * from './Form'

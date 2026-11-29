@@ -380,83 +380,6 @@
   font-weight: 600;
 }
 
-.radio-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.radio-group__option {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
-}
-.radio-group__option:has(input:checked) {
-  border-color: var(--color-brand);
-  background: var(--color-brand-soft);
-}
-.radio-group__option input {
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-  accent-color: var(--color-brand);
-}
-.radio-group__option label {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  cursor: pointer;
-}
-.radio-group__label {
-  font-weight: 600;
-}
-.radio-group__description {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-/* =====================================================================
-   Confirmation dialog
-   ===================================================================== */
-.dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  background: rgb(0 0 0 / 0.45);
-  animation: profile-backdrop-in var(--duration-base) var(--ease-out);
-}
-.dialog {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  width: min(420px, 100%);
-  padding: var(--card-padding);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  animation: profile-dialog-in var(--duration-base) var(--ease-out);
-}
-.dialog__title {
-  font-size: var(--text-lg);
-}
-.dialog__actions {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
 @media (max-width: 480px) {
   .profile-details__row {
     grid-template-columns: 1fr;
@@ -473,16 +396,5 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes profile-backdrop-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes profile-dialog-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
   }
 }

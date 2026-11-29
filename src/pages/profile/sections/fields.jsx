@@ -12,12 +12,12 @@ import {
   Checkbox,
   FileInput,
   Dropdown,
+  RadioGroup,
   TagInput,
   TextArea,
   TextField,
 } from '../../../components'
 import { MAJORS, NETWORKING_STATUSES, ROLES } from '../../../constants'
-import RadioGroup from '../components/RadioGroup'
 import { NETWORKING_DESCRIPTIONS } from './networking'
 import { resumeFile } from './validation'
 import WorkHistoryFields from './WorkHistoryFields'
