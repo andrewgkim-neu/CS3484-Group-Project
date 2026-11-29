@@ -3,7 +3,7 @@
 /* Full-bleed split screen, like the prototype's "Welcome to AlumNU" page:
    the brand panel fills the left half of the window, the form the right half.
    The page's main area drops its usual width cap and padding for it. */
-.app-main:has(> .auth) {
+.app-shell .app-main:has(> .auth) {
   max-width: none;
   padding: 0;
 }
@@ -14,7 +14,7 @@
 }
 @media (min-width: 860px) {
   .auth {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
 }
 
@@ -23,8 +23,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+  z-index: 1;
   gap: var(--space-4);
-  padding: var(--space-8) clamp(var(--space-6), 6vw, 96px);
+  padding: var(--space-8) clamp(var(--space-6), 5vw, 80px);
+  /* Lifts the panel above the form, so the two halves read as layers. */
+  box-shadow:
+    4px 0 12px -4px rgb(80 4 18 / 0.25),
+    16px 0 48px -16px rgb(80 4 18 / 0.35);
   background:
     radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.14), transparent 45%),
     radial-gradient(circle at 90% 95%, rgb(0 0 0 / 0.18), transparent 50%), var(--color-brand);
@@ -38,7 +44,7 @@
   opacity: 0.9;
 }
 .auth__wordmark {
-  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -48,8 +54,8 @@
   -webkit-text-stroke: 2px var(--color-text-inverse);
 }
 .auth__tagline {
-  max-width: 34ch;
-  font-size: var(--text-xl);
+  max-width: 32ch;
+  font-size: var(--text-lg);
   line-height: 1.4;
   opacity: 0.95;
 }
@@ -60,7 +66,7 @@
   margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 600;
 }
 .auth__highlights li {
@@ -176,6 +182,7 @@
   }
   .auth__brand {
     padding: var(--space-6) var(--space-5);
+    box-shadow: 0 8px 24px -12px rgb(80 4 18 / 0.45);
   }
 }
 @media (max-width: 600px) {

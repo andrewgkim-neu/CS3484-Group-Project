@@ -32,6 +32,7 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
 }
 /* Date/time inputs focus their inner parts, so outline the whole box. */
 .input:focus-visible,
@@ -139,9 +140,9 @@
   padding: var(--space-1);
   list-style: none;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
   transform-origin: top;
   animation: dropdown-in var(--duration-fast) var(--ease-out);
 }

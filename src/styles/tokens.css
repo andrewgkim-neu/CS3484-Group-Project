@@ -56,8 +56,22 @@
   --radius-lg: 16px;
   --radius-full: 999px;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.08);
+  /* Elevation: soft, layered shadows (a tight contact shadow plus a wide,
+     faint ambient one) read as depth without looking heavy. */
+  --shadow-color: 220 30% 15%;
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.06);
+  --shadow-sm:
+    0 1px 2px hsl(var(--shadow-color) / 0.05), 0 2px 8px -2px hsl(var(--shadow-color) / 0.08);
+  --shadow-md:
+    0 2px 4px -1px hsl(var(--shadow-color) / 0.05), 0 10px 24px -6px hsl(var(--shadow-color) / 0.14);
+  --shadow-lg:
+    0 4px 8px -2px hsl(var(--shadow-color) / 0.06),
+    0 20px 40px -12px hsl(var(--shadow-color) / 0.22);
+  --shadow-xl:
+    0 8px 16px -4px hsl(var(--shadow-color) / 0.08),
+    0 32px 64px -16px hsl(var(--shadow-color) / 0.3);
+  /* Hairline for cards that already have a shadow: just enough edge. */
+  --color-hairline: hsl(var(--shadow-color) / 0.08);
 
   /* Motion. Keep it quick: ~100–200 ms reads as instant feedback (IR5). */
   --duration-fast: 120ms;

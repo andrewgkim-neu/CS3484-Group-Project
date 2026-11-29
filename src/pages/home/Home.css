@@ -91,15 +91,15 @@
   display: grid;
   place-items: center;
   width: var(--side-width);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-full);
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out);
 }
 .card-row__side--prev {
@@ -109,8 +109,8 @@
   left: calc(100% + 6px);
 }
 .card-row__side:hover:not(:disabled) {
-  border-color: var(--color-text);
-  background: var(--color-neutral-soft);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-brand);
 }
 .card-row__side:disabled {
   opacity: 0.3;
