@@ -33,7 +33,10 @@
   border-radius: var(--radius-sm);
   background: var(--color-surface);
 }
-.input:focus-visible {
+/* Date/time inputs focus their inner parts, so outline the whole box. */
+.input:focus-visible,
+.input[type='date']:focus,
+.input[type='time']:focus {
   outline: 2px solid var(--color-focus);
   outline-offset: 0;
   border-color: var(--color-focus);
@@ -515,11 +518,9 @@
   min-width: 2.25em;
 }
 .switch:focus-visible {
-  outline: none;
-}
-.switch:focus-visible .switch__track {
   outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
 .switch:disabled {
   cursor: not-allowed;
