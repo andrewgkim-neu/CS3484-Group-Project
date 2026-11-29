@@ -6,6 +6,7 @@
     "title": "Open to giving referrals at Google",
     "body": "I can refer 2–3 students for Summer 2027 SWE internships. Message me with your resume and the role you're targeting.",
     "company": "Google",
+    "applyBy": "2026-12-15",
     "tags": ["Software Engineering", "Internship"],
     "createdAt": "2026-11-17T15:00:00.000Z"
   },
@@ -16,6 +17,7 @@
     "title": "Spotify ML internship referrals",
     "body": "Our ML team is hiring interns. If you have recsys or NLP project experience, reach out.",
     "company": "Spotify",
+    "applyBy": "2026-12-05",
     "tags": ["Machine Learning", "Internship"],
     "createdAt": "2026-11-15T18:30:00.000Z"
   },
@@ -36,6 +38,7 @@
     "title": "Datadog is hiring new grads in Boston",
     "body": "We're opening new-grad SWE roles on my team next month. Happy to do coffee chats beforehand.",
     "company": "Datadog",
+    "applyBy": "2026-12-20",
     "tags": ["Software Engineering", "New Grad"],
     "createdAt": "2026-11-10T16:45:00.000Z"
   },

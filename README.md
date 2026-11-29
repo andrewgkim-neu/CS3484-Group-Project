@@ -192,7 +192,7 @@ Look at the JSON files in `src/data` for full examples.
 
 - **Student:** `id, role: 'student', email, firstName, lastName, pronouns, gradYear, major, minor, bio, targetCompanies[], targetRoles[], skills[], workHistory[{ company, title, startDate, endDate, description }], resume{ fileName, uploadedAt } | null, links{ linkedin, github }, emailVerified, onboarded`
 - **Alum:** `id, role: 'alumni', email, firstName, lastName, pronouns, gradYear, major, currentTitle, currentCompany, location, bio, jobHistory[{ company, title, startDate, endDate }], skills[], networkingStatus ('open_to_referrals' | 'open_to_chat' | 'not_available'), links{ linkedin, github, website }, emailVerified, onboarded`
-- **Post:** `id, authorId, type ('referral' | 'hiring' | 'advice' | 'event'), title, body, company, tags[], createdAt`, plus `author` when returned from the API
+- **Post:** `id, authorId, type ('referral' | 'hiring' | 'advice' | 'event'), title, body, company, applyBy (YYYY-MM-DD, optional), tags[], createdAt`, plus `author` when returned from the API
 - **Conversation:** `id, participantIds[2], messages[]`, where a message is `{ id, senderId, type: 'text', body, createdAt }` or `{ ..., type: 'referral_request', referral: { company, role, jobLink, resumeFileName, status: 'pending' | 'accepted' | 'declined', respondedAt } }`
 - **Availability slot:** `id, alumniId, start, end, isBooked`
 - **Meeting:** `id, slotId, alumniId, studentId, start, end, topic, location, status ('scheduled' | 'cancelled')`, plus `alumni` and `student` when returned from the API
