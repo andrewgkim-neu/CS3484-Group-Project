@@ -1,7 +1,6 @@
 [
   {
     "id": "mt1",
-    "slotId": "slot4",
     "alumniId": "a5",
     "studentId": "s1",
     "start": "2026-11-21T16:00:00.000Z",
@@ -9,11 +8,11 @@
     "topic": "New-grad roles at Datadog",
     "location": "Zoom",
     "status": "scheduled",
-    "createdAt": "2026-11-14T09:30:00.000Z"
+    "createdAt": "2026-11-14T09:30:00.000Z",
+    "meetingLink": "https://zoom.us/j/4815162342"
   },
   {
     "id": "mt2",
-    "slotId": "slot7",
     "alumniId": "a3",
     "studentId": "s2",
     "start": "2026-11-26T20:00:00.000Z",
@@ -22,5 +21,29 @@
     "location": "Google Meet",
     "status": "scheduled",
     "createdAt": "2026-11-16T10:00:00.000Z"
+  },
+  {
+    "id": "mt3",
+    "alumniId": "a1",
+    "studentId": "s1",
+    "start": "2026-12-02T15:00:00.000Z",
+    "end": "2026-12-02T15:45:00.000Z",
+    "topic": "Let's talk through the Google referral process and what the team looks for.",
+    "location": "Video call",
+    "meetingLink": "https://meet.google.com/abc-defg-hij",
+    "status": "scheduled",
+    "createdAt": "2026-11-17T17:25:00.000Z"
+  },
+  {
+    "id": "mt4",
+    "alumniId": "a1",
+    "studentId": "s3",
+    "start": "2026-12-04T19:00:00.000Z",
+    "end": "2026-12-04T19:30:00.000Z",
+    "topic": "Breaking into product roles",
+    "location": "Video call",
+    "meetingLink": "https://meet.google.com/xyz-uvwx-rst",
+    "status": "scheduled",
+    "createdAt": "2026-11-18T15:00:00.000Z"
   }
 ]

@@ -7,7 +7,7 @@ export default function CalendarPage() {
       owner="Christina"
       todo={[
         'Show meetings (getMeetings)',
-        'Alumni: manage availability slots (getAvailability, addAvailabilitySlot, removeAvailabilitySlot)',
+        'Show pending coffee chat invites (getPendingCoffeeInvites)',
         'Cancel meetings (cancelMeeting)',
       ]}
     />

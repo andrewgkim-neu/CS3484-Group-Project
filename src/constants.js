@@ -61,7 +61,19 @@ export const POST_TYPES = [
 export const MESSAGE_TYPES = {
   TEXT: 'text',
   REFERRAL_REQUEST: 'referral_request',
+  COFFEE_INVITE: 'coffee_invite',
 }
+
+/** pending → accepted | declined (student) or cancelled (alum, or a cancelled meeting) */
+export const INVITE_STATUSES = {
+  PENDING: 'pending',
+  ACCEPTED: 'accepted',
+  DECLINED: 'declined',
+  CANCELLED: 'cancelled',
+}
+
+/** Coffee chat lengths alumni can pick, in minutes. */
+export const COFFEE_DURATIONS = [15, 30, 45, 60]
 
 export const REFERRAL_STATUSES = {
   PENDING: 'pending',

@@ -45,13 +45,10 @@ export {
   sendReferralRequest,
   respondToReferral,
   getPendingReferralRequests,
+  sendCoffeeInvite,
+  respondToCoffeeInvite,
+  cancelCoffeeInvite,
+  getPendingCoffeeInvites,
 } from './conversations'
 
-export {
-  getAvailability,
-  addAvailabilitySlot,
-  removeAvailabilitySlot,
-  getMeetings,
-  createMeeting,
-  cancelMeeting,
-} from './meetings'
+export { getMeetings, cancelMeeting } from './meetings'

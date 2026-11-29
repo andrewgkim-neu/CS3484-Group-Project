@@ -13,7 +13,7 @@ npm run test:run    # run once (what CI runs)
 
 | Folder        | What's tested                                                                                                             | Status                                                    |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `api/`        | The fake API: auth, users/search, posts, conversations/referrals, meetings/availability                                   | Implemented                                               |
+| `api/`        | The fake API: auth, users/search, posts, conversations/referrals, meetings/invites                                        | Implemented                                               |
 | `components/` | Shared components: Button, form inputs, ProfileCard                                                                       | Implemented                                               |
 | `routing/`    | Route guards (login, verification, onboarding, role checks) and the role-aware nav bar                                    | Implemented                                               |
 | `pages/`      | Page tests that drive the real app like a user. Search and profiles: `search`, `profile`, `my-profile`                    | Search/profile implemented; others `it.todo` placeholders |
