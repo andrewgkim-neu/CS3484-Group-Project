@@ -153,6 +153,13 @@ describe('F-D8–F-D9 Results, links, and the URL', () => {
     expect(within(card).getByText('Open to referrals')).toBeInTheDocument()
   })
 
+  it('the whole card opens the profile, but keyboards and screen readers see one link (the name)', async () => {
+    await openSearch()
+    const card = screen.getByRole('link', { name: 'Maria Gonzalez' }).closest('article')
+    expect(card).toHaveClass('profile-card--clickable') // stretched link, see ProfileCard.css
+    expect(within(card).getAllByRole('link')).toHaveLength(1)
+  })
+
   it('F-D9 / IR10: clicking a name opens that profile', async () => {
     const user = await openSearch()
     await user.click(screen.getByRole('link', { name: 'Maria Gonzalez' }))

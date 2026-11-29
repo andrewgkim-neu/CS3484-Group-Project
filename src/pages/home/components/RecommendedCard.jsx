@@ -6,11 +6,12 @@ import { fullName } from '../../../utils/format'
 /**
  * One alum in "Recommended Connections" (Final Prototype card):
  * name, title @ company, class year, why they were suggested, and Message.
- * The name opens their profile (F-C4); Message opens the chat.
+ * The name opens their profile (F-C4), and its link is stretched over the
+ * whole card so clicking anywhere on it does too; Message opens the chat.
  */
 export default function RecommendedCard({ alum }) {
   return (
-    <Card as="article" className="home-card">
+    <Card as="article" className="home-card home-card--clickable">
       <div className="home-card__person">
         <Avatar user={alum} size="sm" />
         <h3 className="home-card__name">
@@ -24,10 +25,13 @@ export default function RecommendedCard({ alum }) {
       {alum.matchReasons?.length > 0 && (
         <p className="home-card__reason">{alum.matchReasons.join(' · ')}</p>
       )}
-      <Link to={paths.chat(alum.id)} className="home-card__action">
+      <Link
+        to={paths.chat(alum.id)}
+        className="home-card__action"
+        aria-label={`Message ${fullName(alum)}`}
+      >
         <Icon name="chat" />
         Message
-        <span className="visually-hidden"> {fullName(alum)}</span>
       </Link>
     </Card>
   )

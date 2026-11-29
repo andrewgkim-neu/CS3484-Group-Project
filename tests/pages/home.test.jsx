@@ -92,6 +92,16 @@ describe('F-C1–F-C5 Student home', () => {
     await expectPath(`/profile/${top.id}`)
   })
 
+  it('recommended cards are clickable as a whole, with Message as a separate link', async () => {
+    renderApp('/home', { as: 's1' })
+    const section = await region('Recommended Connections')
+    const card = within(section).getAllByRole('article')[0]
+    expect(card).toHaveClass('home-card--clickable') // stretched link, see Home.css
+    const links = within(card).getAllByRole('link')
+    expect(links).toHaveLength(2)
+    expect(links[1]).toHaveAccessibleName(/^Message /)
+  })
+
   it('F-C4: Message on a referral opens a chat with the alum who posted it', async () => {
     const user = userEvent.setup()
     renderApp('/home', { as: 's1' })

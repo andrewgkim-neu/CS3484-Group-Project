@@ -58,3 +58,32 @@
 .profile-card--compact .profile-card__name {
   font-size: var(--text-md);
 }
+
+/*
+ * Whole card is clickable ("stretched link"): the name's link gets an
+ * invisible layer covering the card. Actions sit above that layer so they
+ * stay clickable. The card shows the focus ring when the link has focus.
+ */
+.profile-card--clickable {
+  position: relative;
+}
+.profile-card--clickable .profile-card__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.profile-card--clickable .profile-card__name a:focus-visible {
+  outline: none;
+}
+.profile-card--clickable:has(.profile-card__name a:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.profile-card--clickable:hover .profile-card__name a {
+  text-decoration: underline;
+}
+.profile-card--clickable .profile-card__actions {
+  position: relative;
+  z-index: 1;
+}

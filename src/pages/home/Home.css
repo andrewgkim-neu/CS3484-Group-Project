@@ -201,6 +201,33 @@
   color: var(--color-text);
 }
 
+/* Whole person card is clickable: the name's link is stretched over the card
+   (same pattern as ProfileCard). Message sits above it and still works. */
+.home-card--clickable {
+  position: relative;
+}
+.home-card--clickable .home-card__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.home-card--clickable .home-card__name a:focus-visible {
+  outline: none;
+}
+.home-card--clickable:has(.home-card__name a:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.home-card--clickable:hover .home-card__name a {
+  text-decoration: underline;
+}
+.home-card--clickable .home-card__action {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
 .home-empty {
   color: var(--color-text-muted);
 }
