@@ -267,5 +267,216 @@
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-07-05T12:00:00.000Z"
+  },
+  {
+    "id": "a9",
+    "role": "alumni",
+    "email": "daniel.okoye@northeastern.edu",
+    "password": "password",
+    "firstName": "Daniel",
+    "lastName": "Okoye",
+    "pronouns": "he/him",
+    "gradYear": 2018,
+    "major": "Computer Science",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Microsoft",
+    "location": "Seattle, WA",
+    "bio": "Works on Azure developer tools. Glad to talk through new-grad offers and the co-op to full-time jump.",
+    "jobHistory": [
+      {
+        "company": "Microsoft",
+        "title": "Software Engineer",
+        "startDate": "2018-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["C#", "Azure", "TypeScript"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-daniel"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "a10",
+    "role": "alumni",
+    "email": "sofia.martinez@northeastern.edu",
+    "password": "password",
+    "firstName": "Sofia",
+    "lastName": "Martinez",
+    "pronouns": "she/her",
+    "gradYear": 2020,
+    "major": "Computer Science",
+    "currentTitle": "Site Reliability Engineer",
+    "currentCompany": "Stripe",
+    "location": "Remote",
+    "bio": "Keeps payments infrastructure running. Ask me about on-call, incident response, and SRE interviews.",
+    "jobHistory": [
+      {
+        "company": "Stripe",
+        "title": "Site Reliability Engineer",
+        "startDate": "2022-05",
+        "endDate": null
+      },
+      {
+        "company": "Fidelity Investments",
+        "title": "Software Engineer",
+        "startDate": "2020-07",
+        "endDate": "2022-04"
+      }
+    ],
+    "skills": ["Go", "Terraform", "Observability"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-sofia"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "a11",
+    "role": "alumni",
+    "email": "ethan.wright@northeastern.edu",
+    "password": "password",
+    "firstName": "Ethan",
+    "lastName": "Wright",
+    "pronouns": "he/him",
+    "gradYear": 2015,
+    "major": "Computer Science",
+    "currentTitle": "Staff Software Engineer",
+    "currentCompany": "Apple",
+    "location": "Cupertino, CA",
+    "bio": "iOS performance lead. Former co-op mentor; happy to review resumes for mobile roles.",
+    "jobHistory": [
+      {
+        "company": "Apple",
+        "title": "Staff Software Engineer",
+        "startDate": "2019-03",
+        "endDate": null
+      },
+      {
+        "company": "Toast",
+        "title": "Software Engineer",
+        "startDate": "2015-07",
+        "endDate": "2019-02"
+      }
+    ],
+    "skills": ["Swift", "iOS", "Performance"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-ethan"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "a12",
+    "role": "alumni",
+    "email": "grace.liu@northeastern.edu",
+    "password": "password",
+    "firstName": "Grace",
+    "lastName": "Liu",
+    "pronouns": "she/her",
+    "gradYear": 2021,
+    "major": "Computer Science",
+    "currentTitle": "Machine Learning Engineer",
+    "currentCompany": "Meta",
+    "location": "New York, NY",
+    "bio": "Builds ranking models for feeds. Can share how I moved from research co-ops into ML engineering.",
+    "jobHistory": [
+      {
+        "company": "Meta",
+        "title": "Machine Learning Engineer",
+        "startDate": "2021-08",
+        "endDate": null
+      }
+    ],
+    "skills": ["PyTorch", "Python", "Ranking"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-grace",
+      "github": "https://github.com/example-grace"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "a13",
+    "role": "alumni",
+    "email": "noah.fischer@northeastern.edu",
+    "password": "password",
+    "firstName": "Noah",
+    "lastName": "Fischer",
+    "pronouns": "he/him",
+    "gradYear": 2017,
+    "major": "Mechanical Engineering",
+    "currentTitle": "Mechanical Engineer",
+    "currentCompany": "Tesla",
+    "location": "Austin, TX",
+    "bio": "Designs battery pack enclosures. Happy to help with hardware co-op searches and portfolio reviews.",
+    "jobHistory": [
+      {
+        "company": "Tesla",
+        "title": "Mechanical Engineer",
+        "startDate": "2019-06",
+        "endDate": null
+      },
+      {
+        "company": "General Electric",
+        "title": "Design Engineer",
+        "startDate": "2017-07",
+        "endDate": "2019-05"
+      }
+    ],
+    "skills": ["CAD", "Manufacturing", "FEA"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-noah"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "a14",
+    "role": "alumni",
+    "email": "hannah.cohen@northeastern.edu",
+    "password": "password",
+    "firstName": "Hannah",
+    "lastName": "Cohen",
+    "pronouns": "she/her",
+    "gradYear": 2019,
+    "major": "Cybersecurity",
+    "currentTitle": "Security Engineer",
+    "currentCompany": "Klaviyo",
+    "location": "Boston, MA",
+    "bio": "Application security at a Boston startup. Heads-down on a launch right now, but feel free to say hi.",
+    "jobHistory": [
+      {
+        "company": "Klaviyo",
+        "title": "Security Engineer",
+        "startDate": "2021-09",
+        "endDate": null
+      },
+      {
+        "company": "Raytheon",
+        "title": "Cyber Analyst",
+        "startDate": "2019-07",
+        "endDate": "2021-08"
+      }
+    ],
+    "skills": ["Threat Modeling", "Python", "Cloud Security"],
+    "networkingStatus": "not_available",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-hannah"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-01T12:00:00.000Z"
   }
 ]
