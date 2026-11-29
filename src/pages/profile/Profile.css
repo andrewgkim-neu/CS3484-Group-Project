@@ -312,7 +312,9 @@
   left: calc(-1 * var(--space-5) + 1px);
   width: 10px;
   height: 10px;
-  border: 2px solid var(--color-brand);
+  border: 0;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-soft);
   border-radius: 50%;
   background: var(--color-surface);
 }

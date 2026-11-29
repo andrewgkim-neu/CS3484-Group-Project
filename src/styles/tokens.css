@@ -51,10 +51,18 @@
   --space-6: 2rem;
   --space-8: 3rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* One corner radius for every box and control: buttons, inputs, cards,
+     menus, dialogs, bubbles. --radius-full is only for things that are
+     round by nature (avatars, tags and badges, the switch). The -sm/-md/-lg
+     names are kept so older styles still work, and all equal --radius. */
+  --radius: 10px;
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
   --radius-full: 999px;
+
+  /* One stroke width for borders, and one focus ring. */
+  --stroke: 1px;
 
   /* Elevation: soft, layered shadows (a tight contact shadow plus a wide,
      faint ambient one) read as depth without looking heavy. */

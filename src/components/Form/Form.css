@@ -39,8 +39,7 @@
 .input[type='date']:focus,
 .input[type='time']:focus {
   outline: 2px solid var(--color-focus);
-  outline-offset: 0;
-  border-color: var(--color-focus);
+  outline-offset: 2px;
 }
 .field--error .input {
   border-color: var(--color-danger);
@@ -100,8 +99,7 @@
   border-color: var(--color-text-muted);
 }
 .dropdown--open .dropdown__button {
-  border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px var(--color-info-soft);
+  border-color: var(--color-text-muted);
 }
 .dropdown__button:disabled {
   cursor: not-allowed;
@@ -298,7 +296,7 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-4);
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   cursor: pointer;
@@ -316,7 +314,7 @@
   background: var(--color-brand-soft);
 }
 .choice-card:has(.choice-card__input:focus-visible) {
-  outline: 3px solid var(--color-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 .choice-card__input {
@@ -439,11 +437,11 @@
   color: var(--color-brand-hover);
   box-shadow:
     var(--shadow-sm),
-    inset 0 0 0 2px var(--color-brand);
+    inset 0 0 0 1px var(--color-brand);
 }
 .segmented__option:has(.segmented__input:focus-visible) {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 .segmented__input {
   position: absolute;
@@ -519,8 +517,8 @@
   min-width: 2.25em;
 }
 .switch:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 .switch:disabled {
