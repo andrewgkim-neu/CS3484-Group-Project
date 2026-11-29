@@ -23,6 +23,20 @@ describe('Post page', () => {
     )
   })
 
+  it('shows the trail Home › author › post', async () => {
+    renderApp('/posts/p1', { as: 's1' })
+    const trail = await screen.findByRole('navigation', { name: 'Breadcrumb' })
+    expect(
+      within(trail)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['Home', 'Maria Gonzalez', 'Open to giving referrals at Google'])
+    expect(within(trail).getByRole('link', { name: 'Maria Gonzalez' })).toHaveAttribute(
+      'href',
+      '/profile/a1',
+    )
+  })
+
   it('Message opens a chat with the alum, and says what it is for', async () => {
     const user = userEvent.setup()
     renderApp('/posts/p1', { as: 's1' })

@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { createPost } from '../../api'
 import {
+  Breadcrumbs,
   Button,
   Card,
   ConfirmDialog,
   Dropdown,
+  HOME_CRUMB,
   PageHeader,
   TagInput,
   TextArea,
@@ -104,6 +106,7 @@ export default function CreatePostPage() {
 
   return (
     <div className="create-post">
+      <Breadcrumbs items={[HOME_CRUMB, { label: 'New post' }]} />
       <PageHeader
         title="New post"
         subtitle="Share an opportunity or advice with Northeastern students."

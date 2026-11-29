@@ -133,7 +133,11 @@ export default function ChatThread({ userId }) {
         <Avatar user={other} size="md" />
         <div className="chat-thread__who">
           <h2 className="chat-thread__name">
-            <Link to={paths.profile(other.id)} aria-label={`${name}, view profile`}>
+            <Link
+              to={paths.profile(other.id)}
+              state={{ from: { label: 'Messages', to: paths.chat(other.id) } }}
+              aria-label={`${name}, view profile`}
+            >
               {name}
             </Link>
           </h2>
@@ -238,6 +242,7 @@ export default function ChatThread({ userId }) {
                   size="sm"
                   variant="secondary"
                   to={paths.schedule(other.id)}
+                  state={{ from: { label: 'Messages', to: paths.chat(other.id) } }}
                   aria-describedby="chat-tool-hint"
                 >
                   <Icon name="calendar" size={16} />

@@ -220,8 +220,10 @@ describe('F-C5 Search box on Home', () => {
     await expectCount(`${(await getAlumni()).length} alumni found`)
   })
 
-  it('the results page links back Home', async () => {
+  it('the results page shows the trail Home › Search alumni', async () => {
     renderApp('/search', { as: 's1' })
-    expect(await screen.findByRole('link', { name: '← Home' })).toHaveAttribute('href', '/home')
+    const trail = await screen.findByRole('navigation', { name: 'Breadcrumb' })
+    expect(within(trail).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/home')
+    expect(within(trail).getByText('Search alumni')).toHaveAttribute('aria-current', 'page')
   })
 })

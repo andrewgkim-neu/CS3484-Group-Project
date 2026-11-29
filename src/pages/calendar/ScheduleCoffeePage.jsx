@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { getMeetings, getPendingCoffeeInvites, getUser, sendCoffeeInvite } from '../../api'
 import {
   Avatar,
+  Breadcrumbs,
   Button,
+  crumbFrom,
   Card,
   EmptyState,
   ErrorMessage,
@@ -108,6 +110,7 @@ export default function ScheduleCoffeePage() {
   const [searchParams] = useSearchParams()
   const { user } = useSession()
   const navigate = useNavigate()
+  const location = useLocation()
   const { data: student, loading, error, reload } = useApi(() => getUser(userId), [userId])
   const { data: calendar } = useApi(
     () => Promise.all([getMeetings(user.id), getPendingCoffeeInvites(user.id)]),
@@ -210,9 +213,12 @@ export default function ScheduleCoffeePage() {
   const name = fullName(student)
   return (
     <div className="schedule">
-      <Button variant="ghost" size="sm" className="page-back" onClick={() => navigate(-1)}>
-        ← Back
-      </Button>
+      <Breadcrumbs
+        items={[
+          crumbFrom(location, { label: 'Calendar', to: paths.calendar, icon: 'calendar' }),
+          { label: `Coffee chat with ${name}` },
+        ]}
+      />
       <PageHeader
         title={`Coffee chat with ${name}`}
         subtitle={`${student.firstName} gets an invite in your chat and can accept or decline it.`}

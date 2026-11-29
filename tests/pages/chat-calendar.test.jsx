@@ -427,3 +427,20 @@ describe('F-H1–F-H4 Calendar', () => {
     expect(screen.queryByRole('button', { name: /Schedule a coffee chat on/ })).toBeNull()
   })
 })
+
+describe('Coffee chat cards link to the calendar', () => {
+  it('a pending invite links to its day, and a confirmed one to the calendar', async () => {
+    const user = userEvent.setup()
+    renderApp('/chat/a5', { as: 's1' })
+    const cards = await within(await log()).findAllByRole('article', { name: 'Coffee chat' })
+    const confirmed = cards.find((c) => c.textContent.includes('Coffee Chat Confirmed'))
+    const pending = cards.find((c) => c.textContent.includes('Request Pending'))
+    expect(within(confirmed).getByRole('link', { name: 'View in calendar' })).toHaveAttribute(
+      'href',
+      `/calendar?date=${localDate('2026-11-21T16:00:00.000Z')}`,
+    )
+    await user.click(within(pending).getByRole('link', { name: 'See that day in your calendar' }))
+    await expectPath('/calendar')
+    expect(await screen.findByRole('heading', { name: 'December 2026' })).toBeInTheDocument()
+  })
+})

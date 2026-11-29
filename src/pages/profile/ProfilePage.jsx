@@ -1,10 +1,20 @@
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { Navigate, useLocation, useParams } from 'react-router'
 import { getUser } from '../../api'
-import { Button, Card, EmptyState, ErrorMessage, Spinner } from '../../components'
+import {
+  Breadcrumbs,
+  Button,
+  Card,
+  crumbFrom,
+  EmptyState,
+  ErrorMessage,
+  HOME_CRUMB,
+  Spinner,
+} from '../../components'
 import { ROLES } from '../../constants'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
 import { paths } from '../../routes'
+import { fullName } from '../../utils/format'
 import ContactActions from './components/ContactActions'
 import ProfileSection from './components/ProfileSection'
 import ProfileSidebar from './components/ProfileSidebar'
@@ -27,7 +37,6 @@ export default function ProfilePage() {
   const { userId } = useParams()
   const { user: viewer } = useSession()
   const location = useLocation()
-  const navigate = useNavigate()
   const isPreview = userId === viewer.id && Boolean(location.state?.preview)
 
   const {
@@ -39,17 +48,16 @@ export default function ProfilePage() {
 
   if (userId === viewer.id && !isPreview) return <Navigate to={paths.myProfile} replace />
 
-  // Back returns to wherever you came from (e.g. search results with their
-  // filters, F-D8). If this page was opened directly, link Home instead.
-  const canGoBack = location.key !== 'default'
-  const backButton = canGoBack ? (
-    <Button variant="ghost" size="sm" className="page-back" onClick={() => navigate(-1)}>
-      ← Back
-    </Button>
-  ) : (
-    <Button variant="ghost" size="sm" className="page-back" to={paths.home}>
-      ← Home
-    </Button>
+  // The trail back: Home › (where you came from, e.g. search results with
+  // their filters, F-D8) › this person. The preview from /me goes back there.
+  const crumbs = (name) => (
+    <Breadcrumbs
+      items={
+        isPreview
+          ? [{ label: 'My Profile', to: paths.myProfile }, { label: 'How others see you' }]
+          : [HOME_CRUMB, crumbFrom(location, null), { label: name }]
+      }
+    />
   )
   // For a missing profile, students are offered Search (F-E5); alumni can't
   // use Search, so they get Home.
@@ -79,7 +87,7 @@ export default function ProfilePage() {
   if (hiddenFromViewer) {
     return (
       <div className="stack">
-        <div>{backButton}</div>
+        {crumbs(fullName(profile))}
         <EmptyState
           headingLevel={1}
           title="This alum has made their profile private"
@@ -95,7 +103,7 @@ export default function ProfilePage() {
   // sections on the right (stacked on narrow screens).
   return (
     <div className="profile-page">
-      {backButton}
+      {crumbs(fullName(profile))}
       {isPreview && (
         <p className="profile-preview-banner" role="status">
           Preview: this is how other people see your profile.

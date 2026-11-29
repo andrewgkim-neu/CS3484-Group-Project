@@ -3,7 +3,10 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { deletePost, getPost } from '../../api'
 import {
   Avatar,
+  Breadcrumbs,
   Button,
+  crumbFrom,
+  HOME_CRUMB,
   Card,
   ConfirmDialog,
   EmptyState,
@@ -51,17 +54,6 @@ export default function PostPage() {
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
-  const canGoBack = location.key !== 'default'
-  const back = canGoBack ? (
-    <Button variant="ghost" size="sm" className="page-back" onClick={() => navigate(-1)}>
-      ← Back
-    </Button>
-  ) : (
-    <Button variant="ghost" size="sm" className="page-back" to={paths.home}>
-      ← Home
-    </Button>
-  )
-
   if (loading) return <Spinner label="Loading post…" />
   if (error?.status === 404) {
     return (
@@ -77,6 +69,8 @@ export default function PostPage() {
   if (error) return <ErrorMessage error={error} onRetry={reload} />
 
   const author = post.author
+  // Links to the author's profile carry this post as the crumb to return to.
+  const fromHere = { from: { label: post.title, to: paths.post(post.id) } }
   const isMine = author?.id === user.id
   const typeLabel = POST_TYPES.find((t) => t.value === post.type)?.label ?? post.type
 
@@ -88,7 +82,17 @@ export default function PostPage() {
 
   return (
     <div className="post-page">
-      {back}
+      {/* Home › who posted it › this post (e.g. Home › Maria Gonzalez › Referrals at Google) */}
+      <Breadcrumbs
+        items={[
+          crumbFrom(location, HOME_CRUMB),
+          post.author && {
+            label: fullName(post.author),
+            to: paths.profile(post.author.id),
+          },
+          { label: post.title },
+        ]}
+      />
       <div className="post-layout">
         <Card as="article" className="post-main" aria-labelledby="post-title">
           <div className="post-main__tags">
@@ -116,7 +120,9 @@ export default function PostPage() {
               <Avatar user={author} size="md" />
               <div>
                 <p className="post-author__name">
-                  <Link to={paths.profile(author.id)}>{fullName(author)}</Link>
+                  <Link to={paths.profile(author.id)} state={fromHere}>
+                    {fullName(author)}
+                  </Link>
                 </p>
                 <p className="post-author__role">
                   {author.currentTitle} @ {author.currentCompany}
@@ -146,7 +152,11 @@ export default function PostPage() {
                 <p id="post-message-hint" className="post-author__hint">
                   Ask about this opening or request a referral
                 </p>
-                <Link to={paths.profile(author.id)} className="post-author__profile">
+                <Link
+                  to={paths.profile(author.id)}
+                  state={fromHere}
+                  className="post-author__profile"
+                >
                   View full profile
                 </Link>
               </div>

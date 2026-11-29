@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { Button } from '../../../components'
 import { ROLES } from '../../../constants'
 import { paths } from '../../../routes'
+import { fullName } from '../../../utils/format'
 
 /**
  * Contact buttons on someone else's profile, each with a one-line description
@@ -27,6 +28,7 @@ function contactActionsFor(viewer, profile) {
       key: 'schedule',
       label: 'Schedule Coffee Chat',
       to: paths.schedule(profile.id),
+      state: { from: { label: fullName(profile), to: paths.profile(profile.id) } },
       description: 'Invite them to a coffee chat at a date and time you pick',
       variant: 'secondary',
     })
@@ -44,6 +46,7 @@ export default function ContactActions({ viewer, profile }) {
           <div key={action.key} className="contact-actions__item">
             <Button
               to={action.to}
+              state={action.state}
               variant={action.variant ?? 'primary'}
               aria-describedby={descriptionId}
             >

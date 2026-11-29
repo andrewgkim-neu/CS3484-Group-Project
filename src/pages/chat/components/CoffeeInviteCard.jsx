@@ -72,9 +72,21 @@ export default function CoffeeInviteCard({ message, conversationId, viewer, othe
     ],
   ]
 
-  let actions = null
+  // Every live invite links to its day on the calendar: before answering
+  // (to check what else is on that day) and once confirmed.
+  const calendarLink = (pending || invite.status === INVITE_STATUSES.ACCEPTED) && (
+    <Link
+      className="request-card__link"
+      to={`${paths.calendar}?date=${toDateInputValue(invite.start)}`}
+    >
+      <Icon name="calendar" size={16} />
+      {pending ? 'See that day in your calendar' : 'View in calendar'}
+    </Link>
+  )
+
+  let buttons = null
   if (pending && !isSender) {
-    actions = (
+    buttons = (
       <>
         <Button
           size="sm"
@@ -95,22 +107,18 @@ export default function CoffeeInviteCard({ message, conversationId, viewer, othe
       </>
     )
   } else if (pending && isSender) {
-    actions = (
+    buttons = (
       <Button size="sm" variant="secondary" onClick={() => setConfirming('cancel')}>
         Cancel request
       </Button>
     )
-  } else if (invite.status === INVITE_STATUSES.ACCEPTED) {
-    actions = (
-      <Link
-        className="request-card__link"
-        to={`${paths.calendar}?date=${toDateInputValue(invite.start)}`}
-      >
-        <Icon name="calendar" size={16} />
-        View in calendar
-      </Link>
-    )
   }
+  const actions = (buttons || calendarLink) && (
+    <>
+      {buttons}
+      {calendarLink}
+    </>
+  )
 
   const footer = pending
     ? isSender

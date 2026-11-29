@@ -190,10 +190,6 @@ html[data-large-text] {
 
 /* "← Back" / "← Home" ghost link at the top of a page; its text lines up with
    the page's left edge. */
-.page-back {
-  align-self: flex-start;
-  margin-left: calc(-1 * var(--space-3));
-}
 
 /* Logged in: content sits to the right of the fixed side nav (NavBar.css),
    centered in the remaining space, and never closer than one gutter to it. */

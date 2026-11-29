@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { searchAlumni } from '../../api'
-import { Button, PageHeader } from '../../components'
+import { Button, PageHeader, Breadcrumbs, HOME_CRUMB } from '../../components'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
-import { paths } from '../../routes'
 import SearchFilters from './SearchFilters'
 import SearchResults from './SearchResults'
 import { activeFilterCount, hasActiveFilters, toApiFilters } from './filterParams'
@@ -42,9 +41,7 @@ export default function SearchPage() {
   // spot in the side nav.
   return (
     <>
-      <Button variant="ghost" size="sm" className="page-back" to={paths.home}>
-        ← Home
-      </Button>
+      <Breadcrumbs items={[HOME_CRUMB, { label: 'Search alumni' }]} />
       <PageHeader
         title="Search alumni"
         subtitle="Narrow down by major, company, or role, then reach out."

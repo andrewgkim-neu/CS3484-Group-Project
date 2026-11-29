@@ -420,7 +420,16 @@
 .request-card__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
+}
+/* The calendar link sits after any buttons, pushed to the far side. */
+.request-card__actions .request-card__link {
+  margin-left: auto;
+  min-height: 32px;
+}
+.request-card__actions .request-card__link:only-child {
+  margin-left: 0;
 }
 .request-card__link {
   display: inline-flex;

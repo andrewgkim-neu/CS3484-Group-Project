@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router'
 import { getSuggestedAlumni } from '../../api'
 import { Button, EmptyState, ErrorMessage, ProfileCard, Spinner } from '../../components'
 import { useApi } from '../../hooks/useApi'
@@ -11,6 +12,10 @@ export default function SearchResults({ alumni, loading, error, onRetry, onClear
   // The count is always rendered (even while loading) so screen readers hear
   // each update in the same live region.
   const count = loading || error || !alumni ? null : alumni.length
+  // Profiles opened from here get a "Search results" crumb that returns to
+  // these exact filters (F-D8).
+  const location = useLocation()
+  const fromResults = { from: { label: 'Search results', to: `/search${location.search}` } }
 
   return (
     <section className="search-results" aria-labelledby="search-results-heading">
@@ -27,7 +32,7 @@ export default function SearchResults({ alumni, loading, error, onRetry, onClear
         <ul className="grid search-results__list">
           {alumni.map((alum) => (
             <li key={alum.id}>
-              <ProfileCard user={alum} />
+              <ProfileCard user={alum} linkState={fromResults} />
             </li>
           ))}
         </ul>

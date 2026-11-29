@@ -139,25 +139,44 @@ describe('F-E4–F-E5 Hidden and missing profiles', () => {
 })
 
 describe('F-D8 Back to search results', () => {
-  it('F-D8: Back from a profile restores the same filters and results', async () => {
+  it('F-D8: the Search results crumb on a profile restores the same filters and results', async () => {
     const user = userEvent.setup()
     renderApp('/search?major=Data+Science', { as: 's1' })
     await screen.findByRole('heading', { name: '2 alumni found' })
 
     await user.click(screen.getByRole('link', { name: 'Aisha Mohammed' }))
     await findName('Aisha Mohammed')
-    await user.click(screen.getByRole('button', { name: '← Back' }))
+    const trail = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    expect(within(trail).getByText('Aisha Mohammed')).toHaveAttribute('aria-current', 'page')
+    await user.click(within(trail).getByRole('link', { name: 'Search results' }))
 
     await screen.findByRole('heading', { name: '2 alumni found' })
     expect(currentPath()).toBe('/search')
     expect(dropdown('Major')).toHaveTextContent('Data Science')
   })
 
-  it('a profile opened directly offers a link Home instead of Back', async () => {
+  it('a profile opened directly shows the trail Home › name', async () => {
     renderApp('/profile/a1', { as: 's1' })
     await findName('Maria Gonzalez')
-    expect(screen.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/home')
-    expect(screen.queryByRole('button', { name: '← Back' })).not.toBeInTheDocument()
+    const trail = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    expect(
+      within(trail)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['Home', 'Maria Gonzalez'])
+    expect(within(trail).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/home')
+  })
+
+  it('a profile opened from a chat shows Home › Messages › name', async () => {
+    const user = userEvent.setup()
+    renderApp('/chat/a1', { as: 's1' })
+    await user.click(await screen.findByRole('link', { name: 'Maria Gonzalez, view profile' }))
+    await findName('Maria Gonzalez')
+    const trail = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    expect(within(trail).getByRole('link', { name: 'Messages' })).toHaveAttribute(
+      'href',
+      '/chat/a1',
+    )
   })
 
   it('IR10: Search → result → Send Message takes 2 clicks from the search page', async () => {

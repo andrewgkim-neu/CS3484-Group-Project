@@ -27,6 +27,7 @@ export default function ProfileCard({
   footer,
   compact = false,
   linkToProfile = true,
+  linkState,
   maxSkills = 4,
 }) {
   if (!user) return null
@@ -48,7 +49,13 @@ export default function ProfileCard({
         <Avatar user={user} size={compact ? 'sm' : 'md'} />
         <div className="profile-card__identity">
           <h3 className="profile-card__name">
-            {linkToProfile ? <Link to={paths.profile(user.id)}>{name}</Link> : name}
+            {linkToProfile ? (
+              <Link to={paths.profile(user.id)} state={linkState}>
+                {name}
+              </Link>
+            ) : (
+              name
+            )}
           </h3>
           <p className="profile-card__headline">{userHeadline(user)}</p>
         </div>
