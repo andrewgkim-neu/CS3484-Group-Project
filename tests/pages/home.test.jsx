@@ -70,6 +70,40 @@ describe('F-C1–F-C5 Student home', () => {
     expect(await getSuggestedAlumni('s1', 6)).toHaveLength(6)
   })
 
+  it('× (Not interested) removes a suggestion, moves focus to Undo, and Undo brings it back', async () => {
+    const user = userEvent.setup()
+    const [top] = await getSuggestedAlumni('s1', 6)
+    const name = `${top.firstName} ${top.lastName}`
+    renderApp('/home', { as: 's1' })
+    const section = await region('Recommended Connections')
+
+    await user.click(within(section).getByRole('button', { name: `Not interested in ${name}` }))
+    await waitFor(() => expect(cardNames(section)).not.toContain(name))
+    const undo = within(section).getByRole('button', { name: 'Undo' })
+    expect(section).toHaveTextContent(`You won’t see ${name} in your suggestions.`)
+    expect(undo).toHaveFocus()
+    expect(within(section).getByText(/Showing 1–3 of 6/)).toBeInTheDocument() // next match filled in
+
+    await user.click(undo)
+    await waitFor(() => expect(cardNames(section)).toContain(name))
+    expect(within(section).queryByRole('button', { name: 'Undo' })).toBeNull()
+  })
+
+  it('a dismissed suggestion stays hidden after leaving and coming back', async () => {
+    const user = userEvent.setup()
+    const [top] = await getSuggestedAlumni('s1', 6)
+    const name = `${top.firstName} ${top.lastName}`
+    const { unmount } = renderApp('/home', { as: 's1' })
+    const section = await region('Recommended Connections')
+    await user.click(within(section).getByRole('button', { name: `Not interested in ${name}` }))
+    await waitFor(() => expect(cardNames(section)).not.toContain(name))
+    unmount()
+
+    renderApp('/home', { as: 's1' })
+    const again = await region('Recommended Connections')
+    expect(cardNames(again)).not.toContain(name)
+  })
+
   it('See all alumni opens the full search results', async () => {
     const user = userEvent.setup()
     renderApp('/home', { as: 's1' })

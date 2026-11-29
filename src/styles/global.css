@@ -180,7 +180,7 @@ a {
     padding-bottom: var(--tabbar-height);
   }
   .app-shell--sidenav .app-main {
-    padding-inline: var(--space-4);
+    padding-inline: 20px;
   }
   .app-shell--sidenav .skip-link:focus {
     left: var(--space-2);

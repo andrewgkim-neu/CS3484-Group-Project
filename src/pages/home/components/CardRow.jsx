@@ -9,13 +9,27 @@ import { Icon } from '../../../components'
  *          getKey={(a) => a.id} renderItem={(a) => <RecommendedCard alum={a} />} />
  *
  * `action` (optional) goes next to the arrows, e.g. a "See all" link.
+ * `notice` (optional) shows under the header, e.g. an Undo message.
  *
  * Accessible: arrows have labels, are disabled at the ends, and a live status
  * says which cards are showing ("Showing 4–6 of 6").
  */
-export default function CardRow({ title, items, pageSize = 3, getKey, renderItem, empty, action }) {
+export default function CardRow({
+  title,
+  items,
+  pageSize = 3,
+  getKey,
+  renderItem,
+  empty,
+  action,
+  notice,
+}) {
   const headingId = useId()
-  const [start, setStart] = useState(0)
+  const [requestedStart, setStart] = useState(0)
+  // If items were removed (e.g. a dismissed suggestion), don't stay on a page
+  // that no longer has anything on it.
+  const lastPageStart = Math.max(0, Math.floor((items.length - 1) / pageSize) * pageSize)
+  const start = Math.min(requestedStart, lastPageStart)
   const visible = items.slice(start, start + pageSize)
   const canGoBack = start > 0
   const canGoForward = start + pageSize < items.length
@@ -38,7 +52,7 @@ export default function CardRow({ title, items, pageSize = 3, getKey, renderItem
                 <button
                   type="button"
                   className="card-row__arrow"
-                  onClick={() => setStart((s) => Math.max(0, s - pageSize))}
+                  onClick={() => setStart(Math.max(0, start - pageSize))}
                   disabled={!canGoBack}
                   aria-label={`Previous ${noun}`}
                 >
@@ -47,7 +61,7 @@ export default function CardRow({ title, items, pageSize = 3, getKey, renderItem
                 <button
                   type="button"
                   className="card-row__arrow"
-                  onClick={() => setStart((s) => s + pageSize)}
+                  onClick={() => setStart(start + pageSize)}
                   disabled={!canGoForward}
                   aria-label={`More ${noun}`}
                 >
@@ -58,6 +72,7 @@ export default function CardRow({ title, items, pageSize = 3, getKey, renderItem
           </div>
         )}
       </div>
+      {notice}
       {items.length === 0 ? (
         empty
       ) : (

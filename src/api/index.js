@@ -27,6 +27,8 @@ export {
   getStudents,
   searchAlumni,
   getSuggestedAlumni,
+  dismissSuggestion,
+  restoreSuggestion,
   updateUser,
 } from './users'
 

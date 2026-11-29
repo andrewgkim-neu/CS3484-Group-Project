@@ -236,6 +236,64 @@
   align-self: flex-start;
 }
 
+/* × "Not interested" on recommended cards; sits above the stretched link. */
+.home-card__dismiss {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.home-card__dismiss:hover {
+  background: var(--color-neutral-soft);
+  color: var(--color-text);
+}
+/* Keep the name clear of the × button. */
+.home-card--clickable .home-card__person {
+  padding-right: var(--space-6);
+}
+
+/* "You won't see X in your suggestions. Undo" */
+.home-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  animation: home-fade-in var(--duration-base) var(--ease-out);
+}
+.home-notice__undo {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.home-notice__undo:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.home-notice__undo:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
 .home-empty {
   color: var(--color-text-muted);
 }

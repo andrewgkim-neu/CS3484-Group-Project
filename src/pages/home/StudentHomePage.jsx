@@ -1,8 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { getPosts, getSuggestedAlumni } from '../../api'
+import { dismissSuggestion, getPosts, getSuggestedAlumni, restoreSuggestion } from '../../api'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
 import { paths } from '../../routes'
+import { fullName } from '../../utils/format'
 import HomeSearchBar from '../search/HomeSearchBar'
 import CardRow from './components/CardRow'
 import HomeHeader from './components/HomeHeader'
@@ -23,12 +25,33 @@ const OPENING_TYPES = ['referral', 'hiring']
  *   F-C3 openings newest first, with company and apply-by date
  *   F-C4 names open profiles; Message opens the chat
  *   F-C5 the Search box opens /search?q=…
+ *
+ * Suggestions can be dismissed (× "Not interested"); the next best alum takes
+ * the spot, and an Undo message appears (lectures 9 and 12: let people correct
+ * the system's suggestions at no cost).
  */
 export default function StudentHomePage() {
   const { user } = useSession()
   const suggestions = useApi(() => getSuggestedAlumni(user.id, 6), [user.id], { live: true })
   const posts = useApi(() => getPosts(), [], { live: true })
   const openings = (posts.data ?? []).filter((p) => OPENING_TYPES.includes(p.type))
+
+  // The most recently dismissed alum, for the Undo message.
+  const [dismissed, setDismissed] = useState(null)
+  const undoRef = useRef(null)
+  const handleDismiss = async (alum) => {
+    await dismissSuggestion(user.id, alum.id)
+    setDismissed(alum)
+  }
+  const handleUndo = async () => {
+    const alum = dismissed
+    setDismissed(null)
+    await restoreSuggestion(user.id, alum.id)
+  }
+  // The card that had focus is gone, so move focus to Undo instead of losing it.
+  useEffect(() => {
+    if (dismissed) undoRef.current?.focus()
+  }, [dismissed])
 
   return (
     <div className="home">
@@ -49,7 +72,24 @@ export default function StudentHomePage() {
           title="Recommended Connections"
           items={suggestions.data ?? []}
           getKey={(alum) => alum.id}
-          renderItem={(alum) => <RecommendedCard alum={alum} />}
+          renderItem={(alum) => <RecommendedCard alum={alum} onDismiss={handleDismiss} />}
+          notice={
+            dismissed && (
+              <div className="home-notice" role="status">
+                <span>
+                  You won’t see <strong>{fullName(dismissed)}</strong> in your suggestions.
+                </span>
+                <button
+                  ref={undoRef}
+                  type="button"
+                  className="home-notice__undo"
+                  onClick={handleUndo}
+                >
+                  Undo
+                </button>
+              </div>
+            )
+          }
           action={
             <Link to={paths.search} className="card-row__see-all">
               See all alumni

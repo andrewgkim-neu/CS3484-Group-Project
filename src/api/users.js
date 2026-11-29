@@ -81,15 +81,17 @@ export async function searchAlumni(filters = {}) {
  * target companies, and target roles. (Kevin owns the home page and may
  * change this scoring.)
  * Each result has an extra `matchReasons: string[]` field.
+ * Alumni the student dismissed ("Not interested") are left out.
  */
 export async function getSuggestedAlumni(studentId, limit = 6) {
   await delay()
   const student = requireUser(studentId)
   const targetCompanies = student.targetCompanies ?? []
   const targetRoles = student.targetRoles ?? []
+  const dismissed = new Set(student.dismissedSuggestions ?? [])
 
   return db()
-    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded)
+    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && !dismissed.has(u.id))
     .map((alum) => {
       const matchReasons = []
       if (student.major && alum.major === student.major)
@@ -104,6 +106,33 @@ export async function getSuggestedAlumni(studentId, limit = 6) {
     .sort((a, b) => b.matchReasons.length - a.matchReasons.length)
     .slice(0, limit)
     .map(({ alum, matchReasons }) => ({ ...toPublicUser(alum), matchReasons }))
+}
+
+/**
+ * Hide an alum from a student's suggestions ("Not interested"). Saved on the
+ * student, so it lasts across sessions. Returns the updated list of hidden ids.
+ */
+export async function dismissSuggestion(studentId, alumniId) {
+  await delay()
+  const student = requireUser(studentId)
+  if (student.role !== ROLES.STUDENT) throw new ApiError('Only students get suggestions', 403)
+  requireUser(alumniId)
+  const hidden = new Set(student.dismissedSuggestions ?? [])
+  hidden.add(alumniId)
+  student.dismissedSuggestions = [...hidden]
+  commit()
+  return [...student.dismissedSuggestions]
+}
+
+/** Undo dismissSuggestion: show that alum in suggestions again. */
+export async function restoreSuggestion(studentId, alumniId) {
+  await delay()
+  const student = requireUser(studentId)
+  student.dismissedSuggestions = (student.dismissedSuggestions ?? []).filter(
+    (id) => id !== alumniId,
+  )
+  commit()
+  return [...student.dismissedSuggestions]
 }
 
 /**

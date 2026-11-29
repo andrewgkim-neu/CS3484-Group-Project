@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  dismissSuggestion,
   getAlumni,
   getSuggestedAlumni,
+  restoreSuggestion,
   getUser,
   searchAlumni,
   updateUser,
@@ -101,6 +103,27 @@ describe('getSuggestedAlumni', () => {
 
   it('F-C1: respects the limit', async () => {
     expect((await getSuggestedAlumni('s1', 2)).length).toBe(2)
+  })
+
+  it('leaves out alumni the student dismissed, and the next match takes the spot', async () => {
+    const before = await getSuggestedAlumni('s1', 6)
+    await dismissSuggestion('s1', before[0].id)
+    const after = await getSuggestedAlumni('s1', 6)
+    expect(after.map((a) => a.id)).not.toContain(before[0].id)
+    expect(after).toHaveLength(6) // a 7th match fills the gap
+  })
+
+  it('restoring a dismissed alum shows them again', async () => {
+    const [top] = await getSuggestedAlumni('s1', 6)
+    await dismissSuggestion('s1', top.id)
+    await restoreSuggestion('s1', top.id)
+    expect((await getSuggestedAlumni('s1', 6))[0].id).toBe(top.id)
+  })
+
+  it('dismissing the same alum twice keeps one entry; only students can dismiss', async () => {
+    await dismissSuggestion('s1', 'a1')
+    expect(await dismissSuggestion('s1', 'a1')).toEqual(['a1'])
+    await expect(dismissSuggestion('a2', 'a1')).rejects.toMatchObject({ status: 403 })
   })
 })
 
