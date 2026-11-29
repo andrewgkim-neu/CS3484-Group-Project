@@ -76,11 +76,25 @@ export async function searchAlumni(filters = {}) {
     .map(toPublicUser)
 }
 
+/** Why a non-matching alum is still worth suggesting. */
+const OPEN_REASONS = {
+  open_to_referrals: 'Open to giving referrals',
+  open_to_chat: 'Open to chatting with students',
+}
+
 /**
- * Basic "suggested alumni" for a student: scores alumni by shared major,
- * target companies, and target roles. (Kevin owns the home page and may
- * change this scoring.)
- * Each result has an extra `matchReasons: string[]` field.
+ * Suggested alumni for a student, best first. (Kevin owns the home page and
+ * may change this scoring.)
+ *
+ * 1. Matches: alumni who share the student's major, work at a target company,
+ *    or have a target role, ranked by how many of those they share.
+ * 2. If there are fewer than `limit` matches, the list is topped up with other
+ *    alumni who are open to helping (open to referrals first, then open to
+ *    chat), so there's always something to browse. "Not available" alumni
+ *    are never used to top up.
+ *
+ * Each result has `matchReasons: string[]` (why it's suggested) and
+ * `matched: boolean` (true for real matches, false for top-ups).
  * Alumni the student dismissed ("Not interested") are left out.
  */
 export async function getSuggestedAlumni(studentId, limit = 6) {
@@ -90,7 +104,7 @@ export async function getSuggestedAlumni(studentId, limit = 6) {
   const targetRoles = student.targetRoles ?? []
   const dismissed = new Set(student.dismissedSuggestions ?? [])
 
-  return db()
+  const scored = db()
     .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && !dismissed.has(u.id))
     .map((alum) => {
       const matchReasons = []
@@ -102,10 +116,28 @@ export async function getSuggestedAlumni(studentId, limit = 6) {
       if (role) matchReasons.push(`Works as ${alum.currentTitle}`)
       return { alum, matchReasons }
     })
+
+  const matches = scored
     .filter((x) => x.matchReasons.length > 0)
     .sort((a, b) => b.matchReasons.length - a.matchReasons.length)
+    .map((x) => ({ ...x, matched: true }))
+
+  const statusOrder = Object.keys(OPEN_REASONS)
+  const topUps = scored
+    .filter((x) => x.matchReasons.length === 0 && OPEN_REASONS[x.alum.networkingStatus])
+    .sort(
+      (a, b) =>
+        statusOrder.indexOf(a.alum.networkingStatus) - statusOrder.indexOf(b.alum.networkingStatus),
+    )
+    .map(({ alum }) => ({
+      alum,
+      matchReasons: [OPEN_REASONS[alum.networkingStatus]],
+      matched: false,
+    }))
+
+  return [...matches, ...topUps]
     .slice(0, limit)
-    .map(({ alum, matchReasons }) => ({ ...toPublicUser(alum), matchReasons }))
+    .map(({ alum, matchReasons, matched }) => ({ ...toPublicUser(alum), matchReasons, matched }))
 }
 
 /**

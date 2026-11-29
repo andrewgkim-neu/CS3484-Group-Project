@@ -305,6 +305,18 @@
   outline-color: var(--color-text-inverse);
 }
 
+.home-hint {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  font-size: var(--text-sm);
+}
+.home-hint a {
+  color: inherit;
+  font-weight: 700;
+}
+
 .home-empty {
   color: var(--color-text-muted);
 }

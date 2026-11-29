@@ -4,7 +4,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { getSuggestedAlumni, updateUser } from '../../src/api'
+import { dismissSuggestion, getSuggestedAlumni, updateUser } from '../../src/api'
 import { TEST_NOW } from '../setup'
 import { currentPath, renderApp } from '../helpers/renderApp'
 
@@ -156,15 +156,28 @@ describe('F-C1–F-C5 Student home', () => {
     await expectPath('/chat/a1')
   })
 
-  it('shows a helpful message when there are no suggestions', async () => {
+  it('with no real matches, still suggests alumni open to helping, and nudges to fill in the profile', async () => {
     await updateUser('s1', { major: '', targetCompanies: [], targetRoles: [] })
     renderApp('/home', { as: 's1' })
     const section = await region('Recommended Connections')
-    expect(within(section).getByText(/No suggestions yet/)).toBeInTheDocument()
+    expect(await within(section).findByText(/open to helping students/)).toBeInTheDocument()
     expect(within(section).getByRole('link', { name: 'your profile' })).toHaveAttribute(
       'href',
       '/me',
     )
+    // There are still cards to browse, with arrows to see more
+    expect(within(section).getAllByRole('article')).toHaveLength(3)
+    expect(
+      within(section).getByRole('button', { name: 'More recommended connections' }),
+    ).toBeEnabled()
+  })
+
+  it('shows the empty message only when there is truly nobody to suggest', async () => {
+    const all = await getSuggestedAlumni('s1', 100)
+    for (const alum of all) await dismissSuggestion('s1', alum.id)
+    renderApp('/home', { as: 's1' })
+    const section = await region('Recommended Connections')
+    expect(within(section).getByText(/No suggestions yet/)).toBeInTheDocument()
   })
 })
 

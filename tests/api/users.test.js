@@ -105,6 +105,30 @@ describe('getSuggestedAlumni', () => {
     expect((await getSuggestedAlumni('s1', 2)).length).toBe(2)
   })
 
+  it('tops up with alumni open to helping when there are too few matches (never "not available")', async () => {
+    await updateUser('s1', { major: '', targetCompanies: [], targetRoles: [] })
+    const suggestions = await getSuggestedAlumni('s1', 6)
+    expect(suggestions).toHaveLength(6)
+    expect(suggestions.every((s) => !s.matched)).toBe(true)
+    expect(suggestions.every((s) => s.networkingStatus !== 'not_available')).toBe(true)
+    // Open to referrals before open to chat
+    const statuses = suggestions.map((s) => s.networkingStatus)
+    const firstChat = statuses.indexOf('open_to_chat')
+    expect(statuses.slice(firstChat === -1 ? statuses.length : firstChat)).not.toContain(
+      'open_to_referrals',
+    )
+    expect(suggestions[0].matchReasons).toEqual(['Open to giving referrals'])
+  })
+
+  it('real matches always come before top-ups', async () => {
+    await updateUser('s1', { targetCompanies: [], targetRoles: [] }) // keep the CS major only
+    const suggestions = await getSuggestedAlumni('s1', 100)
+    const firstTopUp = suggestions.findIndex((s) => !s.matched)
+    expect(firstTopUp).toBeGreaterThan(0)
+    expect(suggestions.slice(firstTopUp).every((s) => !s.matched)).toBe(true)
+    expect(suggestions.slice(0, firstTopUp).every((s) => s.major === 'Computer Science')).toBe(true)
+  })
+
   it('leaves out alumni the student dismissed, and the next match takes the spot', async () => {
     const before = await getSuggestedAlumni('s1', 6)
     await dismissSuggestion('s1', before[0].id)

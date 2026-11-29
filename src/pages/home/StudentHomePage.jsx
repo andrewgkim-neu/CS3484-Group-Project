@@ -35,6 +35,9 @@ export default function StudentHomePage() {
   const suggestions = useApi(() => getSuggestedAlumni(user.id, 6), [user.id], { live: true })
   const posts = useApi(() => getPosts(), [], { live: true })
   const openings = (posts.data ?? []).filter((p) => OPENING_TYPES.includes(p.type))
+  // Only "open to help" top-ups, no real matches: nudge them to fill in their profile.
+  const noRealMatches =
+    suggestions.data?.length > 0 && !suggestions.data.some((alum) => alum.matched)
 
   // The most recently dismissed alum, for the Undo message.
   const [dismissed, setDismissed] = useState(null)
@@ -74,20 +77,31 @@ export default function StudentHomePage() {
           getKey={(alum) => alum.id}
           renderItem={(alum) => <RecommendedCard alum={alum} onDismiss={handleDismiss} />}
           notice={
-            dismissed && (
-              <div className="home-notice" role="status">
-                <span>
-                  You won’t see <strong>{fullName(dismissed)}</strong> in your suggestions.
-                </span>
-                <button
-                  ref={undoRef}
-                  type="button"
-                  className="home-notice__undo"
-                  onClick={handleUndo}
-                >
-                  Undo
-                </button>
-              </div>
+            (dismissed || noRealMatches) && (
+              <>
+                {noRealMatches && (
+                  <p className="home-hint">
+                    These alumni are open to helping students. Add your major, target companies, and
+                    roles to <Link to={paths.myProfile}>your profile</Link> for more personal
+                    suggestions.
+                  </p>
+                )}
+                {dismissed && (
+                  <div className="home-notice" role="status">
+                    <span>
+                      You won’t see <strong>{fullName(dismissed)}</strong> in your suggestions.
+                    </span>
+                    <button
+                      ref={undoRef}
+                      type="button"
+                      className="home-notice__undo"
+                      onClick={handleUndo}
+                    >
+                      Undo
+                    </button>
+                  </div>
+                )}
+              </>
             )
           }
           action={
