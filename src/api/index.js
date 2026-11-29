@@ -19,6 +19,9 @@ export {
   verifyEmail,
   completeOnboarding,
   devLoginAs,
+  resetPassword,
+  changePassword,
+  deleteAccount,
 } from './auth'
 
 export {

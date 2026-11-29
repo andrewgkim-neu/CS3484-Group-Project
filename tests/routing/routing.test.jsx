@@ -22,7 +22,7 @@ describe('route guards', () => {
   it('F-A7: sends unverified users to /verify', async () => {
     const user = await signup({
       email: 'fresh@northeastern.edu',
-      password: 'password123',
+      password: 'password123!',
       role: 'student',
     })
     renderApp('/home', { as: user.id })
@@ -33,7 +33,7 @@ describe('route guards', () => {
     const { verifyEmail } = await import('../../src/api')
     const user = await signup({
       email: 'fresh.alum@northeastern.edu',
-      password: 'password123',
+      password: 'password123!',
       role: 'alumni',
     })
     await verifyEmail(user.id, '123456')
