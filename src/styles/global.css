@@ -73,6 +73,21 @@ a {
     scroll-behavior: auto !important;
   }
 }
+/* Settings → Accessibility → Reduce motion: the same, for people who want it
+   in AlumNU without changing their whole device. */
+[data-reduce-motion] *,
+[data-reduce-motion] *::before,
+[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+/* Settings → Accessibility → Larger text: every size is in rem, so this
+   scales the whole interface by about 12%. */
+html[data-large-text] {
+  font-size: 112.5%;
+}
 
 /* ---------- Layout helpers ---------- */
 .container {

@@ -21,9 +21,9 @@ import { useApi } from '../../hooks/useApi'
 import { paths } from '../../routes'
 import {
   formatDuration,
+  fromDateAndTime,
   formatTime,
   fullName,
-  isSameDay,
   toDateInputValue,
   userHeadline,
 } from '../../utils/format'
@@ -33,7 +33,7 @@ const DURATION_OPTIONS = COFFEE_DURATIONS.map((m) => ({ value: m, label: `${m} m
 
 function startOf(form) {
   if (!form.date || !form.time) return null
-  return new Date(`${form.date}T${form.time}`)
+  return fromDateAndTime(form.date, form.time)
 }
 
 function validate(form) {
@@ -172,7 +172,7 @@ export default function ScheduleCoffeePage() {
             pending: true,
           })),
       ]
-        .filter((b) => isSameDay(b.start, `${form.date}T12:00`))
+        .filter((b) => toDateInputValue(b.start) === form.date)
         .sort((a, b) => a.start.localeCompare(b.start))
     : []
   const start = startOf(form)

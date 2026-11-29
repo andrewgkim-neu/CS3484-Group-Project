@@ -1,7 +1,10 @@
 // Users: students and alumni share one table, distinguished by `role`.
 
-import { ROLES } from '../constants'
+import { DEFAULT_SETTINGS, ROLES } from '../constants'
 import { commit, db, delay, requireUser, toPublicUser, ApiError, findUser } from './db'
+
+/** Users who turned off "Show my profile" (Settings, F-I2) stay out of lists and search. */
+const isListed = (u) => u.settings?.profileVisible !== false
 
 const includes = (haystack, needle) =>
   String(haystack ?? '')
@@ -18,14 +21,14 @@ export async function getUser(id) {
 export async function getAlumni() {
   await delay()
   return db()
-    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded)
+    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && isListed(u))
     .map(toPublicUser)
 }
 
 export async function getStudents() {
   await delay()
   return db()
-    .users.filter((u) => u.role === ROLES.STUDENT && u.onboarded)
+    .users.filter((u) => u.role === ROLES.STUDENT && u.onboarded && isListed(u))
     .map(toPublicUser)
 }
 
@@ -44,7 +47,7 @@ export async function searchAlumni(filters = {}) {
   const { query, major, secondMajor, company, role, networkingStatus } = filters
   const majorsOf = (u) => [u.major, u.secondMajor].filter(Boolean)
   return db()
-    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded)
+    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && isListed(u))
     .filter((u) => !major || majorsOf(u).includes(major))
     .filter((u) => !major || !secondMajor || majorsOf(u).includes(secondMajor))
     .filter((u) => !networkingStatus || u.networkingStatus === networkingStatus)
@@ -105,7 +108,9 @@ export async function getSuggestedAlumni(studentId, limit = 6) {
   const dismissed = new Set(student.dismissedSuggestions ?? [])
 
   const scored = db()
-    .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && !dismissed.has(u.id))
+    .users.filter(
+      (u) => u.role === ROLES.ALUMNI && u.onboarded && isListed(u) && !dismissed.has(u.id),
+    )
     .map((alum) => {
       const matchReasons = []
       if (student.major && alum.major === student.major)
@@ -177,6 +182,24 @@ export async function updateUser(id, patch) {
   // eslint-disable-next-line no-unused-vars
   const { id: _id, role, email, password, ...safe } = patch ?? {}
   Object.assign(user, safe)
+  commit()
+  return toPublicUser(user)
+}
+
+/**
+ * Save one or more Settings preferences (F-I2). Merged into user.settings,
+ * so callers send only what changed. Returns the user with every setting
+ * filled in (defaults for anything never set).
+ * @param {string} userId
+ * @param {Partial<typeof DEFAULT_SETTINGS>} patch
+ */
+export async function updateSettings(userId, patch) {
+  await delay()
+  const user = requireUser(userId)
+  const allowed = Object.fromEntries(
+    Object.entries(patch ?? {}).filter(([key]) => key in DEFAULT_SETTINGS),
+  )
+  user.settings = { ...DEFAULT_SETTINGS, ...user.settings, ...allowed }
   commit()
   return toPublicUser(user)
 }

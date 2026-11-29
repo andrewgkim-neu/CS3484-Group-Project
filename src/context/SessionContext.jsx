@@ -17,6 +17,7 @@ import {
 import { useNavigate } from 'react-router'
 import * as api from '../api'
 import { ROLES } from '../constants'
+import { setDisplayTimeZone } from '../utils/format'
 
 const SessionContext = createContext(null)
 
@@ -48,6 +49,18 @@ export function SessionProvider({ children }) {
     }
   }, [])
 
+  // Settings (F-I2): show times in the chosen zone. Set during render so every
+  // child formats with it on this same render.
+  setDisplayTimeZone(user?.settings?.timeZone)
+  // Settings → Accessibility: page-wide switches read by global.css.
+  const reduceMotion = Boolean(user?.settings?.reduceMotion)
+  const largeText = Boolean(user?.settings?.largeText)
+  useEffect(() => {
+    const root = document.documentElement
+    root.toggleAttribute('data-reduce-motion', reduceMotion)
+    root.toggleAttribute('data-large-text', largeText)
+  }, [reduceMotion, largeText])
+
   const value = useMemo(
     () => ({
       user,
@@ -72,12 +85,25 @@ export function SessionProvider({ children }) {
        * the URL happen in one update; otherwise the route guard would see a
        * logged-out user on a protected page and bounce them to /login first.
        */
-      logout: async ({ redirectTo } = {}) => {
+      logout: async ({ redirectTo, state } = {}) => {
         await api.logout()
         startTransition(() => {
           setUser(null)
-          if (redirectTo) navigate(redirectTo, { replace: true })
+          if (redirectTo) navigate(redirectTo, { replace: true, state })
         })
+      },
+      /**
+       * Delete the logged-in account (F-I3), then go to `redirectTo`. The page
+       * changes first, in the same update that clears the user, so the route
+       * guard never bounces through /login and drops `state` (e.g. a notice).
+       */
+      deleteAccount: async ({ redirectTo, state } = {}) => {
+        const id = user?.id
+        startTransition(() => {
+          setUser(null)
+          if (redirectTo) navigate(redirectTo, { replace: true, state })
+        })
+        await api.deleteAccount(id)
       },
       /** DEV ONLY: switch to any user without a password. */
       switchUser: async (userId) => {

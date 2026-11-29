@@ -27,6 +27,7 @@ export const paths = {
   profile: (userId = ':userId') => `/profile/${userId}`,
   myProfile: '/me',
   editProfile: '/me/edit',
+  settings: '/settings',
 
   chatList: '/chat',
   chat: (userId = ':userId') => `/chat/${userId}`,

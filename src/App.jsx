@@ -30,6 +30,7 @@ import SearchPage from './pages/search/SearchPage'
 import CalendarPage from './pages/calendar/CalendarPage'
 import ScheduleCoffeePage from './pages/calendar/ScheduleCoffeePage'
 import ChatPage from './pages/chat/ChatPage'
+import SettingsPage from './pages/settings/SettingsPage'
 
 export default function App() {
   return (
@@ -60,6 +61,7 @@ export default function App() {
           <Route path={paths.chat()} element={<ChatPage />} />
           <Route path={paths.calendar} element={<CalendarPage />} />
           <Route path={paths.post()} element={<PostPage />} />
+          <Route path={paths.settings} element={<SettingsPage />} />
         </Route>
 
         {/* Students only */}

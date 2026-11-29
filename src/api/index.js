@@ -33,6 +33,7 @@ export {
   dismissSuggestion,
   restoreSuggestion,
   updateUser,
+  updateSettings,
 } from './users'
 
 export { getPosts, getPost, createPost, deletePost } from './posts'

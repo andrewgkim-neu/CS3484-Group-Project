@@ -52,7 +52,7 @@ describe('F-E6–F-E7 My profile', () => {
   })
 
   // F-E7 (Profile menu → View/Edit Profile) is tested in tests/routing/routing.test.jsx.
-  it.todo('F-E7: Edit Profile Here in Settings opens /me (Settings page not built yet)')
+  // F-E7 "Edit Profile Here" in Settings is tested in settings.test.jsx.
 })
 
 describe('F-E8–F-E9 Saving a section', () => {

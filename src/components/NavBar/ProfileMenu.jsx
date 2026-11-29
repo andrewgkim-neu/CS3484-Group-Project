@@ -6,7 +6,7 @@ import Icon from '../Icon/Icon'
 
 /**
  * The Profile item at the bottom of the side nav (Diagram 3, "Profile Menu").
- * A disclosure button that opens View/Edit Profile and Sign out.
+ * A disclosure button that opens View/Edit Profile, Settings, and Sign out.
  * (Settings joins the list once the Settings page exists.)
  *
  * Closes on Esc (focus returns to the button), on clicking outside, and after
@@ -33,7 +33,8 @@ export default function ProfileMenu({ user, onSignOut }) {
     return () => document.removeEventListener('mousedown', handlePointerDown)
   }, [open])
 
-  const onProfilePage = location.pathname.startsWith(paths.myProfile)
+  const onProfilePage =
+    location.pathname.startsWith(paths.myProfile) || location.pathname === paths.settings
 
   return (
     <div
@@ -52,6 +53,12 @@ export default function ProfileMenu({ user, onSignOut }) {
             <Link to={paths.myProfile} className="profile-menu__item">
               <Icon name="pencil" />
               View/Edit Profile
+            </Link>
+          </li>
+          <li>
+            <Link to={paths.settings} className="profile-menu__item">
+              <Icon name="settings" />
+              Settings
             </Link>
           </li>
           <li>

@@ -84,3 +84,35 @@ export const REFERRAL_STATUSES = {
 export function networkingStatusLabel(value) {
   return NETWORKING_STATUSES.find((s) => s.value === value)?.label ?? value
 }
+
+/**
+ * Settings page preferences (F-I2) and their defaults. Stored on user.settings.
+ *   profileVisible  show my profile in other people's search and suggestions
+ *   timeZone        '' = use this device's time zone, or an IANA name
+ *   meetingLength   default coffee chat length in minutes (alumni)
+ *   meetingLink     default video link for coffee chat invites (alumni)
+ *   reduceMotion    turn off animations, on top of the OS setting
+ *   largeText       make all text about 12% larger
+ */
+export const DEFAULT_SETTINGS = {
+  profileVisible: true,
+  timeZone: '',
+  meetingLength: 30,
+  meetingLink: '',
+  reduceMotion: false,
+  largeText: false,
+}
+
+export const TIME_ZONES = [
+  { value: 'America/New_York', label: 'Eastern Time (Boston, New York)' },
+  { value: 'America/Chicago', label: 'Central Time (Chicago)' },
+  { value: 'America/Denver', label: 'Mountain Time (Denver)' },
+  { value: 'America/Los_Angeles', label: 'Pacific Time (Seattle, San Francisco)' },
+  { value: 'America/Toronto', label: 'Toronto' },
+  { value: 'Europe/London', label: 'London' },
+  { value: 'Europe/Berlin', label: 'Central Europe (Berlin, Paris)' },
+  { value: 'Asia/Kolkata', label: 'India (Kolkata)' },
+  { value: 'Asia/Shanghai', label: 'China (Shanghai)' },
+  { value: 'Asia/Tokyo', label: 'Japan (Tokyo)' },
+  { value: 'UTC', label: 'UTC' },
+]

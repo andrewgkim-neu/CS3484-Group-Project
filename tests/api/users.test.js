@@ -165,3 +165,25 @@ describe('updateUser', () => {
     expect((await login('alex.chen@northeastern.edu', 'password')).id).toBe('s1')
   })
 })
+
+describe('settings (F-I2)', () => {
+  it('merges preferences over the defaults and ignores unknown keys', async () => {
+    const { updateSettings } = await import('../../src/api')
+    const user = await updateSettings('a1', { meetingLength: 45, isAdmin: true })
+    expect(user.settings).toMatchObject({ meetingLength: 45, profileVisible: true, timeZone: '' })
+    expect(user.settings).not.toHaveProperty('isAdmin')
+    const again = await updateSettings('a1', { timeZone: 'UTC' })
+    expect(again.settings).toMatchObject({ meetingLength: 45, timeZone: 'UTC' })
+  })
+
+  it('hides people who turned off "Show my profile" from lists and suggestions', async () => {
+    const { updateSettings, getAlumni, getStudents, getSuggestedAlumni, searchAlumni } =
+      await import('../../src/api')
+    await updateSettings('a1', { profileVisible: false })
+    await updateSettings('s2', { profileVisible: false })
+    expect((await getAlumni()).map((u) => u.id)).not.toContain('a1')
+    expect((await searchAlumni({})).map((u) => u.id)).not.toContain('a1')
+    expect((await getSuggestedAlumni('s1')).map((u) => u.id)).not.toContain('a1')
+    expect((await getStudents()).map((u) => u.id)).not.toContain('s2')
+  })
+})

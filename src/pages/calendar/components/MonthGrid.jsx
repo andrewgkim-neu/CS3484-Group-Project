@@ -8,7 +8,11 @@ function monthDays(year, month) {
   const first = new Date(year, month, 1)
   const daysInMonth = new Date(year, month + 1, 0).getDate()
   const weeks = Math.ceil((first.getDay() + daysInMonth) / 7)
-  return Array.from({ length: weeks * 7 }, (_, i) => new Date(year, month, 1 - first.getDay() + i))
+  return Array.from(
+    { length: weeks * 7 },
+    // Noon, so the day never shifts when shown in another time zone.
+    (_, i) => new Date(year, month, 1 - first.getDay() + i, 12),
+  )
 }
 
 /**
