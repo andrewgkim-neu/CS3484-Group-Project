@@ -20,6 +20,7 @@ export const paths = {
 
   home: '/home',
   newPost: '/posts/new',
+  post: (postId = ':postId') => `/posts/${postId}`,
 
   search: '/search',
   profile: (userId = ':userId') => `/profile/${userId}`,

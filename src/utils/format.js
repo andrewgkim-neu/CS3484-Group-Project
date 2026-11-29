@@ -40,3 +40,26 @@ export function timeAgo(iso) {
   if (seconds < 7 * 86400) return `${Math.floor(seconds / 86400)}d ago`
   return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 }
+
+/**
+ * A calendar date with no time ("2026-12-15") → "Dec 15" (or "Dec 15, 2026"
+ * with { year: true }). Read as UTC so it never shifts a day in other time zones.
+ */
+export function formatPlainDate(yyyyMmDd, { year = false } = {}) {
+  const [y, m, d] = String(yyyyMmDd).split('-').map(Number)
+  if (!y || !m || !d) return ''
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    ...(year && { year: 'numeric' }),
+    timeZone: 'UTC',
+  })
+}
+
+/** Whole days from today until a "YYYY-MM-DD" date (0 = today, negative = past). */
+export function daysUntil(yyyyMmDd, today = new Date()) {
+  const [y, m, d] = String(yyyyMmDd).split('-').map(Number)
+  const target = Date.UTC(y, m - 1, d)
+  const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  return Math.round((target - start) / 86_400_000)
+}

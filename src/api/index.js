@@ -32,7 +32,7 @@ export {
   updateUser,
 } from './users'
 
-export { getPosts, createPost, deletePost } from './posts'
+export { getPosts, getPost, createPost, deletePost } from './posts'
 
 export {
   getConversations,

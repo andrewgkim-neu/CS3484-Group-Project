@@ -15,12 +15,6 @@
   flex-shrink: 0;
 }
 
-/* Ghost button whose text lines up with the cards' left edge. */
-.profile-back {
-  margin-left: calc(-1 * var(--space-3));
-  align-self: flex-start;
-}
-
 .profile-preview-banner {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);

@@ -148,11 +148,6 @@
   padding-left: calc(var(--space-3) + 26px);
 }
 
-/* "← Home" link, aligned with the page's left edge. */
-.search-back {
-  margin: 0 0 var(--space-2) calc(-1 * var(--space-3));
-}
-
 /* Filters panel under the Home search box. */
 .home-search__filters-button[aria-expanded='true'] {
   border-color: var(--color-text);

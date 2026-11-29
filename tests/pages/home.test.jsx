@@ -168,12 +168,13 @@ describe('F-C1–F-C5 Student home', () => {
     expect(within(section).getByRole('button', { name: 'Previous open referrals' })).toHaveFocus()
   })
 
-  it('referral cards are clickable as a whole, with one link (Message <alum>)', async () => {
+  it('referral cards open the post page from anywhere, with Message as a separate shortcut', async () => {
     renderApp('/home', { as: 's1' })
     const section = await region('Open Referrals')
     const card = within(section).getAllByRole('article')[0]
-    expect(card).toHaveClass('home-card--post-link') // stretched link, see Home.css
-    expect(within(card).getAllByRole('link')).toHaveLength(1)
+    expect(card).toHaveClass('home-card--post-link') // stretched title link, see Home.css
+    const links = within(card).getAllByRole('link')
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/posts/p1', '/chat/a1'])
   })
 
   it('F-C4: Message on a referral opens a chat with the alum who posted it', async () => {

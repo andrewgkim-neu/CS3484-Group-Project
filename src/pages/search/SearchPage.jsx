@@ -42,7 +42,7 @@ export default function SearchPage() {
   // spot in the side nav.
   return (
     <>
-      <Button variant="ghost" size="sm" className="search-back" to={paths.home}>
+      <Button variant="ghost" size="sm" className="page-back" to={paths.home}>
         ← Home
       </Button>
       <PageHeader

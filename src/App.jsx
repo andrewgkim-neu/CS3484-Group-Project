@@ -18,6 +18,7 @@ import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 // Kevin: home + posts
 import CreatePostPage from './pages/home/CreatePostPage'
 import HomePage from './pages/home/HomePage'
+import PostPage from './pages/home/PostPage'
 import LandingPage from './pages/landing/LandingPage'
 // Lok Ye: search + profiles
 import EditProfilePage from './pages/profile/EditProfilePage'
@@ -56,6 +57,7 @@ export default function App() {
           <Route path={paths.chatList} element={<ChatPage />} />
           <Route path={paths.chat()} element={<ChatPage />} />
           <Route path={paths.calendar} element={<CalendarPage />} />
+          <Route path={paths.post()} element={<PostPage />} />
         </Route>
 
         {/* Students only */}

@@ -356,25 +356,34 @@
   font-weight: 700;
 }
 
-/* Whole referral card is clickable: "Message <alum>" is stretched over the card. */
+/* Whole referral card opens the post page: the title link is stretched over
+   the card. "Message <alum>" sits above it as a separate shortcut. */
 .home-card--post-link {
   position: relative;
 }
-.home-card--post-link .home-card__action::after {
+.home-card--post-link .home-card__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.home-card--post-link .home-card__title a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
-.home-card--post-link .home-card__action:focus-visible {
+.home-card--post-link .home-card__title a:focus-visible {
   outline: none;
 }
-.home-card--post-link:has(.home-card__action:focus-visible) {
+.home-card--post-link:has(.home-card__title a:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
-.home-card--post-link:hover .home-card__action {
+.home-card--post-link:hover .home-card__title a {
   text-decoration: underline;
+}
+.home-card--post-link .home-card__action {
+  position: relative;
+  z-index: 1;
 }
 
 .home-empty {

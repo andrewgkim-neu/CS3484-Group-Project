@@ -43,11 +43,11 @@ export default function ProfilePage() {
   // filters, F-D8). If this page was opened directly, link Home instead.
   const canGoBack = location.key !== 'default'
   const backButton = canGoBack ? (
-    <Button variant="ghost" size="sm" className="profile-back" onClick={() => navigate(-1)}>
+    <Button variant="ghost" size="sm" className="page-back" onClick={() => navigate(-1)}>
       ← Back
     </Button>
   ) : (
-    <Button variant="ghost" size="sm" className="profile-back" to={paths.home}>
+    <Button variant="ghost" size="sm" className="page-back" to={paths.home}>
       ← Home
     </Button>
   )
