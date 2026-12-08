@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local SQLite database (recreate with npm run db:reset)
+server/data/

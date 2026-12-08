@@ -59,15 +59,16 @@ npm install
 npm run dev        # open http://localhost:5173
 ```
 
-| Command            | What it does                                  |
-| ------------------ | --------------------------------------------- |
-| `npm run dev`      | Dev server with hot reload                    |
-| `npm test`         | Run tests in watch mode (reruns on save)      |
-| `npm run test:run` | Run all tests once                            |
-| `npm run build`    | Production build into `dist/`                 |
-| `npm run preview`  | Serve the production build locally            |
-| `npm run lint`     | Lint with oxlint                              |
-| `npm run format`   | Auto-format `src/` and `tests/` with Prettier |
+| Command            | What it does                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `npm run dev`      | Dev server with hot reload                                                              |
+| `npm test`         | Run tests in watch mode (reruns on save)                                                |
+| `npm run test:run` | Run all tests once                                                                      |
+| `npm run build`    | Production build into `dist/`                                                           |
+| `npm run preview`  | Serve the production build locally                                                      |
+| `npm run lint`     | Lint with oxlint                                                                        |
+| `npm run format`   | Auto-format `src/`, `tests/` and `server/` with Prettier                                |
+| `npm run db:reset` | Build the SQLite database from the mock data (see [server/README.md](server/README.md)) |
 
 ## Testing
 
@@ -125,6 +126,8 @@ src/
   constants.js    MAJORS, NETWORKING_STATUSES, POST_TYPES, ROLES...
   routes.js       Every URL in the app, plus helpers like paths.chat(id)
   App.jsx         The route table
+server/
+  db/             SQLite database: schema, seeding from src/data, reading rows back (see server/README.md)
 tests/            Automated tests (see tests/README.md)
 ```
 
