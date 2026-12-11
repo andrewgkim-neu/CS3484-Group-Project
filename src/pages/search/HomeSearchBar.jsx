@@ -1,12 +1,12 @@
 import { useId, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Dropdown, Icon, TextField } from '../../components'
+import { Button, Dropdown, Icon, TagInput } from '../../components'
 import { MAJORS, NETWORKING_STATUSES } from '../../constants'
 import { paths } from '../../routes'
 import { EMPTY_FILTERS, toSearchParams } from './filterParams'
 import './SearchPage.css'
 
-const NO_FILTERS = { major: '', company: '', role: '', status: '' }
+const NO_FILTERS = { major: '', company: [], role: [], status: '' }
 
 /**
  * The search box at the top of the student Home page (Final Prototype;
@@ -23,7 +23,10 @@ export default function HomeSearchBar() {
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState(NO_FILTERS)
   const [showFilters, setShowFilters] = useState(false)
-  const activeCount = Object.values(filters).filter((v) => v.trim()).length
+  const activeCount = Object.values(filters).reduce(
+    (sum, v) => sum + (Array.isArray(v) ? v.length : v.trim() ? 1 : 0),
+    0,
+  )
   const setFilter = (key) => (value) => setFilters((f) => ({ ...f, [key]: value }))
 
   const handleSubmit = (e) => {
@@ -81,19 +84,21 @@ export default function HomeSearchBar() {
             value={filters.major}
             onChange={setFilter('major')}
           />
-          <TextField
+          <TagInput
+            inline
+            variant="company"
             label="Company"
             placeholder="Current or past"
             value={filters.company}
-            onChange={(e) => setFilter('company')(e.target.value)}
-            autoComplete="off"
+            onChange={setFilter('company')}
           />
-          <TextField
+          <TagInput
+            inline
             label="Job role"
             placeholder="e.g. Product"
             value={filters.role}
-            onChange={(e) => setFilter('role')(e.target.value)}
-            autoComplete="off"
+            onChange={setFilter('role')}
+            variant="company"
           />
           <Dropdown
             label="Networking status"

@@ -239,6 +239,41 @@
   gap: var(--space-2);
 }
 
+/* Chips inside the input box (TagInput `inline`): the wrapper looks like the
+   input and the real <input> is borderless and fills the leftover space. */
+.tag-input--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  height: auto;
+  min-height: 44px;
+  padding-block: var(--space-1);
+}
+.tag-input--inline:focus-within {
+  border-color: var(--color-text-muted);
+  box-shadow: var(--focus-ring, 0 0 0 1px var(--color-text-muted));
+}
+/* Let each chip be a direct item of the box so chips and the text field
+   share one wrapping row instead of the chips taking their own line. */
+.tag-input--inline .tag-list {
+  display: contents;
+}
+.tag-input__field {
+  flex: 1 1 3rem; /* small basis so the text stays beside a chip in a narrow box */
+  min-width: 3rem;
+  padding: var(--space-1) 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+/* The box shows the focus ring (see :focus-within above), not the inner input. */
+.tag-input--inline .tag-input__field:focus-visible {
+  outline: 0;
+}
+
 /* ---------- Dropdown (custom, styled select; see Dropdown.jsx) ---------- */
 .dropdown {
   position: relative;

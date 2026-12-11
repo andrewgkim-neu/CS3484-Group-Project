@@ -19,10 +19,18 @@ describe('F-D8 search filters ↔ URL query string', () => {
       major: 'Computer Science',
       combined: true,
       major2: 'Mathematics',
-      company: 'HubSpot',
-      role: 'SRE',
+      company: ['HubSpot'],
+      role: ['SRE'],
       status: 'open_to_chat',
     })
+  })
+
+  it('reads repeated company and role params as lists', () => {
+    const params = new URLSearchParams('company=Google&company=Meta&role=SRE')
+    expect(readFilters(params)).toMatchObject({ company: ['Google', 'Meta'], role: ['SRE'] })
+    expect(toSearchParams(readFilters(params)).toString()).toBe(
+      'company=Google&company=Meta&role=SRE',
+    )
   })
 
   it('reads an empty URL as no filters', () => {
@@ -35,7 +43,7 @@ describe('F-D8 search filters ↔ URL query string', () => {
   })
 
   it('leaves empty filters out of the URL', () => {
-    expect(toSearchParams({ ...EMPTY_FILTERS, company: 'Google' }).toString()).toBe(
+    expect(toSearchParams({ ...EMPTY_FILTERS, company: ['Google'] }).toString()).toBe(
       'company=Google',
     )
   })
@@ -52,7 +60,7 @@ describe('F-D8 search filters ↔ URL query string', () => {
 
 describe('F-D1–F-D5 search filters → API arguments', () => {
   it('trims values and leaves out empty ones', () => {
-    expect(toApiFilters({ ...EMPTY_FILTERS, q: '  datadog ', role: '   ' })).toEqual({
+    expect(toApiFilters({ ...EMPTY_FILTERS, q: '  datadog ', role: ['   '] })).toEqual({
       query: 'datadog',
       major: undefined,
       secondMajor: undefined,

@@ -97,7 +97,12 @@ export async function searchStudents(filters = {}) {
  */
 export async function searchAlumni(filters = {}) {
   await delay()
-  const { query, major, secondMajor, company, role, networkingStatus } = filters
+  const { query, major, secondMajor, networkingStatus } = filters
+  // company / role take one string or a list; an alum matching ANY entry passes.
+  const toList = (v) => [v].flat().filter(Boolean)
+  const companies = toList(filters.company)
+  const roles = toList(filters.role)
+  const matchesAny = (list, ...fields) => list.some((item) => fields.some((f) => includes(f, item)))
   const majorsOf = (u) => [u.major, u.secondMajor].filter(Boolean)
   return db()
     .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && isListed(u))
@@ -106,15 +111,13 @@ export async function searchAlumni(filters = {}) {
     .filter((u) => !networkingStatus || u.networkingStatus === networkingStatus)
     .filter(
       (u) =>
-        !company ||
-        includes(u.currentCompany, company) ||
-        u.jobHistory?.some((j) => includes(j.company, company)),
+        !companies.length ||
+        matchesAny(companies, u.currentCompany, ...(u.jobHistory ?? []).map((j) => j.company)),
     )
     .filter(
       (u) =>
-        !role ||
-        includes(u.currentTitle, role) ||
-        u.jobHistory?.some((j) => includes(j.title, role)),
+        !roles.length ||
+        matchesAny(roles, u.currentTitle, ...(u.jobHistory ?? []).map((j) => j.title)),
     )
     .filter((u) => {
       if (!query) return true

@@ -11,8 +11,8 @@ export const EMPTY_FILTERS = Object.freeze({
   major: '', // F-D2
   combined: false, // combined-major toggle (F-D3)
   major2: '', // second major, only used when `combined` is on (F-D3)
-  company: '', // F-D4
-  role: '', // F-D4
+  company: [], // F-D4: chips; an alum matches ANY of them
+  role: [], // F-D4: chips; an alum matches ANY of them
   status: '', // networking status
 })
 
@@ -28,17 +28,23 @@ export function readFilters(searchParams) {
     major: get('major'),
     combined: searchParams.get('combined') === '1',
     major2: get('major2'),
-    company: get('company'),
-    role: get('role'),
+    // Repeated params (?company=Google&company=Meta); a single old link still works.
+    company: searchParams.getAll('company').filter(Boolean),
+    role: searchParams.getAll('role').filter(Boolean),
     status: get('status'),
   }
 }
 
+const LIST_KEYS = ['company', 'role']
+
 /** Turn filters back into URLSearchParams, leaving out anything empty. */
 export function toSearchParams(filters) {
   const params = new URLSearchParams()
-  for (const key of ['q', 'major', 'company', 'role', 'status']) {
+  for (const key of ['q', 'major', 'status']) {
     if (filters[key]) params.set(key, filters[key])
+  }
+  for (const key of LIST_KEYS) {
+    for (const item of filters[key] ?? []) params.append(key, item)
   }
   if (filters.combined) {
     params.set('combined', '1')
@@ -50,19 +56,27 @@ export function toSearchParams(filters) {
 /** Map UI filters to the arguments searchAlumni() expects. */
 export function toApiFilters(filters) {
   const clean = (value) => value?.trim() || undefined
+  const list = (items) => {
+    const cleaned = (items ?? []).map((i) => i.trim()).filter(Boolean)
+    return cleaned.length ? cleaned : undefined
+  }
   return {
     query: clean(filters.q),
     major: clean(filters.major),
     secondMajor: filters.combined ? clean(filters.major2) : undefined,
-    company: clean(filters.company),
-    role: clean(filters.role),
+    company: list(filters.company),
+    role: list(filters.role),
     networkingStatus: clean(filters.status),
   }
 }
 
 /** How many filters are changing the results (shown on the mobile "Filters" button). */
 export function activeFilterCount(filters) {
-  return Object.values(toApiFilters(filters)).filter(Boolean).length
+  // Each chip counts on its own.
+  return Object.values(toApiFilters(filters)).reduce(
+    (sum, v) => sum + (Array.isArray(v) ? v.length : v ? 1 : 0),
+    0,
+  )
 }
 
 /** True when any filter would change the results. */

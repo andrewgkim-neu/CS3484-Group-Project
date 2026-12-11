@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { searchAlumni } from '../../api'
-import { Button, PageHeader, Breadcrumbs, HOME_CRUMB } from '../../components'
+import { Button, Icon, PageHeader, Breadcrumbs, HOME_CRUMB } from '../../components'
 import { ROLES } from '../../constants'
 import { useSession } from '../../context/SessionContext'
 import { useApi } from '../../hooks/useApi'
@@ -54,6 +54,25 @@ function AlumniSearchPage({ user }) {
         title="Search alumni"
         subtitle="Narrow down by major, company, or role, then reach out."
       />
+      <form
+        className="search-bar"
+        role="search"
+        aria-label="Search by keyword"
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <span className="home-search__icon">
+          <Icon name="search" size={18} />
+        </span>
+        <input
+          className="input home-search__input"
+          type="search"
+          aria-label="Keyword"
+          placeholder="Name, company, role, or skill"
+          autoComplete="off"
+          value={filters.q}
+          onChange={(e) => setFilter('q', e.target.value)}
+        />
+      </form>
       <div className="search-layout">
         <Button
           variant="secondary"

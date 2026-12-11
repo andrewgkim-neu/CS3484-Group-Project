@@ -61,21 +61,34 @@ describe('F-D1–F-D5 Alumni search filters', () => {
 
   it('F-D4: Company matches past positions too', async () => {
     const user = await openSearch()
-    await user.type(screen.getByLabelText('Company'), 'Wayfair') // Maria's previous job
+    await user.type(screen.getByLabelText('Company'), 'Wayfair{Enter}') // Maria's previous job
     await expectCount('1 alum found')
     expect(resultNames()).toEqual(['Maria Gonzalez'])
   })
 
   it('F-D4: Job role matches current or past titles', async () => {
     const user = await openSearch()
-    await user.type(screen.getByLabelText('Job role'), 'product')
+    await user.type(screen.getByLabelText('Job role'), 'product{Enter}')
     await expectCount('2 alumni found')
+  })
+
+  it('Company chips: Enter adds a chip, several chips match any of them, and × removes one', async () => {
+    const user = await openSearch()
+    await user.type(screen.getByLabelText('Company'), 'Wayfair{Enter}')
+    await expectCount('1 alum found')
+    expect(screen.getByRole('button', { name: 'Remove Wayfair' })).toBeInTheDocument()
+
+    await user.type(screen.getByLabelText('Company'), 'Spotify{Enter}')
+    await expectCount('2 alumni found') // Wayfair OR Spotify, not both
+
+    await user.click(screen.getByRole('button', { name: 'Remove Wayfair' }))
+    await expectCount('1 alum found')
   })
 
   it('F-D5: filters combine with AND, and the count matches the cards shown', async () => {
     const user = await openSearch()
     await chooseOption(user, 'Major', 'Computer Science')
-    await user.type(screen.getByLabelText('Company'), 'HubSpot')
+    await user.type(screen.getByLabelText('Company'), 'HubSpot{Enter}')
     await expectCount('1 alum found')
     expect(resultNames()).toEqual(['Marcus Johnson'])
   })
@@ -104,7 +117,7 @@ describe('F-D6–F-D7 No results and clearing filters', () => {
     const total = (await getAlumni()).length
     await user.type(screen.getByLabelText('Keyword'), 'engineer')
     await chooseOption(user, 'Major', 'Computer Science')
-    await user.type(screen.getByLabelText('Company'), 'Google')
+    await user.type(screen.getByLabelText('Company'), 'Google{Enter}')
     await expectCount('1 alum found')
 
     await user.click(screen.getByRole('button', { name: 'Clear filters' }))
@@ -112,7 +125,7 @@ describe('F-D6–F-D7 No results and clearing filters', () => {
     await expectCount(`${total} alumni found`)
     expect(screen.getByLabelText('Keyword')).toHaveValue('')
     expect(dropdown('Major')).toHaveTextContent('Any major')
-    expect(screen.getByLabelText('Company')).toHaveValue('')
+    expect(screen.queryByRole('button', { name: 'Remove Google' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Clear filters' })).toBeDisabled()
   })
 
@@ -136,7 +149,10 @@ describe('F-D8–F-D9 Results, links, and the URL', () => {
     const toggle = screen.getByRole('button', { name: 'Filters, 2 selected' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(toggle).toHaveTextContent('2')
-    expect(toggle).toHaveAttribute('aria-controls', screen.getByRole('search').id)
+    expect(toggle).toHaveAttribute(
+      'aria-controls',
+      screen.getByRole('search', { name: 'Filter alumni' }).id,
+    )
     await user.click(toggle)
     expect(screen.getByRole('button', { name: 'Hide filters, 2 selected' })).toHaveAttribute(
       'aria-expanded',
@@ -176,7 +192,7 @@ describe('F-D8–F-D9 Results, links, and the URL', () => {
     renderApp('/search?major=Data+Science&company=Spotify', { as: 's1' })
     await expectCount('1 alum found')
     expect(dropdown('Major')).toHaveTextContent('Data Science')
-    expect(screen.getByLabelText('Company')).toHaveValue('Spotify')
+    expect(screen.getByRole('button', { name: 'Remove Spotify' })).toBeInTheDocument()
   })
 })
 
@@ -203,14 +219,14 @@ describe('F-C5 Search box on Home', () => {
     await user.click(filtersButton)
     expect(filtersButton).toHaveAttribute('aria-expanded', 'true')
     await chooseOption(user, 'Major', 'Data Science')
-    await user.type(screen.getByLabelText('Company'), 'Spotify')
+    await user.type(screen.getByLabelText('Company'), 'Spotify{Enter}')
     expect(screen.getByRole('button', { name: 'Filters, 2 selected' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Search' }))
     await waitFor(() => expect(currentPath()).toBe('/search'))
     await expectCount('1 alum found')
     expect(dropdown('Major')).toHaveTextContent('Data Science')
-    expect(screen.getByLabelText('Company')).toHaveValue('Spotify')
+    expect(screen.getByRole('button', { name: 'Remove Spotify' })).toBeInTheDocument()
   })
 
   it('an empty search opens every alum', async () => {
