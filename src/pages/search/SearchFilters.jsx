@@ -1,4 +1,4 @@
-import { Button, Checkbox, Dropdown, TextField } from '../../components'
+import { Button, Checkbox, Dropdown, TagInput } from '../../components'
 import { MAJORS, NETWORKING_STATUSES } from '../../constants'
 
 /**
@@ -9,8 +9,6 @@ import { MAJORS, NETWORKING_STATUSES } from '../../constants'
  * Enter just keeps focus where it is.
  */
 export default function SearchFilters({ id, open, filters, onChange, onClear, canClear }) {
-  const text = (key) => (e) => onChange(key, e.target.value)
-
   return (
     <form
       id={id}
@@ -19,15 +17,6 @@ export default function SearchFilters({ id, open, filters, onChange, onClear, ca
       aria-label="Filter alumni"
       onSubmit={(e) => e.preventDefault()}
     >
-      <TextField
-        label="Keyword"
-        type="search"
-        hint="Name, job title, company, or skill"
-        value={filters.q}
-        onChange={text('q')}
-        autoComplete="off"
-      />
-
       <Dropdown
         label="Major"
         options={MAJORS}
@@ -53,19 +42,21 @@ export default function SearchFilters({ id, open, filters, onChange, onClear, ca
         />
       )}
 
-      <TextField
+      <TagInput
+        inline
+        variant="company"
         label="Company"
         hint="Current or past"
         value={filters.company}
-        onChange={text('company')}
-        autoComplete="off"
+        onChange={(value) => onChange('company', value)}
       />
-      <TextField
+      <TagInput
+        inline
+        variant="company"
         label="Job role"
         hint="Current or past, e.g. Product"
         value={filters.role}
-        onChange={text('role')}
-        autoComplete="off"
+        onChange={(value) => onChange('role', value)}
       />
 
       <Dropdown

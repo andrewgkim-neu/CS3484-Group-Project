@@ -46,6 +46,10 @@ describe('searchAlumni', () => {
     expect(ids(await searchAlumni({ company: 'Wayfair' }))).toEqual(['a1'])
   })
 
+  it('F-D4: several companies match an alum at ANY of them', async () => {
+    expect(ids(await searchAlumni({ company: ['Wayfair', 'hubspot'] }))).toEqual(['a1', 'a2', 'a8'])
+  })
+
   it('F-D4: filters by job role', async () => {
     expect(ids(await searchAlumni({ role: 'product' }))).toEqual(['a2', 'a6'])
   })

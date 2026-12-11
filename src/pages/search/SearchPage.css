@@ -6,6 +6,13 @@
   align-items: start;
 }
 
+/* Keyword bar above the filters; same look as the Home search box. */
+.search-bar {
+  position: relative;
+  display: flex;
+  margin-bottom: var(--space-5);
+}
+
 /* ---------- Filter panel ---------- */
 .search-filters {
   display: flex;
