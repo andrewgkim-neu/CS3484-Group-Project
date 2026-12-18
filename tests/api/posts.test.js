@@ -39,7 +39,7 @@ describe('posts', () => {
     await expect(getPost('nope')).rejects.toMatchObject({ status: 404 })
   })
 
-  it('deletes a post', async () => {
+  it('F-C9: deletes a post', async () => {
     await deletePost('p1')
     expect((await getPosts()).some((p) => p.id === 'p1')).toBe(false)
   })

@@ -23,7 +23,10 @@
         "description": "Built internal tooling for the catalog team."
       }
     ],
-    "resume": { "fileName": "alex_chen_resume.pdf", "uploadedAt": "2026-09-02T14:00:00.000Z" },
+    "resume": {
+      "fileName": "alex_chen_resume.pdf",
+      "uploadedAt": "2026-09-02T14:00:00.000Z"
+    },
     "links": {
       "linkedin": "https://www.linkedin.com/in/example-alex",
       "github": "https://github.com/example-alex"
@@ -56,8 +59,13 @@
         "description": "Built dashboards tracking patient outcomes."
       }
     ],
-    "resume": { "fileName": "priya_patel_resume.pdf", "uploadedAt": "2026-10-01T09:30:00.000Z" },
-    "links": { "linkedin": "https://www.linkedin.com/in/example-priya" },
+    "resume": {
+      "fileName": "priya_patel_resume.pdf",
+      "uploadedAt": "2026-10-01T09:30:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-priya"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-08-20T12:00:00.000Z"
@@ -108,10 +116,231 @@
         "description": "Designed test fixtures for sensor assemblies."
       }
     ],
-    "resume": { "fileName": "sam_okafor_resume.pdf", "uploadedAt": "2026-07-12T16:00:00.000Z" },
-    "links": { "linkedin": "https://www.linkedin.com/in/example-sam" },
+    "resume": {
+      "fileName": "sam_okafor_resume.pdf",
+      "uploadedAt": "2026-07-12T16:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-sam"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "s5",
+    "role": "student",
+    "email": "ben.carter@northeastern.edu",
+    "password": "password",
+    "firstName": "Ben",
+    "lastName": "Carter",
+    "pronouns": "he/him",
+    "gradYear": 2027,
+    "major": "Computer Science",
+    "minor": "Mathematics",
+    "bio": "Third-year CS student into distributed systems. Looking for a summer 2027 internship.",
+    "targetCompanies": ["Google", "Datadog"],
+    "targetRoles": ["Software Engineer"],
+    "skills": ["Go", "Java", "Docker"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "ben_carter_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-ben"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-09-01T12:00:00.000Z"
+  },
+  {
+    "id": "s6",
+    "role": "student",
+    "email": "olivia.nguyen@northeastern.edu",
+    "password": "password",
+    "firstName": "Olivia",
+    "lastName": "Nguyen",
+    "pronouns": "she/her",
+    "gradYear": 2026,
+    "major": "Computer Science",
+    "minor": "",
+    "bio": "Graduating senior looking for new-grad SWE roles in Boston or NYC.",
+    "targetCompanies": ["Google", "Spotify", "HubSpot"],
+    "targetRoles": ["Software Engineer"],
+    "skills": ["Python", "React", "PostgreSQL"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "olivia_nguyen_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-olivia"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-25T12:00:00.000Z"
+  },
+  {
+    "id": "s7",
+    "role": "student",
+    "email": "leo.martins@northeastern.edu",
+    "password": "password",
+    "firstName": "Leo",
+    "lastName": "Martins",
+    "pronouns": "he/him",
+    "gradYear": 2028,
+    "major": "Computer Engineering",
+    "minor": "",
+    "bio": "Second-year computer engineering student. Interested in both hardware and cloud.",
+    "targetCompanies": ["Google", "iRobot"],
+    "targetRoles": ["Software Engineer", "Embedded Engineer"],
+    "skills": ["C", "Python", "Verilog"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "leo_martins_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-leo"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-09-12T12:00:00.000Z"
+  },
+  {
+    "id": "s8",
+    "role": "student",
+    "email": "zoe.williams@northeastern.edu",
+    "password": "password",
+    "firstName": "Zoe",
+    "lastName": "Williams",
+    "pronouns": "she/her",
+    "gradYear": 2027,
+    "major": "Data Science",
+    "minor": "Economics",
+    "bio": "Data science student interested in product analytics.",
+    "targetCompanies": ["Google", "Meta"],
+    "targetRoles": ["Data Scientist"],
+    "skills": ["Python", "SQL", "Tableau"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "zoe_williams_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-zoe"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-09-05T12:00:00.000Z"
+  },
+  {
+    "id": "s9",
+    "role": "student",
+    "email": "mateo.rossi@northeastern.edu",
+    "password": "password",
+    "firstName": "Mateo",
+    "lastName": "Rossi",
+    "pronouns": "he/him",
+    "gradYear": 2027,
+    "major": "Computer Science",
+    "minor": "Business Administration",
+    "bio": "CS student who loves backend work. Previously built APIs at a fintech startup.",
+    "targetCompanies": ["Google", "Stripe"],
+    "targetRoles": ["Software Engineer", "Backend Engineer"],
+    "skills": ["Java", "Kotlin", "SQL"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "mateo_rossi_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-mateo"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-30T12:00:00.000Z"
+  },
+  {
+    "id": "s10",
+    "role": "student",
+    "email": "hana.kim@northeastern.edu",
+    "password": "password",
+    "firstName": "Hana",
+    "lastName": "Kim",
+    "pronouns": "she/her",
+    "gradYear": 2028,
+    "major": "Computer Science",
+    "minor": "",
+    "bio": "Second-year CS student looking for a first internship.",
+    "targetCompanies": ["Google", "Microsoft"],
+    "targetRoles": ["Software Engineer"],
+    "skills": ["Python", "Java"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "hana_kim_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-hana"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-09-15T12:00:00.000Z"
+  },
+  {
+    "id": "s11",
+    "role": "student",
+    "email": "isaiah.brown@northeastern.edu",
+    "password": "password",
+    "firstName": "Isaiah",
+    "lastName": "Brown",
+    "pronouns": "he/him",
+    "gradYear": 2026,
+    "major": "Cybersecurity",
+    "minor": "Computer Science",
+    "bio": "Senior focused on cloud security and incident response.",
+    "targetCompanies": ["Google", "CrowdStrike"],
+    "targetRoles": ["Security Engineer"],
+    "skills": ["Python", "Splunk", "AWS"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "isaiah_brown_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-isaiah"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "s12",
+    "role": "student",
+    "email": "chloe.park@northeastern.edu",
+    "password": "password",
+    "firstName": "Chloe",
+    "lastName": "Park",
+    "pronouns": "she/her",
+    "gradYear": 2027,
+    "major": "Design",
+    "minor": "Computer Science",
+    "bio": "Interaction design student who codes. Interested in design engineering.",
+    "targetCompanies": ["HubSpot", "Spotify"],
+    "targetRoles": ["UX Designer", "Frontend Engineer"],
+    "skills": ["Figma", "React", "CSS"],
+    "workHistory": [],
+    "resume": {
+      "fileName": "chloe_park_resume.pdf",
+      "uploadedAt": "2026-10-15T12:00:00.000Z"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-chloe"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-09-08T12:00:00.000Z"
   }
 ]

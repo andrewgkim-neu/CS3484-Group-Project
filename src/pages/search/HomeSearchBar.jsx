@@ -14,8 +14,7 @@ const NO_FILTERS = { major: '', company: [], role: [], status: '' }
  * the main filters, so you can narrow the search before running it. Search
  * opens the results with everything filled in: /search?q=…&major=… (F-C5).
  *
- * Handoff (Lok Ye → Kevin): drop <HomeSearchBar /> wherever it belongs on the
- * real Home page. It needs no props.
+ * Used at the top of the student Home page. It needs no props.
  */
 export default function HomeSearchBar() {
   const navigate = useNavigate()

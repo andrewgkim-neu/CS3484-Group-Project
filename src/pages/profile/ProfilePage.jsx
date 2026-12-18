@@ -27,7 +27,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle'
  * /profile/:userId: someone else's profile.
  *
  *   F-E1 student viewing an alum: details + Send Message (no Schedule button)
- *   F-E2 Send Message → /chat/:userId (handoff to Christina's chat page)
+ *   F-E2 Send Message → /chat/:userId (opens the chat page)
  *   F-E3 alum viewing a student: Send Message + Schedule Coffee Chat → /schedule/:userId
  *   F-E4 alum hid their profile from students → "private" message
  *   F-E5 unknown id → "We couldn't find that profile"

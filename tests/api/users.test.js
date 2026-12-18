@@ -54,6 +54,13 @@ describe('searchAlumni', () => {
     expect(ids(await searchAlumni({ role: 'product' }))).toEqual(['a2', 'a6'])
   })
 
+  it('F-D4: a role matches other forms of the same words', async () => {
+    const engineers = ids(await searchAlumni({ role: 'Software Engineer' }))
+    expect(engineers).toContain('a1')
+    expect(ids(await searchAlumni({ role: 'Software Engineering' }))).toEqual(engineers)
+    expect(ids(await searchAlumni({ role: 'software engineers' }))).toEqual(engineers)
+  })
+
   it('F-D1: matches keywords against name, title, and skills', async () => {
     expect(ids(await searchAlumni({ query: 'maria' }))).toEqual(['a1'])
     expect(ids(await searchAlumni({ query: 'kubernetes' }))).toEqual(['a1'])

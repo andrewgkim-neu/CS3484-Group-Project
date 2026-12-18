@@ -68,7 +68,9 @@
     ],
     "skills": ["Product Strategy", "User Research", "SQL", "Roadmapping"],
     "networkingStatus": "open_to_chat",
-    "links": { "linkedin": "https://www.linkedin.com/in/example-david" },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-david"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-06-05T12:00:00.000Z"
@@ -136,7 +138,9 @@
     ],
     "skills": ["SolidWorks", "C++", "ROS", "Controls"],
     "networkingStatus": "open_to_chat",
-    "links": { "linkedin": "https://www.linkedin.com/in/example-tom" },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-tom"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-06-12T12:00:00.000Z"
@@ -171,7 +175,9 @@
     ],
     "skills": ["Python", "Go", "Observability", "Leadership"],
     "networkingStatus": "open_to_referrals",
-    "links": { "linkedin": "https://www.linkedin.com/in/example-rachel" },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-rachel"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-06-15T12:00:00.000Z"
@@ -200,7 +206,9 @@
     ],
     "skills": ["Go-to-Market", "Copywriting", "Analytics"],
     "networkingStatus": "not_available",
-    "links": { "linkedin": "https://www.linkedin.com/in/example-kevin" },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-kevin"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-06-20T12:00:00.000Z"
@@ -220,11 +228,18 @@
     "location": "Cambridge, MA",
     "bio": "Clinical trial analytics. Love talking about biotech careers for data people.",
     "jobHistory": [
-      { "company": "Moderna", "title": "Data Scientist", "startDate": "2022-07", "endDate": null }
+      {
+        "company": "Moderna",
+        "title": "Data Scientist",
+        "startDate": "2022-07",
+        "endDate": null
+      }
     ],
     "skills": ["R", "Python", "Biostatistics", "SQL"],
     "networkingStatus": "open_to_chat",
-    "links": { "linkedin": "https://www.linkedin.com/in/example-lena" },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-lena"
+    },
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-07-01T12:00:00.000Z"
@@ -478,5 +493,806 @@
     "emailVerified": true,
     "onboarded": true,
     "createdAt": "2026-07-01T12:00:00.000Z"
+  },
+  {
+    "id": "a15",
+    "role": "alumni",
+    "email": "james.oconnor@northeastern.edu",
+    "password": "password",
+    "firstName": "James",
+    "lastName": "O'Connor",
+    "pronouns": "he/him",
+    "gradYear": 2016,
+    "major": "Computer Science",
+    "currentTitle": "Senior Software Engineer",
+    "currentCompany": "HubSpot",
+    "location": "Boston, MA",
+    "bio": "Platform engineer at HubSpot. Did three co-ops before graduating and loves helping students land their first one.",
+    "jobHistory": [
+      {
+        "company": "HubSpot",
+        "title": "Senior Software Engineer",
+        "startDate": "2020-04",
+        "endDate": null
+      },
+      {
+        "company": "Kayak",
+        "title": "Software Engineer",
+        "startDate": "2016-07",
+        "endDate": "2020-03"
+      }
+    ],
+    "skills": ["Java", "Kafka", "AWS", "Distributed Systems"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-james"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-10T12:00:00.000Z"
+  },
+  {
+    "id": "a16",
+    "role": "alumni",
+    "email": "mei.tanaka@northeastern.edu",
+    "password": "password",
+    "firstName": "Mei",
+    "lastName": "Tanaka",
+    "pronouns": "she/her",
+    "gradYear": 2022,
+    "major": "Computer Science",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Wayfair",
+    "location": "Boston, MA",
+    "bio": "Frontend engineer on Wayfair's checkout team. Happy to chat about co-op life and moving from co-op to full time.",
+    "jobHistory": [
+      {
+        "company": "Wayfair",
+        "title": "Software Engineer",
+        "startDate": "2022-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["TypeScript", "React", "Accessibility"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-mei",
+      "github": "https://github.com/example-mei"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-12T12:00:00.000Z"
+  },
+  {
+    "id": "a17",
+    "role": "alumni",
+    "email": "omar.haddad@northeastern.edu",
+    "password": "password",
+    "firstName": "Omar",
+    "lastName": "Haddad",
+    "pronouns": "he/him",
+    "gradYear": 2019,
+    "major": "Computer Science",
+    "currentTitle": "Backend Software Engineer",
+    "currentCompany": "Toast",
+    "location": "Boston, MA",
+    "bio": "Builds payment services at Toast. Ask me about backend interviews and working at a Boston startup.",
+    "jobHistory": [
+      {
+        "company": "Toast",
+        "title": "Backend Software Engineer",
+        "startDate": "2021-01",
+        "endDate": null
+      },
+      {
+        "company": "Fidelity Investments",
+        "title": "Software Engineer",
+        "startDate": "2019-07",
+        "endDate": "2020-12"
+      }
+    ],
+    "skills": ["Java", "Kotlin", "PostgreSQL"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-omar"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-07-15T12:00:00.000Z"
+  },
+  {
+    "id": "a18",
+    "role": "alumni",
+    "email": "anika.sharma@northeastern.edu",
+    "password": "password",
+    "firstName": "Anika",
+    "lastName": "Sharma",
+    "pronouns": "she/her",
+    "gradYear": 2018,
+    "major": "Computer Science",
+    "currentTitle": "Software Engineer II",
+    "currentCompany": "Amazon",
+    "location": "Seattle, WA",
+    "bio": "Builds checkout services at Amazon. Happy to refer co-ops and walk through the interview loop.",
+    "jobHistory": [
+      {
+        "company": "Amazon",
+        "title": "Software Engineer II",
+        "startDate": "2020-08",
+        "endDate": null
+      },
+      {
+        "company": "Akamai",
+        "title": "Software Engineer",
+        "startDate": "2018-07",
+        "endDate": "2020-07"
+      }
+    ],
+    "skills": ["Java", "AWS", "DynamoDB"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-anika"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a19",
+    "role": "alumni",
+    "email": "ryan.murphy@northeastern.edu",
+    "password": "password",
+    "firstName": "Ryan",
+    "lastName": "Murphy",
+    "pronouns": "he/him",
+    "gradYear": 2015,
+    "major": "Computer Science",
+    "currentTitle": "Principal Software Engineer",
+    "currentCompany": "Akamai",
+    "location": "Cambridge, MA",
+    "bio": "Edge networking at Akamai for ten years. Ask me about systems programming.",
+    "jobHistory": [
+      {
+        "company": "Akamai",
+        "title": "Principal Software Engineer",
+        "startDate": "2015-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["C++", "Networking", "Linux"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-ryan"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a20",
+    "role": "alumni",
+    "email": "jasmine.lee@northeastern.edu",
+    "password": "password",
+    "firstName": "Jasmine",
+    "lastName": "Lee",
+    "pronouns": "she/her",
+    "gradYear": 2020,
+    "major": "Computer Science",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Datadog",
+    "location": "New York, NY",
+    "bio": "Works on Datadog's metrics pipeline. Co-op'd at Datadog before going full time.",
+    "jobHistory": [
+      {
+        "company": "Datadog",
+        "title": "Software Engineer",
+        "startDate": "2020-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["Go", "Kafka", "Kubernetes"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-jasmine"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a21",
+    "role": "alumni",
+    "email": "carlos.mendoza@northeastern.edu",
+    "password": "password",
+    "firstName": "Carlos",
+    "lastName": "Mendoza",
+    "pronouns": "he/him",
+    "gradYear": 2017,
+    "major": "Computer Engineering",
+    "currentTitle": "Embedded Software Engineer",
+    "currentCompany": "iRobot",
+    "location": "Bedford, MA",
+    "bio": "Firmware for Roomba navigation. Glad to help hardware-curious CS students.",
+    "jobHistory": [
+      {
+        "company": "iRobot",
+        "title": "Embedded Software Engineer",
+        "startDate": "2017-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["C", "RTOS", "Python"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-carlos"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a22",
+    "role": "alumni",
+    "email": "emily.chen@northeastern.edu",
+    "password": "password",
+    "firstName": "Emily",
+    "lastName": "Chen",
+    "pronouns": "she/her",
+    "gradYear": 2019,
+    "major": "Computer Science",
+    "secondMajor": "Mathematics",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Jane Street",
+    "location": "New York, NY",
+    "bio": "Trading systems in OCaml. Happy to talk about fintech interviews.",
+    "jobHistory": [
+      {
+        "company": "Jane Street",
+        "title": "Software Engineer",
+        "startDate": "2019-08",
+        "endDate": null
+      }
+    ],
+    "skills": ["OCaml", "Functional Programming", "Python"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-emily"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a23",
+    "role": "alumni",
+    "email": "tyler.grant@northeastern.edu",
+    "password": "password",
+    "firstName": "Tyler",
+    "lastName": "Grant",
+    "pronouns": "he/him",
+    "gradYear": 2016,
+    "major": "Computer Science",
+    "currentTitle": "Engineering Manager",
+    "currentCompany": "Wayfair",
+    "location": "Boston, MA",
+    "bio": "Manages the catalog platform team. I hire co-ops every cycle.",
+    "jobHistory": [
+      {
+        "company": "Wayfair",
+        "title": "Engineering Manager",
+        "startDate": "2021-01",
+        "endDate": null
+      },
+      {
+        "company": "Wayfair",
+        "title": "Software Engineer",
+        "startDate": "2016-07",
+        "endDate": "2020-12"
+      }
+    ],
+    "skills": ["Leadership", "Java", "System Design"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-tyler"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a24",
+    "role": "alumni",
+    "email": "nadia.hassan@northeastern.edu",
+    "password": "password",
+    "firstName": "Nadia",
+    "lastName": "Hassan",
+    "pronouns": "she/her",
+    "gradYear": 2021,
+    "major": "Computer Science",
+    "currentTitle": "Frontend Software Engineer",
+    "currentCompany": "Spotify",
+    "location": "New York, NY",
+    "bio": "Builds Spotify's web player. Love reviewing frontend portfolios.",
+    "jobHistory": [
+      {
+        "company": "Spotify",
+        "title": "Frontend Software Engineer",
+        "startDate": "2021-08",
+        "endDate": null
+      }
+    ],
+    "skills": ["React", "TypeScript", "Accessibility"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-nadia"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a25",
+    "role": "alumni",
+    "email": "jacob.weiss@northeastern.edu",
+    "password": "password",
+    "firstName": "Jacob",
+    "lastName": "Weiss",
+    "pronouns": "he/him",
+    "gradYear": 2022,
+    "major": "Computer Science",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Google",
+    "location": "New York, NY",
+    "bio": "Search infrastructure at Google. Went from co-op to new grad, happy to share how.",
+    "jobHistory": [
+      {
+        "company": "Google",
+        "title": "Software Engineer",
+        "startDate": "2022-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["C++", "Search", "Python"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-jacob"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a26",
+    "role": "alumni",
+    "email": "samantha.ortiz@northeastern.edu",
+    "password": "password",
+    "firstName": "Samantha",
+    "lastName": "Ortiz",
+    "pronouns": "she/her",
+    "gradYear": 2018,
+    "major": "Computer Science",
+    "currentTitle": "Senior Software Engineer",
+    "currentCompany": "Microsoft",
+    "location": "Cambridge, MA",
+    "bio": "Azure storage at the Microsoft NERD center in Cambridge.",
+    "jobHistory": [
+      {
+        "company": "Microsoft",
+        "title": "Senior Software Engineer",
+        "startDate": "2021-03",
+        "endDate": null
+      },
+      {
+        "company": "HubSpot",
+        "title": "Software Engineer",
+        "startDate": "2018-07",
+        "endDate": "2021-02"
+      }
+    ],
+    "skills": ["C#", "Azure", "Distributed Systems"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-samantha"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a27",
+    "role": "alumni",
+    "email": "kwame.mensah@northeastern.edu",
+    "password": "password",
+    "firstName": "Kwame",
+    "lastName": "Mensah",
+    "pronouns": "he/him",
+    "gradYear": 2019,
+    "major": "Computer Science",
+    "currentTitle": "Software Development Engineer",
+    "currentCompany": "Amazon",
+    "location": "Boston, MA",
+    "bio": "Amazon Robotics in North Reading. Ask me about warehouse automation.",
+    "jobHistory": [
+      {
+        "company": "Amazon",
+        "title": "Software Development Engineer",
+        "startDate": "2019-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["Java", "Robotics Software", "AWS"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-kwame"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a28",
+    "role": "alumni",
+    "email": "lily.zhang@northeastern.edu",
+    "password": "password",
+    "firstName": "Lily",
+    "lastName": "Zhang",
+    "pronouns": "she/her",
+    "gradYear": 2023,
+    "major": "Computer Science",
+    "currentTitle": "Associate Software Engineer",
+    "currentCompany": "Fidelity Investments",
+    "location": "Boston, MA",
+    "bio": "First job out of Northeastern. Happy to talk about the new-grad search.",
+    "jobHistory": [
+      {
+        "company": "Fidelity Investments",
+        "title": "Associate Software Engineer",
+        "startDate": "2023-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["Java", "Spring", "SQL"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-lily"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a29",
+    "role": "alumni",
+    "email": "andre.silva@northeastern.edu",
+    "password": "password",
+    "firstName": "Andre",
+    "lastName": "Silva",
+    "pronouns": "he/him",
+    "gradYear": 2014,
+    "major": "Computer Science",
+    "currentTitle": "Director of Engineering",
+    "currentCompany": "Toast",
+    "location": "Boston, MA",
+    "bio": "Leads payments engineering at Toast. Busy with planning season.",
+    "jobHistory": [
+      {
+        "company": "Toast",
+        "title": "Director of Engineering",
+        "startDate": "2020-02",
+        "endDate": null
+      },
+      {
+        "company": "Toast",
+        "title": "Senior Software Engineer",
+        "startDate": "2016-05",
+        "endDate": "2020-01"
+      }
+    ],
+    "skills": ["Leadership", "Payments", "Hiring"],
+    "networkingStatus": "not_available",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-andre"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a30",
+    "role": "alumni",
+    "email": "rebecca.stone@northeastern.edu",
+    "password": "password",
+    "firstName": "Rebecca",
+    "lastName": "Stone",
+    "pronouns": "she/her",
+    "gradYear": 2020,
+    "major": "Computer Science",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Stripe",
+    "location": "San Francisco, CA",
+    "bio": "Builds Stripe's billing APIs. Happy to refer students for internships.",
+    "jobHistory": [
+      {
+        "company": "Stripe",
+        "title": "Software Engineer",
+        "startDate": "2020-08",
+        "endDate": null
+      }
+    ],
+    "skills": ["Ruby", "Go", "APIs"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-rebecca"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a31",
+    "role": "alumni",
+    "email": "arjun.mehta@northeastern.edu",
+    "password": "password",
+    "firstName": "Arjun",
+    "lastName": "Mehta",
+    "pronouns": "he/him",
+    "gradYear": 2017,
+    "major": "Computer Science",
+    "currentTitle": "Staff Software Engineer",
+    "currentCompany": "Netflix",
+    "location": "Los Gatos, CA",
+    "bio": "Video encoding pipelines at Netflix. Ask me about senior-level growth.",
+    "jobHistory": [
+      {
+        "company": "Netflix",
+        "title": "Staff Software Engineer",
+        "startDate": "2019-04",
+        "endDate": null
+      },
+      {
+        "company": "Wayfair",
+        "title": "Software Engineer",
+        "startDate": "2017-07",
+        "endDate": "2019-03"
+      }
+    ],
+    "skills": ["Java", "Streaming", "Performance"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-arjun"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a32",
+    "role": "alumni",
+    "email": "julia.novak@northeastern.edu",
+    "password": "password",
+    "firstName": "Julia",
+    "lastName": "Novak",
+    "pronouns": "she/her",
+    "gradYear": 2021,
+    "major": "Electrical Engineering",
+    "currentTitle": "Hardware Engineer",
+    "currentCompany": "Analog Devices",
+    "location": "Wilmington, MA",
+    "bio": "Designs mixed-signal boards. Happy to chat about EE co-ops.",
+    "jobHistory": [
+      {
+        "company": "Analog Devices",
+        "title": "Hardware Engineer",
+        "startDate": "2021-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["PCB Design", "Signal Processing", "MATLAB"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-julia"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a33",
+    "role": "alumni",
+    "email": "marco.bianchi@northeastern.edu",
+    "password": "password",
+    "firstName": "Marco",
+    "lastName": "Bianchi",
+    "pronouns": "he/him",
+    "gradYear": 2018,
+    "major": "Economics",
+    "currentTitle": "Product Manager",
+    "currentCompany": "Wayfair",
+    "location": "Boston, MA",
+    "bio": "PM for Wayfair's search experience. Economics major turned PM.",
+    "jobHistory": [
+      {
+        "company": "Wayfair",
+        "title": "Product Manager",
+        "startDate": "2020-06",
+        "endDate": null
+      },
+      {
+        "company": "Bain & Company",
+        "title": "Associate Consultant",
+        "startDate": "2018-07",
+        "endDate": "2020-05"
+      }
+    ],
+    "skills": ["Product Strategy", "A/B Testing", "SQL"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-marco"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a34",
+    "role": "alumni",
+    "email": "tessa.morgan@northeastern.edu",
+    "password": "password",
+    "firstName": "Tessa",
+    "lastName": "Morgan",
+    "pronouns": "she/her",
+    "gradYear": 2022,
+    "major": "Design",
+    "currentTitle": "UX Designer",
+    "currentCompany": "HubSpot",
+    "location": "Boston, MA",
+    "bio": "Designs HubSpot's onboarding. Glad to review design portfolios.",
+    "jobHistory": [
+      {
+        "company": "HubSpot",
+        "title": "UX Designer",
+        "startDate": "2022-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["Figma", "User Research", "Prototyping"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-tessa"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a35",
+    "role": "alumni",
+    "email": "victor.huang@northeastern.edu",
+    "password": "password",
+    "firstName": "Victor",
+    "lastName": "Huang",
+    "pronouns": "he/him",
+    "gradYear": 2016,
+    "major": "Business Administration",
+    "currentTitle": "Product Manager",
+    "currentCompany": "Google",
+    "location": "Mountain View, CA",
+    "bio": "PM on Google Workspace. Can refer for APM roles.",
+    "jobHistory": [
+      {
+        "company": "Google",
+        "title": "Product Manager",
+        "startDate": "2019-09",
+        "endDate": null
+      },
+      {
+        "company": "Amazon",
+        "title": "Business Analyst",
+        "startDate": "2016-07",
+        "endDate": "2019-08"
+      }
+    ],
+    "skills": ["Product Strategy", "Analytics", "Roadmapping"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-victor"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a36",
+    "role": "alumni",
+    "email": "aaliyah.davis@northeastern.edu",
+    "password": "password",
+    "firstName": "Aaliyah",
+    "lastName": "Davis",
+    "pronouns": "she/her",
+    "gradYear": 2019,
+    "major": "Psychology",
+    "currentTitle": "UX Researcher",
+    "currentCompany": "Meta",
+    "location": "New York, NY",
+    "bio": "Psych major in tech. Ask me about UX research careers.",
+    "jobHistory": [
+      {
+        "company": "Meta",
+        "title": "UX Researcher",
+        "startDate": "2019-08",
+        "endDate": null
+      }
+    ],
+    "skills": ["User Interviews", "Survey Design", "Statistics"],
+    "networkingStatus": "open_to_chat",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-aaliyah"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a37",
+    "role": "alumni",
+    "email": "ivan.petrov@northeastern.edu",
+    "password": "password",
+    "firstName": "Ivan",
+    "lastName": "Petrov",
+    "pronouns": "he/him",
+    "gradYear": 2020,
+    "major": "Computer Science",
+    "secondMajor": "Cybersecurity",
+    "currentTitle": "Security Software Engineer",
+    "currentCompany": "CrowdStrike",
+    "location": "Remote",
+    "bio": "Builds detection engines at CrowdStrike. Happy to refer security-minded engineers.",
+    "jobHistory": [
+      {
+        "company": "CrowdStrike",
+        "title": "Security Software Engineer",
+        "startDate": "2020-07",
+        "endDate": null
+      }
+    ],
+    "skills": ["Rust", "Go", "Threat Detection"],
+    "networkingStatus": "open_to_referrals",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-ivan"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
+  },
+  {
+    "id": "a38",
+    "role": "alumni",
+    "email": "sara.lopez@northeastern.edu",
+    "password": "password",
+    "firstName": "Sara",
+    "lastName": "Lopez",
+    "pronouns": "she/her",
+    "gradYear": 2015,
+    "major": "Health Science",
+    "currentTitle": "Product Manager",
+    "currentCompany": "athenahealth",
+    "location": "Boston, MA",
+    "bio": "Health tech PM. Heads-down on a launch this month.",
+    "jobHistory": [
+      {
+        "company": "athenahealth",
+        "title": "Product Manager",
+        "startDate": "2018-01",
+        "endDate": null
+      }
+    ],
+    "skills": ["Healthcare", "Product Strategy"],
+    "networkingStatus": "not_available",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/example-sara"
+    },
+    "emailVerified": true,
+    "onboarded": true,
+    "createdAt": "2026-08-01T12:00:00.000Z"
   }
 ]

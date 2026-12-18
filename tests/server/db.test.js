@@ -118,7 +118,7 @@ describe('constraints', () => {
     expect(() =>
       db
         .prepare(
-          "INSERT INTO posts (id, author_id, type, title, body, created_at) VALUES ('p9', 'nobody', 'advice', 't', 'b', 'now')",
+          "INSERT INTO posts (id, author_id, type, title, body, created_at) VALUES ('p-orphan', 'nobody', 'advice', 't', 'b', 'now')",
         )
         .run(),
     ).toThrow(/FOREIGN KEY/)

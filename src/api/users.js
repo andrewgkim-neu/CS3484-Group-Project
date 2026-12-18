@@ -32,6 +32,19 @@ const includes = (haystack, needle) =>
     .toLowerCase()
     .includes(String(needle ?? '').toLowerCase())
 
+/**
+ * A job title in a comparable form: lower case, single spaces, and each word
+ * without an -ing or plural -s ending, so "Software Engineering" and
+ * "Software Engineers" both become "software engineer".
+ */
+const roleWords = (text) =>
+  String(text ?? '')
+    .toLowerCase()
+    .split(/[^a-z0-9+#]+/)
+    .filter(Boolean)
+    .map((word) => (word.length > 4 ? word.replace(/(ing|s)$/, '') : word))
+    .join(' ')
+
 export async function getUser(id) {
   await delay()
   const user = findUser(id)
@@ -87,7 +100,6 @@ export async function searchStudents(filters = {}) {
 
 /**
  * Search alumni. Every filter is optional; empty filters are ignored.
- * (Lok Ye owns the search UI and may change this filtering.)
  * @param {{ query?: string, major?: string, secondMajor?: string, company?: string, role?: string, networkingStatus?: string }} filters
  *   query       – free text matched against name, title, company, majors, bio, skills
  *   major       – matches the alum's major or second major (F-D2)
@@ -103,6 +115,9 @@ export async function searchAlumni(filters = {}) {
   const companies = toList(filters.company)
   const roles = toList(filters.role)
   const matchesAny = (list, ...fields) => list.some((item) => fields.some((f) => includes(f, item)))
+  // Roles match word forms too: "Software Engineering" finds "Senior Software Engineer".
+  const matchesAnyRole = (list, ...fields) =>
+    list.some((item) => fields.some((f) => roleWords(f).includes(roleWords(item))))
   const majorsOf = (u) => [u.major, u.secondMajor].filter(Boolean)
   return db()
     .users.filter((u) => u.role === ROLES.ALUMNI && u.onboarded && isListed(u))
@@ -117,7 +132,7 @@ export async function searchAlumni(filters = {}) {
     .filter(
       (u) =>
         !roles.length ||
-        matchesAny(roles, u.currentTitle, ...(u.jobHistory ?? []).map((j) => j.title)),
+        matchesAnyRole(roles, u.currentTitle, ...(u.jobHistory ?? []).map((j) => j.title)),
     )
     .filter((u) => {
       if (!query) return true
@@ -142,8 +157,7 @@ const OPEN_REASONS = {
 }
 
 /**
- * Suggested alumni for a student, best first. (Kevin owns the home page and
- * may change this scoring.)
+ * Suggested alumni for a student, best first.
  *
  * 1. Matches: alumni who share the student's major, work at a target company,
  *    or have a target role, ranked by how many of those they share.

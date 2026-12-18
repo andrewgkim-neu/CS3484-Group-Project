@@ -185,7 +185,7 @@ describe('F-C1–F-C5 Student home', () => {
     await expectPath('/chat/a1')
   })
 
-  it('with no real matches, still suggests alumni open to helping, and nudges to fill in the profile', async () => {
+  it('F-C8: with no real matches, still suggests alumni open to helping, and nudges to fill in the profile', async () => {
     await updateUser('s1', { major: '', targetCompanies: [], targetRoles: [] })
     renderApp('/home', { as: 's1' })
     const section = await region('Recommended Connections')
@@ -201,7 +201,7 @@ describe('F-C1–F-C5 Student home', () => {
     ).toBeEnabled()
   })
 
-  it('shows the empty message only when there is truly nobody to suggest', async () => {
+  it('F-C8: shows the empty message only when there is truly nobody to suggest', async () => {
     const all = await getSuggestedAlumni('s1', 100)
     for (const alum of all) await dismissSuggestion('s1', alum.id)
     renderApp('/home', { as: 's1' })
@@ -291,14 +291,14 @@ describe('F-C7 Create post', () => {
     expect(screen.getByRole('dialog', { name: 'Discard this post?' })).toBeInTheDocument()
   })
 
-  it('students can’t open the New post page', async () => {
+  it('F-A12: students can’t open the New post page', async () => {
     renderApp('/posts/new', { as: 's1' })
     await expectPath('/home')
   })
 })
 
-describe('Landing page', () => {
-  it('explains AlumNU and offers Create an account and Log in to logged-out visitors', async () => {
+describe('F-A11 Landing page', () => {
+  it('F-A11: explains AlumNU and offers Create an account and Log in to logged-out visitors', async () => {
     renderApp('/')
     expect(
       await screen.findByRole('heading', { level: 1, name: /Northeastern network/ }),
@@ -311,7 +311,7 @@ describe('Landing page', () => {
     expect(within(main).getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login')
   })
 
-  it('logged-in users who open / go to Home', async () => {
+  it('F-A11: logged-in users who open / go to Home', async () => {
     renderApp('/', { as: 's1' })
     await expectPath('/home')
   })

@@ -33,11 +33,13 @@ describe('CR1 Runs in the browser with no server', () => {
 
 describe('CR5 One-command setup and CI', () => {
   it('CR5: the dev, lint, test, and build scripts exist, and CI runs them', () => {
-    for (const script of ['dev', 'lint', 'test:run', 'build']) {
+    for (const script of ['dev', 'lint', 'test:run', 'test:coverage', 'build']) {
       expect(pkg.scripts).toHaveProperty(script)
     }
+    // CI runs the whole suite through test:coverage (vitest run --coverage).
+    expect(pkg.scripts['test:coverage']).toBe('vitest run --coverage')
     const ci = readFileSync(join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8')
-    for (const step of ['npm ci', 'npm run lint', 'npm run test:run', 'npm run build']) {
+    for (const step of ['npm ci', 'npm run lint', 'npm run test:coverage', 'npm run build']) {
       expect(ci).toContain(step)
     }
   })

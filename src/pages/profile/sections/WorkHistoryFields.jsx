@@ -5,9 +5,8 @@ const EMPTY_POSITION = { company: '', title: '', startDate: '', endDate: '', des
 /**
  * Editable list of positions (+ Add position / Remove), F-B5.
  *
- * Follows the handoff contract in the README: `value` (array) + `onChange(newArray)`.
- * TODO(Aidan/Lok Ye): once Aidan's onboarding has its own WorkHistoryFields,
- * keep just one of the two and share it.
+ * A controlled input: `value` (array) + `onChange(newArray)`. Used by both
+ * onboarding and My Profile, through the Work History section.
  *
  * errors are keyed "entries.<index>.<field>", e.g. "entries.0.company".
  */

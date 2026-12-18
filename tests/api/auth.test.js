@@ -74,7 +74,7 @@ describe('sign up requires a Northeastern email', () => {
     await expect(signup({ ...newStudent, password: 'password123' })).rejects.toThrow(/special/)
   })
 
-  it('rejects an email that already has an account', async () => {
+  it('F-A10: rejects an email that already has an account', async () => {
     await expect(
       signup({ ...newStudent, email: 'alex.chen@northeastern.edu' }),
     ).rejects.toMatchObject({ status: 409 })

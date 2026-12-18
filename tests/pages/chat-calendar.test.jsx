@@ -1,7 +1,5 @@
-// Christina: messaging, referral requests, coffee chats, and calendar.
+// Messaging, referral requests, coffee chats, and calendar.
 // Each describe/it name starts with its requirement ID from docs/REQUIREMENTS.md.
-// Replace each it.todo with a real test as you build the page. See auth.test.jsx
-// for an example.
 
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -66,6 +64,14 @@ describe('F-F1–F-F7 Messages and chat thread', () => {
     renderApp('/chat/a2', { as: 's1' })
     expect(await screen.findByText('Start your conversation with David')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /David/ })).toBeInTheDocument()
+  })
+
+  it('F-F10: /chat/<your own id> explains you can’t message yourself, and nothing is created', async () => {
+    renderApp('/chat/s1', { as: 's1' })
+    expect(await screen.findByText(/can't message yourself/)).toBeInTheDocument()
+    expect(screen.queryByRole('textbox', { name: /message/i })).toBeNull()
+    // Your other conversations are still listed beside it.
+    expect((await conversationLinks()).length).toBeGreaterThan(0)
   })
 
   it('F-F5: sending a message shows it in the thread and clears the input', async () => {

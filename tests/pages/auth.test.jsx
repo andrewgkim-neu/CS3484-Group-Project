@@ -99,7 +99,7 @@ describe('F-A4–F-A6 Create account', () => {
     expect(screen.getByText('Passwords don’t match')).toBeVisible()
   })
 
-  it('an email that already has an account offers "Sign in instead"', async () => {
+  it('F-A10: an email that already has an account offers "Sign in instead"', async () => {
     const user = userEvent.setup()
     await startSignup(user)
     await user.type(screen.getByLabelText(/Northeastern email/), 'alex.chen@northeastern.edu')

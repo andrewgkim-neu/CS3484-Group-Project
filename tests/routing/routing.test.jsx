@@ -49,7 +49,7 @@ describe('route guards', () => {
     expect(currentPath()).toBe('/search')
   })
 
-  it('F-G5, CR4: keeps students out of alumni-only pages', async () => {
+  it('F-A12, F-G5, CR4: keeps students out of alumni-only pages', async () => {
     renderApp('/posts/new', { as: 's1' })
     await expectPath('/home')
   })
@@ -73,9 +73,10 @@ describe('route guards', () => {
     ).toBeInTheDocument()
   })
 
-  it('shows a 404 page for unknown URLs', async () => {
+  it('F-A12: shows a "Page not found" page with a way home for unknown URLs', async () => {
     renderApp('/does-not-exist')
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Go home' })).toHaveAttribute('href', '/')
   })
 })
 
@@ -113,6 +114,19 @@ describe('nav bar', () => {
     expect(localStorage.getItem('hc:session')).toBeNull()
   })
 
+  it('F-A9: after signing out, going back to a logged-in page sends you to /login', async () => {
+    const view = renderApp('/home', { as: 's1' })
+    await userEvent.click(await findInNav('button', { name: /profile menu/ }))
+    await userEvent.click(within(nav()).getByRole('button', { name: 'Sign out' }))
+    await expectPath('/')
+    view.unmount()
+
+    // Like pressing Back: the old page's URL opens again, but without a session.
+    renderApp('/home')
+    await expectPath('/login')
+    expect(screen.queryByRole('heading', { name: /Recommended Connections/ })).toBeNull()
+  })
+
   it('F-E7: the Profile menu has View/Edit Profile, which opens /me', async () => {
     const user = userEvent.setup()
     renderApp('/home', { as: 's1' })
@@ -147,11 +161,21 @@ describe('nav bar', () => {
     expect(await findInNav('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('has a skip link to the main content', async () => {
+  it('IR14: has a skip link to the main content', async () => {
     renderApp('/')
     expect(await screen.findByRole('link', { name: 'Skip to main content' })).toHaveAttribute(
       'href',
       '#main',
     )
+  })
+
+  it('IR14: the skip link is the first thing Tab reaches, and its target can take focus', async () => {
+    renderApp('/home', { as: 's1' })
+    const skip = await screen.findByRole('link', { name: 'Skip to main content' })
+    await userEvent.tab()
+    expect(skip).toHaveFocus()
+    const main = screen.getByRole('main')
+    expect(main).toHaveAttribute('id', 'main')
+    expect(main).toHaveAttribute('tabindex', '-1') // so following the link moves focus there
   })
 })

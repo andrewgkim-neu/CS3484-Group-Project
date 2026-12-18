@@ -56,7 +56,7 @@ describe('Post page', () => {
     await expectPath('/posts/p1')
   })
 
-  it('the author can delete their own post, after confirming', async () => {
+  it('F-C9: the author can delete their own post, after confirming', async () => {
     const user = userEvent.setup()
     renderApp('/posts/p1', { as: 'a1' })
     expect(await screen.findByText('This is your post.')).toBeInTheDocument()
@@ -70,6 +70,17 @@ describe('Post page', () => {
 
     await expectPath('/home')
     expect((await getPosts()).some((p) => p.id === 'p1')).toBe(false)
+  })
+
+  it('F-C9: students and other alumni see no Delete button', async () => {
+    const student = renderApp('/posts/p1', { as: 's1' })
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Delete post' })).toBeNull()
+    student.unmount()
+
+    renderApp('/posts/p1', { as: 'a2' })
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Delete post' })).toBeNull()
   })
 
   it('an unknown post shows a not-found page', async () => {

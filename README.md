@@ -1,223 +1,190 @@
 # AlumNU: Northeastern Alumni Connection
 
-A web app that connects Northeastern students with alumni for referrals, career advice, and coffee chats. Students build a profile, find alumni by major, company, or role, message them, and request referrals. Alumni post referral and hiring opportunities, respond to requests, and invite students to coffee chats at a date and time they choose.
+A web app that connects Northeastern students with alumni for referrals, career advice, and coffee chats.
 
-Built with **React 19 + Vite + React Router 7**, in plain JavaScript and plain CSS. There is no real backend: all data comes from a fake API (`src/api`) backed by JSON files and saved in your browser's localStorage.
+**Team:** Kevin Eng, Andrew Kim, Christina Lin, Lok Ye Young, Aidan Zheng
 
-See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the system design: components, how they connect, and key design decisions. See **[docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)** for the testable requirements the interface is built and validated against.
+**Live app:** https://alumnu.vercel.app (demo logins in [Instructions.md](Instructions.md#what-you-should-see))
 
-## Team
+| Document                                     | What's in it                                                            |
+| -------------------------------------------- | ----------------------------------------------------------------------- |
+| [Instructions.md](Instructions.md)           | How to install, run, and test the app, plus the demo accounts           |
+| [Testing.md](Testing.md)                     | What the tests cover, requirement by requirement, and the manual checks |
+| [Changelog.md](Changelog.md)                 | Every change to the requirements since the specification, and why       |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | The requirements the interface is built and tested against              |
 
-**Andrew Kim: foundation, mock data, and integration**
+## Problem and solution
 
-- Set up the project in React + Vite, including routing and the nav bar.
-- Build shared components: profile cards, buttons, tag/chip components for majors and skills, and form inputs.
-- Create mock data JSON files for students, alumni, posts, conversations, and meetings.
-- Write a "fake API" module (`getAlumni()`, `sendMessage()`, `sendCoffeeInvite()`, etc.) that everyone calls instead of reading the JSON directly.
-- Handle mock session state: who's logged in and whether they're a student or an alum.
-- Later, act as integration and QA lead: merge branches, run an accessibility and usability pass, and handle deployment.
+Students looking for their first or second co-op often can't get interviews, and the people best placed to help (alumni at the companies they're applying to) are hard to reach. LinkedIn is crowded, and existing alumni networks aren't built for Northeastern students or are complicated to use. Our primary users are Northeastern undergraduates with small professional networks. Our secondary users are Northeastern alumni willing to give referrals, advice, or coffee chats, some of whom also recruit.
 
-**Aidan: sign up, sign in, and onboarding**
+AlumNU is a Northeastern-only space where both groups sign up with an `@northeastern.edu` email. Students build a profile and find alumni by keyword, major (including combined majors), company, and job role. They can message an alum or send a structured **referral request** (company, role, job link, resume) that the alum accepts or declines. Alumni post referral and hiring openings, answer requests, search for students, and **invite students to coffee chats** at a date and time they choose. Accepted chats appear on both people's calendars. Several of these flows came directly from prototype testing. For example, only alumni can send coffee chat invites, and every contact button now says what it will do, because testers couldn't tell "Request Coffee Chat" from "Send Message."
 
-- Build the login and account creation pages.
-- Add mock Northeastern email verification (require an `@northeastern.edu` address and accept a fake code).
-- Build the student onboarding flow: grad year, major, work history, and resume upload.
-- Build the alumni onboarding flow: job titles, major, skills, networking status, and LinkedIn and social links.
-- Make the form components reusable so Lok Ye can use them for profile editing.
+## Architecture
 
-**Kevin: home page and alumni posts**
+### Platform and stack
 
-- Build the student home page with suggested alumni, matched on major, target company, or role.
-- Build the feed of alumni posts (e.g., "Open to giving referrals at X").
-- Build the alumni home view showing incoming requests and recent messages.
-- Build the "create post" form for alumni.
-- Lead visual polish on the landing experience.
+| Layer        | Choice                                                              | Why                                                                                                                                                                       |
+| ------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Platform     | Web browser (desktop and phone), single-page app                    | Nothing to install, and it works on any laptop or phone. Students and alumni already live in the browser.                                                                 |
+| Language     | JavaScript (ES2022) + JSX, with JSDoc on the API                    | Everyone on the team knew JavaScript. JSDoc gives editor hints without making everyone learn TypeScript mid-project.                                                      |
+| UI framework | React 19                                                            | Shared pieces (cards, buttons, form fields) are written once and reused across five people's pages.                                                                       |
+| Routing      | React Router 7                                                      | Every screen has a real URL (`/profile/a1`, `/search?major=Data+Science`), so links, Back, refresh, and bookmarks work, and pages hand off to each other through the URL. |
+| Build        | Vite                                                                | Instant dev server and a one-command production build.                                                                                                                    |
+| Styling      | Plain CSS + design tokens (`src/styles/tokens.css`)                 | No framework to learn. Colors, spacing, radii, and motion are set in one place.                                                                                           |
+| Data         | Fake async API + JSON seed data + `localStorage`                    | The whole interface works without a server (see decision 1 below).                                                                                                        |
+| Quality      | Vitest + React Testing Library, oxlint, Prettier, GitHub Actions CI | Tests drive the app like a user, and CI checks lint, tests (with coverage), and the build on every push.                                                                  |
 
-**Lok Ye: search and profiles**
+### Layers
 
-- Build alumni search with filters for major, keywords, company, and job role.
-- Build the search results list.
-- Build the page for viewing someone else's profile: Send Message for everyone, plus Schedule Coffee Chat when an alum views a student.
-- Build the page for viewing and editing your own profile, reusing Aidan's form components.
-- Agree with Christina on how the profile buttons hand off to chat and scheduling (e.g., Message goes to `/chat/:userId`).
+The app is layered Model–View–Controller. React puts view and controller logic in the same component, so we keep the layers apart by **where code lives** and by one rule: **data flows one way, and only `src/api` touches data.**
 
-**Christina: messaging, referral requests, and calendar**
+```mermaid
+flowchart TD
+    User([Student / Alum in the browser])
 
-- Build the chat page: conversation list, message thread, and sending messages.
-- Build referral requests as a structured message type (company, role, job link, attached resume) that alumni can accept or decline.
-- Build the calendar page.
-- Build the "schedule coffee chat" flow: an alum picks a date and time and sends an invite, the student accepts or declines, and accepted chats appear on both calendars.
+    subgraph View["View: what the user sees"]
+        Layout["Layout shell<br/>skip link · side nav · Profile menu · Dev toolbar"]
+        Pages["Feature pages<br/>auth · landing · home · search · profile · chat · calendar · settings"]
+        Shared["Shared components<br/>Button · Dialog · Dropdown · form fields · ProfileCard · Breadcrumbs …"]
+        Sections["Profile sections<br/>one definition per section, used by onboarding AND My Profile"]
+    end
 
-## Getting started
+    subgraph Controller["Controller: state and navigation"]
+        Router["Router + guards<br/>App.jsx · routes.js · RequireAuth"]
+        Session["SessionContext<br/>useSession()"]
+        Hooks["Hooks<br/>useApi · useSearchFilters · useSectionEditor"]
+    end
 
-**Prerequisite:** [Node.js](https://nodejs.org) 20 or newer (`node -v` to check).
+    subgraph Model["Model: data and rules"]
+        API["Fake API (src/api)<br/>auth · users · posts · conversations · meetings"]
+        DB["Mock database (db.js)<br/>commit() · subscribe()"]
+        Seed[("JSON seed data<br/>src/data")]
+        LS[("localStorage")]
+    end
 
-```bash
-git clone https://github.com/andrewgkim-neu/CS3484-Group-Project.git
-cd CS3484-Group-Project
-npm install
-npm run dev        # open http://localhost:5173
+    User -->|URL / clicks| Router
+    Router -->|checks login, verification, onboarding, role| Session
+    Router --> Layout --> Pages
+    Pages --> Shared
+    Pages --> Sections
+    Pages --> Hooks
+    Pages -->|writes in event handlers| API
+    Hooks --> API
+    Session --> API
+    API --> DB
+    Seed -->|first load, or when a seed file changes| DB
+    DB <-->|persist| LS
+    DB -.->|change events| Hooks
+    DB -.->|change events| Session
 ```
 
-| Command            | What it does                                                                            |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| `npm run dev`      | Dev server with hot reload                                                              |
-| `npm test`         | Run tests in watch mode (reruns on save)                                                |
-| `npm run test:run` | Run all tests once                                                                      |
-| `npm run build`    | Production build into `dist/`                                                           |
-| `npm run preview`  | Serve the production build locally                                                      |
-| `npm run lint`     | Lint with oxlint                                                                        |
-| `npm run format`   | Auto-format `src/`, `tests/` and `server/` with Prettier                                |
-| `npm run db:reset` | Build the SQLite database from the mock data (see [server/README.md](server/README.md)) |
+| Component         | Where                                           | Layer               | Responsibility                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------- | ----------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Seed data         | `src/data/*.json`                               | Model (storage)     | Demo students, alumni, posts, conversations (including referral requests and coffee chat invites), and meetings.                                                                                                                                                                                                                                                                               |
+| Fake API          | `src/api/`                                      | Model (rules)       | **The only way to read or change data.** Async functions, one file per domain, each documented with JSDoc, that validate input, enforce role rules (only alumni post or send invites, only students request referrals, invites can't overlap the alum's calendar), never return passwords, and throw `ApiError` with a friendly message and an HTTP-like status, the way a real backend would. |
+| Mock database     | `src/api/db.js`                                 | Model (persistence) | Loads the seed data, saves every change to `localStorage`, and tells subscribers when data changed. Re-seeds automatically if a seed file is edited.                                                                                                                                                                                                                                           |
+| Session           | `src/context/SessionContext.jsx`                | Controller          | Who is logged in, and whether they are a student or an alum. `useSession()` exposes `login`, `logout`, `signup`, `isStudent`, `isAlumni`, `refreshUser`.                                                                                                                                                                                                                                       |
+| Router + guards   | `src/App.jsx`, `src/routes.js`, `RequireAuth`   | Controller          | Maps URLs to pages in four groups: logged out, signing up, logged in, alumni only. Guards send users to log in, verify their email, finish onboarding, or leave a page for the other role. `routes.js` is the single list of every path.                                                                                                                                                       |
+| Hooks             | `src/hooks/`, page folders                      | Controller          | `useApi` runs an API call and tracks loading/error/data (and can reload on change events). `useSearchFilters` keeps search filters **in the URL**. `useSectionEditor` runs edit → validate → save → "Saved" for one profile section.                                                                                                                                                           |
+| Layout shell      | `src/components/Layout`, `NavBar`, `DevToolbar` | View                | What's on every page: skip link, the role-aware side nav (a bottom tab bar on phones), the Profile menu, and the main area. The dev toolbar (development only) switches users and resets data.                                                                                                                                                                                                 |
+| Shared components | `src/components/` (16 folders)                  | View                | Accessible building blocks: `Button`, `Dialog` / `ConfirmDialog` (focus trap, Esc, focus return), `Dropdown`, form fields with linked labels and announced errors, `ProfileCard`, `Breadcrumbs`, loading/error/empty states. All are shown live at `/styleguide`.                                                                                                                              |
+| Profile sections  | `src/pages/profile/sections/`                   | View                | A registry of profile sections (Personal Info, Education, Work History, …). Each entry declares its roles, its read-only view, its edit fields, `validate()`, and `toPatch()`. **Onboarding steps and My Profile editing are both built from this registry**, so a field's input, validation, and saving are written once.                                                                     |
+| Feature pages     | `src/pages/<area>/`                             | View                | One folder per area. Pages compose shared components, load data through hooks, and call the API in event handlers.                                                                                                                                                                                                                                                                             |
+| Database layer    | `server/`                                       | Model (next step)   | A SQLite database with the same data in 15 tables, and the API's rules also enforced as constraints. **Not used by the interface yet** (see below).                                                                                                                                                                                                                                            |
 
-## Testing
+### How the pieces connect
 
-Tests live in [`tests/`](tests/) and use Vitest + React Testing Library. They currently cover the fake API, shared components, route guards, and the nav bar. Each team member's pages have a placeholder test file (`tests/pages/`) listing the tests to write, as `it.todo` entries. See [tests/README.md](tests/README.md) for how to write tests.
+- **Data flows one way.** Pages never import seed data or touch `localStorage`. They call `src/api`, and only the API touches the database. A test (`tests/unit/project.test.js`) fails if any page breaks this rule. Replacing the fake API with `fetch()` calls to a real server would change `src/api/` and nothing else.
+- **Change events keep every screen in sync.** Every write calls `commit()`, which saves and notifies subscribers. `useApi(…, { live: true })` reloads on those events, so when a student accepts a coffee chat invite, the chat card, both calendars, and the alum's Home update without any page refetching by hand. The nav bar updates the same way after a name change.
+- **Pages hand off through URLs, not shared state.** The profile page's **Send Message** links to `/chat/a1`, and the chat page reads `a1` from the URL and opens (or creates) that conversation. **Schedule Coffee Chat** links to `/schedule/s1`. Search filters live in the query string, so a search can be bookmarked, shared, and restored with Back or the **Search results** breadcrumb.
+- **Rules are enforced twice.** The interface hides controls a user can't use (students never see Schedule Coffee Chat), and the API refuses the action anyway (CR4). Route guards in one place (`RequireAuth`) mean no page can forget a login or role check.
 
-GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs lint, tests, and the build on every push and pull request.
+```mermaid
+sequenceDiagram
+    actor S as Student
+    participant P as ProfilePage
+    participant R as Router
+    participant C as ChatPage
+    participant A as Fake API
+    S->>P: clicks "Send Message" on Maria's profile
+    P->>R: link to /chat/a1
+    R->>C: render ChatPage, useParams() gives userId "a1"
+    C->>A: getOrCreateConversation(me.id, "a1")
+    A-->>C: conversation + messages
+    S->>C: types and sends a message
+    C->>A: sendMessage({ conversationId, senderId, body })
+    A-->>C: change event, so the thread reloads
+```
 
-### Testing without a login page
+### Key design decisions
 
-While the login page is still a placeholder, use the **🛠 Dev** button in the bottom-right corner (dev mode only). It lets you:
+1. **A fake API in the browser instead of a real backend.** This is an interface course, so the effort went into the interface rather than servers, hosting, and auth security. Because the API is async, adds a 200 ms delay, and throws real errors, the UI still has to handle loading and failure honestly. _Trade-off:_ data lives in one browser, so two people can't message each other across devices. The dev toolbar's user switcher simulates both sides on one machine.
+2. **A single-page app with real URLs.** The session, nav, and shared components persist across screens, and URLs carry the handoffs between pages. _Trade-off:_ a host must send every URL to `index.html` (one line in `vercel.json`; `npm run preview` does it already).
+3. **Hand-built components instead of a UI library.** We wanted a Northeastern look and full control of accessibility (labels, focus, ARIA). The set we needed is small, and `/styleguide` documents it.
+4. **Plain CSS with design tokens** instead of Tailwind or CSS-in-JS. Nothing extra to learn, and a test makes sure component styles use tokens rather than raw hex colors.
+5. **One folder per area, plus a shared core**, which kept five people out of each other's files. Shared files (`api/`, `components/`, `App.jsx`) changed through small, separate pull requests.
+6. **Centralized route guards**, so no page can skip a login, verification, onboarding, or role check, and every new user goes through sign up → verify → onboarding.
+7. **Mock email verification.** An `@northeastern.edu` address is required, but the code is always `123456`, so the full verification flow works without an email service.
+8. **Times are stored as UTC strings and shown in the viewer's time zone** (the device's, or the one chosen in Settings), so a student and an alum in different time zones each see a coffee chat at their own correct local time.
+9. **Shared profile sections.** Onboarding and Edit Profile ask for the same information, so both are built from one section registry instead of two sets of forms. This is how F-B5 and F-B7 apply everywhere at once, and why adding a profile field is a one-file change.
+10. **State that should survive navigation lives in the URL.** Search filters, the conversation being viewed, and the profile being viewed are all in the URL, so Back, refresh, and shared links all work without extra state management. That's also why there is no global store (Redux, Zustand): the only truly global state is "who is logged in."
 
-- **Switch users:** log in as any student or alum instantly.
-- **Reset mock data:** throw away your local changes and reload the JSON seeds.
-- **Open the component styleguide** at `/styleguide`.
+### What changed from the specification's architecture
 
-Demo accounts (all passwords are `password`):
+The structure is the one described in the Requirements Specification. These parts changed while building it ([Changelog.md](Changelog.md) has dates and full reasons):
 
-| Role    | Email                             | Notes                                  |
-| ------- | --------------------------------- | -------------------------------------- |
-| Student | `alex.chen@northeastern.edu`      | CS '27, has conversations + a meeting  |
-| Student | `priya.patel@northeastern.edu`    | Data Science, has an accepted referral |
-| Alum    | `maria.gonzalez@northeastern.edu` | Google, has a pending referral request |
-| Alum    | `rachel.levine@northeastern.edu`  | Datadog, has a meeting with Alex       |
+- **Coffee chats became invites instead of booked slots.** The specification's seed data had "availability slots" for students to book. After prototype testing (TF2), alumni send an invite with a date and time, stored as a `coffee_invite` message in the conversation. Accepting it creates a meeting on both calendars. The slot data and API were removed.
+- **The profile section registry was added** (decision 9), so that onboarding and My Profile could share the same forms. The specification described sharing forms between them (Anticipated Challenge 3), and the registry is how we did it.
+- **New pages:** a landing page (`/`), a post page (`/posts/:postId`), and Settings (`/settings`, which the specification marked "new route needed").
+- **Navigation:** a side nav (Home, Messages, Calendar, plus New post for alumni) that becomes a bottom tab bar on phones, with Profile, Settings, and Sign out in a Profile menu, and breadcrumbs instead of Back buttons.
+- **A SQLite database layer** (`server/`, added in December) as the first step toward a real backend. It holds the same data in 15 tables with constraints (allowed values, unique emails, foreign keys, meetings that end after they start), seeded from the same JSON. The interface **does not use it yet**, so the app still runs entirely in the browser (CR1). The next step is a small server over this database, after which `src/api/` would switch to `fetch()`. See [server/README.md](server/README.md).
+- **Testing:** tests seed from a frozen copy of the data (`tests/fixtures/seed/`), and the test runner has two projects, one in jsdom for the interface and one in plain Node for the database. Coverage reporting was added, and CI runs on Node 22 and 24.
 
-The fake email verification code is always **`123456`**.
+### Extending it
 
-## Who owns what
+| To add…                 | Do this                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| A page                  | Create it in `src/pages/<area>/`, add its path to `routes.js`, and add a `<Route>` in `App.jsx` inside the right guard group.         |
+| A data operation        | Add an async function to `src/api/<domain>.js`, call `commit()` after any write, and export it from `src/api/index.js`.               |
+| A profile field/section | Add a View and a Fields component, then an entry in `src/pages/profile/sections/index.js`. Onboarding and My Profile both pick it up. |
+| A message type          | Add it to `MESSAGE_TYPES` in `constants.js`, add a send function in `conversations.js`, and render a card for it in the chat thread.  |
+| A shared component      | Add it under `src/components/`, export it from `components/index.js`, and show it on `/styleguide`.                                   |
+| A real backend          | Replace the function bodies in `src/api/` with `fetch()` calls. Names and return shapes stay the same, so no page changes.            |
 
-Every person builds their own pages inside their own folder, so you'll rarely edit the same files as someone else.
-
-| Owner     | Area                               | Your folder(s)                                                                 | Routes                                                                      |
-| --------- | ---------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| Andrew    | Foundation, mock data, integration | `src/api`, `src/components`, `src/data`, `src/context`, `App.jsx`, `routes.js` | `/styleguide`                                                               |
-| Aidan     | Sign up, sign in, onboarding       | `src/pages/auth`                                                               | `/login`, `/signup`, `/verify`, `/onboarding/student`, `/onboarding/alumni` |
-| Kevin     | Home page and alumni posts         | `src/pages/home`, `src/pages/landing`                                          | `/`, `/home`, `/posts/new`                                                  |
-| Lok Ye    | Search and profiles                | `src/pages/search`, `src/pages/profile`                                        | `/search`, `/profile/:userId`, `/me`, `/me/edit`                            |
-| Christina | Messaging, referrals, calendar     | `src/pages/chat`, `src/pages/calendar`                                         | `/chat`, `/chat/:userId`, `/calendar`, `/schedule/:userId`                  |
-
-Every page in the table is built. For a brand-new page, start from `<Placeholder>` (it lists what the page should contain) and replace it as you go.
-
-Put components that only your pages use in your own folder (e.g. `src/pages/chat/MessageBubble.jsx`). If you need something shared, or a change to a shared component or the API, ask Andrew or open a small separate PR for it.
-
-## Project structure
+## Repository structure
 
 ```
+Instructions.md, Testing.md, Changelog.md   Setup, test guide, requirement changes
+docs/
+  REQUIREMENTS.md     The requirements (IDs like F-D6 are used in test names)
 src/
-  api/            Fake API. The ONLY way pages get or change data.
-  data/           JSON seed data (students, alumni, posts, conversations with invites, meetings)
-  components/     Shared building blocks: Button, ProfileCard, Tag, form inputs, NavBar...
-  context/        SessionContext: who's logged in
-  hooks/          useApi: loading/error handling for API calls
-  pages/          One folder per owner (see table above)
-  styles/         tokens.css (colors, spacing) + global.css
-  utils/          Small helpers (fullName, formatDateTime, timeAgo...)
-  constants.js    MAJORS, NETWORKING_STATUSES, POST_TYPES, ROLES...
-  routes.js       Every URL in the app, plus helpers like paths.chat(id)
-  App.jsx         The route table
+  main.jsx            Entry point: router + session provider
+  App.jsx             The route table, grouped by guard
+  routes.js           Every URL in the app, plus helpers like paths.chat(id)
+  constants.js        Roles, majors, networking statuses, post types, message types
+  api/                Fake API (the only way to read or change data) and db.js
+  data/               JSON seed data for the demo
+  context/            SessionContext: who is logged in
+  hooks/              useApi (loading/error/data), useDocumentTitle
+  components/         Shared components: Button, Dialog, Dropdown, Form fields, NavBar, ProfileCard…
+  pages/
+    landing/          Landing page (/)
+    auth/             Log in, sign up, verify, reset password, student and alumni onboarding
+    home/             Student and alumni Home, post page, create post
+    search/           Alumni search (students) and student search (alumni), filters in the URL
+    profile/          Other people's profiles, My Profile, and the shared profile sections
+    chat/             Messages: conversation list, thread, referral and coffee invite cards
+    calendar/         Calendar and the Schedule Coffee Chat form
+    settings/         Password, preferences, accessibility, delete account
+  styles/             tokens.css (design tokens) and global.css
+  utils/              Formatting (dates in the viewer's time zone) and password rules
 server/
-  db/             SQLite database: schema, seeding from src/data, reading rows back (see server/README.md)
-tests/            Automated tests (see tests/README.md)
+  db/                 SQLite schema, seeding, and reading rows back (not used by the UI yet)
+  scripts/            npm run db:reset
+tests/                See Testing.md
+  pages/ api/ components/ routing/ unit/ server/   Test files, by kind
+  helpers/            renderApp(route, { as: user }) and dropdown helpers
+  fixtures/seed/      Frozen copy of the seed data that tests start from
+.github/workflows/    CI: lint, tests with coverage, and build on Node 22 and 24
+vercel.json           Hosting config: send every URL to the app
 ```
-
-## The rules
-
-1. **Never import from `src/data` directly.** Always use the functions in `src/api`, the way you would call a real backend.
-2. **Use `paths` from `src/routes.js` for links**, not hand-typed strings: `<Button to={paths.chat(alum.id)}>`.
-3. **Use the shared components** (see `/styleguide`) instead of making your own buttons, cards, or inputs.
-4. **Use the CSS variables** from `src/styles/tokens.css` (`var(--color-brand)`, `var(--space-4)`) instead of raw hex colors and pixel values.
-5. **One `<h1>` per page.** `<PageHeader title="..." />` adds it for you.
-
-## How-to
-
-### Who's logged in?
-
-```jsx
-import { useSession } from '../../context/SessionContext'
-
-const { user, isStudent, isAlumni, login, logout, signup, refreshUser } = useSession()
-```
-
-`user` is `null` when logged out. Pages under `RequireAuth` (most of them) can assume `user` exists.
-
-### Loading data
-
-```jsx
-import { getAlumni } from '../../api'
-import { useApi } from '../../hooks/useApi'
-import { Spinner, ErrorMessage, ProfileCard } from '../../components'
-
-const { data: alumni, loading, error, reload } = useApi(() => getAlumni(), [])
-
-if (loading) return <Spinner />
-if (error) return <ErrorMessage error={error} onRetry={reload} />
-return alumni.map((a) => <ProfileCard key={a.id} user={a} />)
-```
-
-Pass `{ live: true }` as the third argument to refetch automatically whenever mock data changes (useful for chat threads and calendars).
-
-### Changing data
-
-```jsx
-import { sendMessage, ApiError } from '../../api'
-
-try {
-  await sendMessage({ conversationId, senderId: user.id, body })
-} catch (err) {
-  setError(err.message) // ApiError has a friendly .message and an HTTP-like .status
-}
-```
-
-## Fake API reference
-
-Every function is `async` and throws an `ApiError` on failure. Returned objects are copies, and user objects never include passwords. See the JSDoc in each file for full details.
-
-| Area                          | Functions (`src/api/…`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Auth** (`auth.js`)          | `getCurrentUser()`, `login(email, password)`, `logout()`, `signup({ email, password, firstName, lastName, role })`, `isNortheasternEmail(email)`, `sendVerificationCode(email)`, `verifyEmail(userId, code)`, `completeOnboarding(userId, profile)`, `resetPassword(email, newPassword)`, `changePassword(userId, current, next)`, `deleteAccount(userId)`                                                                                                                                                                                                                                                                                                                   |
-| **Users** (`users.js`)        | `getUser(id)`, `getAlumni()`, `getStudents()`, `searchAlumni({ query, major, company, role, networkingStatus })`, `getSuggestedAlumni(studentId, limit)`, `dismissSuggestion(studentId, alumniId)`, `restoreSuggestion(studentId, alumniId)`, `updateUser(id, patch)`, `updateSettings(userId, patch)`                                                                                                                                                                                                                                                                                                                                                                       |
-| **Posts** (`posts.js`)        | `getPosts({ authorId, type })`, `getPost(id)`, `createPost({ authorId, type, title, body, company, applyBy, tags })`, `deletePost(id)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Chat** (`conversations.js`) | `getConversations(userId)`, `getConversation(conversationId, viewerId)`, `getOrCreateConversation(userId, otherUserId)`, `sendMessage({ conversationId, senderId, body })`, `sendReferralRequest({ conversationId, senderId, company, role, jobLink, resumeFileName, body })`, `respondToReferral({ conversationId, messageId, responderId, status })`, `getPendingReferralRequests(alumniId)`, `sendCoffeeInvite({ alumniId, studentId, start, durationMinutes, description, meetingLink })`, `respondToCoffeeInvite({ conversationId, messageId, responderId, status })`, `cancelCoffeeInvite({ conversationId, messageId, alumniId })`, `getPendingCoffeeInvites(userId)` |
-| **Calendar** (`meetings.js`)  | `getMeetings(userId, { includeCancelled })`, `cancelMeeting(meetingId, cancelledById)`. Meetings are created by accepting a coffee chat invite (`respondToCoffeeInvite`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Misc**                      | `resetMockData()`, `subscribe(fn)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-
-All dates are ISO strings in UTC. Display them with `formatDateTime()` / `formatTime()` / `timeAgo()` from `src/utils/format.js`, which use the time zone the user picked in Settings (or the device's).
-
-### Data shapes
-
-Look at the JSON files in `src/data` for full examples.
-
-- **Student:** `id, role: 'student', email, firstName, lastName, pronouns, gradYear, major, minor, bio, targetCompanies[], targetRoles[], skills[], workHistory[{ company, title, startDate, endDate, description }], resume{ fileName, uploadedAt } | null, links{ linkedin, github }, emailVerified, onboarded`
-- **Alum:** `id, role: 'alumni', email, firstName, lastName, pronouns, gradYear, major, currentTitle, currentCompany, location, bio, jobHistory[{ company, title, startDate, endDate }], skills[], networkingStatus ('open_to_referrals' | 'open_to_chat' | 'not_available'), links{ linkedin, github, website }, emailVerified, onboarded`
-- **Settings (any user):** `settings{ profileVisible, timeZone, meetingLength, meetingLink, reduceMotion, largeText }`, defaults in `DEFAULT_SETTINGS` (`src/constants.js`)
-- **Post:** `id, authorId, type ('referral' | 'hiring' | 'advice' | 'event'), title, body, company, applyBy (YYYY-MM-DD, optional), tags[], createdAt`, plus `author` when returned from the API
-- **Conversation:** `id, participantIds[2], messages[]`, where a message is `{ id, senderId, type: 'text', body, createdAt }` or `{ ..., type: 'referral_request', referral: { company, role, jobLink, resumeFileName, status: 'pending' | 'accepted' | 'declined', respondedAt } }` or `{ ..., type: 'coffee_invite', invite: { start, end, durationMinutes, description, meetingLink, status: 'pending' | 'accepted' | 'declined' | 'cancelled', respondedAt, meetingId } }`
-- **Meeting:** `id, alumniId, studentId, start, end, topic, location, meetingLink, status ('scheduled' | 'cancelled')`, plus `alumni` and `student` when returned from the API
-
-Edited a JSON seed file? The app notices and re-seeds automatically on the next page load.
-
-## Handoff contracts
-
-- **Profile → Chat (Lok Ye → Christina):** the Message button links to `paths.chat(userId)` (`/chat/a1`). The chat page reads `userId` with `useParams()` and calls `getOrCreateConversation(user.id, userId)`.
-- **Profile → Schedule (Lok Ye → Christina):** the Schedule Coffee Chat button (student profiles only, alumni viewing) links to `paths.schedule(studentId)` (`/schedule/s1`). Only alumni can open this route. This changed after prototype testing (requirement F-G5).
-- **Onboarding → Profile editing (Aidan → Lok Ye):** Aidan builds onboarding form sections (e.g. `WorkHistoryFields`) as components in `src/pages/auth/` that take `value` + `onChange` props, so Lok Ye's `/me/edit` page can reuse them.
-- **Sign up → Verify → Onboarding (Aidan):** `RequireAuth` automatically redirects unverified users to `/verify` and users who haven't finished onboarding to `/onboarding/<role>`.
-
-## Git workflow
-
-1. Branch off `main`: `git checkout -b person3/student-home`
-2. Commit often, and keep PRs focused on your area.
-3. `npm run lint && npm run test:run && npm run build` before opening a PR. CI runs the same checks.
-4. Open a PR into `main`. Andrew reviews and merges.
-5. Pull `main` often (`git pull origin main`) to stay up to date.

@@ -23,11 +23,11 @@ describe('conversations', () => {
     expect(a.messages).toEqual([])
   })
 
-  it('does not let you message yourself', async () => {
+  it('F-F10: does not let you message yourself', async () => {
     await expect(getOrCreateConversation('s1', 's1')).rejects.toThrow()
   })
 
-  it('does not let outsiders read a conversation', async () => {
+  it('F-F10: does not let outsiders read a conversation', async () => {
     await expect(getConversation('c1', 's2')).rejects.toMatchObject({ status: 403 })
   })
 })

@@ -1,100 +1,245 @@
 [
   {
-    "id": "c1",
-    "participantIds": ["s1", "a1"],
-    "messages": [
-      {
-        "id": "m1",
-        "senderId": "s1",
-        "type": "text",
-        "body": "Hi Maria! I saw your post about Google referrals. Would you be open to chatting?",
-        "createdAt": "2026-11-17T16:00:00.000Z"
-      },
-      {
-        "id": "m2",
-        "senderId": "a1",
-        "type": "text",
-        "body": "Of course! Send over the role you're interested in and your resume.",
-        "createdAt": "2026-11-17T17:12:00.000Z"
-      },
-      {
-        "id": "m23",
-        "senderId": "a1",
-        "type": "coffee_invite",
-        "body": "Let's talk through the Google referral process and what the team looks for.",
-        "invite": {
-          "start": "2026-12-02T15:00:00.000Z",
-          "end": "2026-12-02T15:45:00.000Z",
-          "durationMinutes": 45,
-          "description": "Let's talk through the Google referral process and what the team looks for.",
-          "meetingLink": "https://meet.google.com/abc-defg-hij",
-          "status": "accepted",
-          "respondedAt": "2026-11-17T17:25:00.000Z",
-          "meetingId": "mt3"
-        },
-        "createdAt": "2026-11-17T17:20:00.000Z"
-      },
-      {
-        "id": "m3",
-        "senderId": "s1",
-        "type": "referral_request",
-        "body": "Thanks so much! Here are the details.",
-        "referral": {
-          "company": "Google",
-          "role": "Software Engineering Intern, Summer 2027",
-          "jobLink": "https://careers.google.com/jobs/example",
-          "resumeFileName": "alex_chen_resume.pdf",
-          "status": "pending",
-          "respondedAt": null
-        },
-        "createdAt": "2026-11-17T17:30:00.000Z"
-      }
-    ]
-  },
-  {
     "id": "c2",
     "participantIds": ["s1", "a5"],
     "messages": [
       {
         "id": "m4",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi Rachel! I saw your post about new-grad roles at Datadog. I'm a third-year CS student looking for a summer 2027 co-op on an infrastructure team. Would you have time for a quick chat?",
+        "createdAt": "2026-12-01T15:10:00.000Z"
+      },
+      {
+        "id": "m11",
         "senderId": "a5",
         "type": "text",
-        "body": "Hey Alex, thanks for the coffee chat request. Looking forward to it!",
-        "createdAt": "2026-11-14T10:00:00.000Z"
+        "body": "Hi Alex, happy to! Our summer co-op postings usually open in January, so now is a great time to prep.",
+        "createdAt": "2026-12-01T18:02:00.000Z"
       },
       {
         "id": "m20",
         "senderId": "a5",
         "type": "coffee_invite",
-        "body": "Happy to talk about new-grad roles at Datadog and how I prepped for interviews.",
+        "body": "Intro chat about co-ops on the APM team and how our interviews work.",
         "invite": {
-          "start": "2026-11-21T16:00:00.000Z",
-          "end": "2026-11-21T16:30:00.000Z",
+          "start": "2026-12-04T16:00:00.000Z",
+          "end": "2026-12-04T16:30:00.000Z",
           "durationMinutes": 30,
-          "description": "Happy to talk about new-grad roles at Datadog and how I prepped for interviews.",
+          "description": "Intro chat about co-ops on the APM team and how our interviews work.",
           "meetingLink": "https://zoom.us/j/4815162342",
           "status": "accepted",
-          "respondedAt": "2026-11-14T10:30:00.000Z",
+          "respondedAt": "2026-12-01T18:30:00.000Z",
           "meetingId": "mt1"
         },
-        "createdAt": "2026-11-14T10:15:00.000Z"
+        "createdAt": "2026-12-01T18:05:00.000Z"
+      },
+      {
+        "id": "m12",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Thanks again for the chat today! The tip about talking through trade-offs out loud was really helpful.",
+        "createdAt": "2026-12-04T17:05:00.000Z"
+      },
+      {
+        "id": "m13",
+        "senderId": "a5",
+        "type": "text",
+        "body": "Anytime! Once your resume is updated, let's go over it together before applications open.",
+        "createdAt": "2026-12-04T17:40:00.000Z"
       },
       {
         "id": "m22",
         "senderId": "a5",
         "type": "coffee_invite",
-        "body": "And a follow-up closer to your deadline: we can go over your resume together.",
+        "body": "Resume review before Datadog co-op applications open.",
         "invite": {
-          "start": "2026-12-09T17:00:00.000Z",
-          "end": "2026-12-09T17:30:00.000Z",
+          "start": "2026-12-22T17:00:00.000Z",
+          "end": "2026-12-22T17:30:00.000Z",
           "durationMinutes": 30,
-          "description": "And a follow-up closer to your deadline: we can go over your resume together.",
+          "description": "Resume review before Datadog co-op applications open.",
           "meetingLink": "https://zoom.us/j/2718281828",
-          "status": "pending",
-          "respondedAt": null,
-          "meetingId": null
+          "status": "accepted",
+          "respondedAt": "2026-12-15T14:20:00.000Z",
+          "meetingId": "mt5"
         },
-        "createdAt": "2026-11-14T10:40:00.000Z"
+        "createdAt": "2026-12-15T13:50:00.000Z"
+      },
+      {
+        "id": "m14",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Accepted, see you on the 22nd! I'll send my updated resume the day before.",
+        "createdAt": "2026-12-15T14:21:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "participantIds": ["s1", "a8"],
+    "messages": [
+      {
+        "id": "m30",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi Marcus! I'm a CS student interested in site reliability, and HubSpot is one of my top companies. Would you be open to sharing how you got into infrastructure work?",
+        "createdAt": "2026-12-03T20:15:00.000Z"
+      },
+      {
+        "id": "m31",
+        "senderId": "a8",
+        "type": "text",
+        "body": "Hey Alex! Always happy to talk infra. I started on a product team at Red Hat and moved over after volunteering for a lot of on-call rotations.",
+        "createdAt": "2026-12-04T13:30:00.000Z"
+      },
+      {
+        "id": "m32",
+        "senderId": "s1",
+        "type": "text",
+        "body": "That's really helpful. HubSpot just posted SRE co-op roles for summer 2027. Would you be comfortable referring me?",
+        "createdAt": "2026-12-04T14:02:00.000Z"
+      },
+      {
+        "id": "m33",
+        "senderId": "s1",
+        "type": "referral_request",
+        "body": "Here's the posting and my resume. Thanks for considering it!",
+        "referral": {
+          "company": "HubSpot",
+          "role": "Site Reliability Engineering Co-op, Summer 2027",
+          "jobLink": "https://www.hubspot.com/careers/jobs/example",
+          "resumeFileName": "alex_chen_resume.pdf",
+          "status": "accepted",
+          "respondedAt": "2026-12-08T15:00:00.000Z"
+        },
+        "createdAt": "2026-12-04T14:05:00.000Z"
+      },
+      {
+        "id": "m34",
+        "senderId": "a8",
+        "type": "text",
+        "body": "Done! I submitted the referral. Recruiters usually reach out after the holidays. Want to do a mock interview in early January?",
+        "createdAt": "2026-12-08T15:02:00.000Z"
+      },
+      {
+        "id": "m35",
+        "senderId": "a8",
+        "type": "coffee_invite",
+        "body": "Mock SRE interview: an incident walkthrough and some Linux debugging questions.",
+        "invite": {
+          "start": "2027-01-07T20:00:00.000Z",
+          "end": "2027-01-07T20:45:00.000Z",
+          "durationMinutes": 45,
+          "description": "Mock SRE interview: an incident walkthrough and some Linux debugging questions.",
+          "meetingLink": "https://meet.google.com/hsp-sre-mock",
+          "status": "accepted",
+          "respondedAt": "2026-12-08T16:10:00.000Z",
+          "meetingId": "mt6"
+        },
+        "createdAt": "2026-12-08T15:05:00.000Z"
+      },
+      {
+        "id": "m36",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Yes, please! Accepted. Thank you so much for the referral.",
+        "createdAt": "2026-12-08T16:11:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "participantIds": ["s1", "a9"],
+    "messages": [
+      {
+        "id": "m40",
+        "senderId": "s1",
+        "type": "referral_request",
+        "body": "Hi Daniel! I saw your post about Azure internships. I'd love to be considered for the developer tools team.",
+        "referral": {
+          "company": "Microsoft",
+          "role": "Software Engineering Intern, Azure (Summer 2027)",
+          "jobLink": "https://careers.microsoft.com/jobs/example",
+          "resumeFileName": "alex_chen_resume.pdf",
+          "status": "pending",
+          "respondedAt": null
+        },
+        "createdAt": "2026-12-09T16:30:00.000Z"
+      },
+      {
+        "id": "m41",
+        "senderId": "a9",
+        "type": "text",
+        "body": "Thanks for your patience, Alex! Intern headcount gets finalized in early January, and I'll submit your referral as soon as it does.",
+        "createdAt": "2026-12-16T14:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "participantIds": ["s1", "a10"],
+    "messages": [
+      {
+        "id": "m50",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi Sofia, I'm preparing for SRE interviews this spring. What do they usually focus on?",
+        "createdAt": "2026-12-05T19:00:00.000Z"
+      },
+      {
+        "id": "m51",
+        "senderId": "a10",
+        "type": "text",
+        "body": "Great question! Expect a system design round, a troubleshooting round where you debug a broken service, and coding in a language you're comfortable with.",
+        "createdAt": "2026-12-06T15:20:00.000Z"
+      },
+      {
+        "id": "m52",
+        "senderId": "a10",
+        "type": "text",
+        "body": "For troubleshooting, practice saying what you'd check first: logs, metrics, recent deploys. Interviewers care more about your process than the answer.",
+        "createdAt": "2026-12-06T15:22:00.000Z"
+      },
+      {
+        "id": "m53",
+        "senderId": "s1",
+        "type": "text",
+        "body": "This is super helpful, thank you! I'll start running practice incidents with my study group.",
+        "createdAt": "2026-12-06T16:05:00.000Z"
+      },
+      {
+        "id": "m54",
+        "senderId": "a10",
+        "type": "text",
+        "body": "Love that. Good luck, and feel free to ping me with questions!",
+        "createdAt": "2026-12-06T16:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "participantIds": ["s1", "a2"],
+    "messages": [
+      {
+        "id": "m60",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi David! I'm a CS major with a business minor. Do engineers at HubSpot ever move into product management?",
+        "createdAt": "2026-12-02T13:30:00.000Z"
+      },
+      {
+        "id": "m61",
+        "senderId": "a2",
+        "type": "text",
+        "body": "All the time! Some of our best PMs started as engineers. Writing clear specs and talking to customers are the best skills to build now.",
+        "createdAt": "2026-12-02T14:45:00.000Z"
+      },
+      {
+        "id": "m62",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Good to know, thanks! I'll focus on engineering for my co-op but keep that in mind.",
+        "createdAt": "2026-12-02T15:10:00.000Z"
       }
     ]
   },
@@ -113,16 +258,16 @@
           "jobLink": "https://www.lifeatspotify.com/jobs/example",
           "resumeFileName": "priya_patel_resume.pdf",
           "status": "accepted",
-          "respondedAt": "2026-11-16T09:00:00.000Z"
+          "respondedAt": "2026-12-08T14:00:00.000Z"
         },
-        "createdAt": "2026-11-15T20:00:00.000Z"
+        "createdAt": "2026-12-07T20:00:00.000Z"
       },
       {
         "id": "m6",
         "senderId": "a3",
         "type": "text",
         "body": "Submitted! You should hear from a recruiter within a week or two.",
-        "createdAt": "2026-11-16T09:01:00.000Z"
+        "createdAt": "2026-12-08T14:01:00.000Z"
       }
     ]
   },
@@ -135,7 +280,626 @@
         "senderId": "s3",
         "type": "text",
         "body": "Hi Maria, any advice for a business major interested in tech?",
-        "createdAt": "2026-11-18T14:20:00.000Z"
+        "createdAt": "2026-12-03T14:20:00.000Z"
+      },
+      {
+        "id": "m15",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Definitely! Product roles are a great fit for business majors. Let's talk it through over video.",
+        "createdAt": "2026-12-03T18:40:00.000Z"
+      },
+      {
+        "id": "m16",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Breaking into product roles",
+        "invite": {
+          "start": "2026-12-23T19:00:00.000Z",
+          "end": "2026-12-23T19:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Breaking into product roles",
+          "meetingLink": "https://meet.google.com/xyz-uvwx-rst",
+          "status": "accepted",
+          "respondedAt": "2026-12-03T20:00:00.000Z",
+          "meetingId": "mt4"
+        },
+        "createdAt": "2026-12-03T18:42:00.000Z"
+      },
+      {
+        "id": "m17",
+        "senderId": "s3",
+        "type": "text",
+        "body": "Accepted, thank you! I'll bring questions.",
+        "createdAt": "2026-12-03T20:01:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "participantIds": ["s2", "a1"],
+    "messages": [
+      {
+        "id": "m70",
+        "senderId": "s2",
+        "type": "referral_request",
+        "body": "Hi Maria! Would you be open to referring me for the data science internship on Google Cloud?",
+        "referral": {
+          "company": "Google",
+          "role": "Data Science Intern, Google Cloud (Summer 2027)",
+          "jobLink": "https://careers.google.com/jobs/example-ds",
+          "resumeFileName": "priya_patel_resume.pdf",
+          "status": "accepted",
+          "respondedAt": "2026-12-11T17:00:00.000Z"
+        },
+        "createdAt": "2026-12-10T21:15:00.000Z"
+      },
+      {
+        "id": "m71",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Submitted! Good luck, Priya. Let me know when you hear back.",
+        "createdAt": "2026-12-11T17:02:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "participantIds": ["s5", "a1"],
+    "messages": [
+      {
+        "id": "m101",
+        "senderId": "s5",
+        "type": "text",
+        "body": "Hi Maria! I'm a third-year CS student working on distributed systems projects. I saw your Google referral post.",
+        "createdAt": "2026-12-11T15:00:00.000Z"
+      },
+      {
+        "id": "m102",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Hi Ben! Thanks for reaching out. Send the role and your resume and I'll take a look.",
+        "createdAt": "2026-12-11T19:20:00.000Z"
+      },
+      {
+        "id": "m103",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Mock coding interview and tips for Google's process.",
+        "invite": {
+          "start": "2026-12-29T16:00:00.000Z",
+          "end": "2026-12-29T16:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Mock coding interview and tips for Google's process.",
+          "meetingLink": "https://meet.google.com/ben-mock-int",
+          "status": "accepted",
+          "respondedAt": "2026-12-11T20:05:00.000Z",
+          "meetingId": "mt8"
+        },
+        "createdAt": "2026-12-11T19:22:00.000Z"
+      },
+      {
+        "id": "m104",
+        "senderId": "s5",
+        "type": "referral_request",
+        "body": "Here's the internship I'm applying for. Thank you!",
+        "referral": {
+          "company": "Google",
+          "role": "Software Engineering Intern, Summer 2027",
+          "jobLink": "https://careers.google.com/jobs/example-swe",
+          "resumeFileName": "ben_carter_resume.pdf",
+          "status": "pending",
+          "respondedAt": null
+        },
+        "createdAt": "2026-12-14T16:10:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "participantIds": ["s6", "a1"],
+    "messages": [
+      {
+        "id": "m105",
+        "senderId": "s6",
+        "type": "text",
+        "body": "Hi Maria, I'm graduating in the spring and Google Cloud is my top choice. Could we chat about the new-grad process?",
+        "createdAt": "2026-12-01T14:00:00.000Z"
+      },
+      {
+        "id": "m106",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "New-grad recruiting at Google Cloud.",
+        "invite": {
+          "start": "2026-12-05T16:00:00.000Z",
+          "end": "2026-12-05T16:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "New-grad recruiting at Google Cloud.",
+          "meetingLink": "https://meet.google.com/oli-newgrad",
+          "status": "accepted",
+          "respondedAt": "2026-12-01T18:00:00.000Z",
+          "meetingId": "mt9"
+        },
+        "createdAt": "2026-12-01T17:30:00.000Z"
+      },
+      {
+        "id": "m107",
+        "senderId": "s6",
+        "type": "text",
+        "body": "Thank you for the chat today! I applied to the role you mentioned.",
+        "createdAt": "2026-12-05T17:00:00.000Z"
+      },
+      {
+        "id": "m108",
+        "senderId": "s6",
+        "type": "referral_request",
+        "body": "Here's the new-grad posting. Thanks again for all your help!",
+        "referral": {
+          "company": "Google",
+          "role": "Software Engineer, New Grad 2026",
+          "jobLink": "https://careers.google.com/jobs/example-newgrad",
+          "resumeFileName": "olivia_nguyen_resume.pdf",
+          "status": "pending",
+          "respondedAt": null
+        },
+        "createdAt": "2026-12-12T13:45:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "participantIds": ["s9", "a1"],
+    "messages": [
+      {
+        "id": "m109",
+        "senderId": "s9",
+        "type": "referral_request",
+        "body": "Hi Maria! I'd love a referral for the backend internship on Cloud. I built payment APIs last co-op.",
+        "referral": {
+          "company": "Google",
+          "role": "Software Engineering Intern, Cloud Backend (Summer 2027)",
+          "jobLink": "https://careers.google.com/jobs/example-swe",
+          "resumeFileName": "mateo_rossi_resume.pdf",
+          "status": "accepted",
+          "respondedAt": "2026-12-09T14:00:00.000Z"
+        },
+        "createdAt": "2026-12-07T15:30:00.000Z"
+      },
+      {
+        "id": "m110",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Submitted! Your payments project stood out. Let's do interview prep in January.",
+        "createdAt": "2026-12-09T14:02:00.000Z"
+      },
+      {
+        "id": "m111",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Interview prep: system design basics and behavioral questions.",
+        "invite": {
+          "start": "2027-01-06T17:00:00.000Z",
+          "end": "2027-01-06T17:45:00.000Z",
+          "durationMinutes": 45,
+          "description": "Interview prep: system design basics and behavioral questions.",
+          "meetingLink": "https://meet.google.com/mat-prep",
+          "status": "accepted",
+          "respondedAt": "2026-12-09T15:30:00.000Z",
+          "meetingId": "mt10"
+        },
+        "createdAt": "2026-12-09T14:05:00.000Z"
+      },
+      {
+        "id": "m112",
+        "senderId": "s9",
+        "type": "text",
+        "body": "Accepted. Thank you so much, Maria!",
+        "createdAt": "2026-12-09T15:31:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "participantIds": ["s10", "a1"],
+    "messages": [
+      {
+        "id": "m113",
+        "senderId": "s10",
+        "type": "text",
+        "body": "Hi Maria! I'm a second-year looking for my first internship. Any advice on where to start?",
+        "createdAt": "2026-12-08T18:00:00.000Z"
+      },
+      {
+        "id": "m114",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Great time to start! Build one solid project and practice two LeetCode problems a week. Let's talk more on a call.",
+        "createdAt": "2026-12-09T13:15:00.000Z"
+      },
+      {
+        "id": "m115",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Getting your first software internship.",
+        "invite": {
+          "start": "2026-12-21T21:00:00.000Z",
+          "end": "2026-12-21T21:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Getting your first software internship.",
+          "meetingLink": "https://meet.google.com/han-first",
+          "status": "accepted",
+          "respondedAt": "2026-12-09T16:40:00.000Z",
+          "meetingId": "mt11"
+        },
+        "createdAt": "2026-12-09T13:17:00.000Z"
+      },
+      {
+        "id": "m116",
+        "senderId": "s10",
+        "type": "text",
+        "body": "Accepted! Looking forward to it.",
+        "createdAt": "2026-12-09T16:41:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "participantIds": ["s11", "a1"],
+    "messages": [
+      {
+        "id": "m117",
+        "senderId": "s11",
+        "type": "referral_request",
+        "body": "Hi Maria, would you consider referring me for the security engineering internship?",
+        "referral": {
+          "company": "Google",
+          "role": "Security Engineering Intern, Summer 2027",
+          "jobLink": "https://careers.google.com/jobs/example-security",
+          "resumeFileName": "isaiah_brown_resume.pdf",
+          "status": "pending",
+          "respondedAt": null
+        },
+        "createdAt": "2026-12-15T20:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "participantIds": ["s4", "a1"],
+    "messages": [
+      {
+        "id": "m118",
+        "senderId": "s4",
+        "type": "text",
+        "body": "Hi Maria, I'm a mechanical engineering student thinking about moving into software. Did you ever consider a switch like that?",
+        "createdAt": "2026-12-10T16:00:00.000Z"
+      },
+      {
+        "id": "m119",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Lots of great engineers come from ME! Robotics software is a natural bridge. Happy to talk it through.",
+        "createdAt": "2026-12-10T20:10:00.000Z"
+      },
+      {
+        "id": "m120",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Moving from mechanical engineering into software.",
+        "invite": {
+          "start": "2027-01-08T18:00:00.000Z",
+          "end": "2027-01-08T18:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Moving from mechanical engineering into software.",
+          "meetingLink": "https://meet.google.com/sam-switch",
+          "status": "pending",
+          "respondedAt": null,
+          "meetingId": null
+        },
+        "createdAt": "2026-12-16T15:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "participantIds": ["s8", "a1"],
+    "messages": [
+      {
+        "id": "m121",
+        "senderId": "s8",
+        "type": "referral_request",
+        "body": "Hi Maria! Would you refer me for the product analytics internship?",
+        "referral": {
+          "company": "Google",
+          "role": "Product Analyst Intern, Summer 2027",
+          "jobLink": "https://careers.google.com/jobs/example-analyst",
+          "resumeFileName": "zoe_williams_resume.pdf",
+          "status": "declined",
+          "respondedAt": "2026-12-06T15:00:00.000Z"
+        },
+        "createdAt": "2026-12-04T17:00:00.000Z"
+      },
+      {
+        "id": "m122",
+        "senderId": "a1",
+        "type": "text",
+        "body": "I don't know that team well enough to refer you, sorry! Victor Huang on AlumNU is a PM at Google and would be a better fit.",
+        "createdAt": "2026-12-06T15:02:00.000Z"
+      },
+      {
+        "id": "m123",
+        "senderId": "s8",
+        "type": "text",
+        "body": "That makes sense, thank you for pointing me to Victor!",
+        "createdAt": "2026-12-06T15:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "participantIds": ["s7", "a1"],
+    "messages": [
+      {
+        "id": "m124",
+        "senderId": "s7",
+        "type": "text",
+        "body": "Hi Maria! I'm a computer engineering student. How did you decide between hardware and software?",
+        "createdAt": "2026-12-02T19:00:00.000Z"
+      },
+      {
+        "id": "m125",
+        "senderId": "a1",
+        "type": "coffee_invite",
+        "body": "Hardware vs. software careers.",
+        "invite": {
+          "start": "2026-12-08T21:00:00.000Z",
+          "end": "2026-12-08T21:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Hardware vs. software careers.",
+          "meetingLink": "https://meet.google.com/leo-hwsw",
+          "status": "accepted",
+          "respondedAt": "2026-12-03T15:10:00.000Z",
+          "meetingId": "mt12"
+        },
+        "createdAt": "2026-12-03T14:00:00.000Z"
+      },
+      {
+        "id": "m126",
+        "senderId": "s7",
+        "type": "text",
+        "body": "Thanks for the chat! I'm going to try a cloud co-op first.",
+        "createdAt": "2026-12-08T22:00:00.000Z"
+      },
+      {
+        "id": "m127",
+        "senderId": "a1",
+        "type": "text",
+        "body": "Sounds like a great plan. Keep me posted!",
+        "createdAt": "2026-12-09T13:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "participantIds": ["s1", "a15"],
+    "messages": [
+      {
+        "id": "m128",
+        "senderId": "s1",
+        "type": "referral_request",
+        "body": "Hi James! I saw your post about HubSpot co-ops. I'd love to be considered for the platform team.",
+        "referral": {
+          "company": "HubSpot",
+          "role": "Software Engineering Co-op, Platform (Summer 2027)",
+          "jobLink": "https://www.hubspot.com/careers/jobs/example-platform",
+          "resumeFileName": "alex_chen_resume.pdf",
+          "status": "pending",
+          "respondedAt": null
+        },
+        "createdAt": "2026-12-13T15:00:00.000Z"
+      },
+      {
+        "id": "m129",
+        "senderId": "a15",
+        "type": "text",
+        "body": "Thanks Alex! I'll review this week. Marcus mentioned you too, which helps.",
+        "createdAt": "2026-12-14T17:20:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "participantIds": ["s1", "a16"],
+    "messages": [
+      {
+        "id": "m130",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi Mei! I co-op'd on Wayfair's catalog team last spring. Do you have tips for turning a co-op into a return offer?",
+        "createdAt": "2026-12-07T14:00:00.000Z"
+      },
+      {
+        "id": "m131",
+        "senderId": "a16",
+        "type": "text",
+        "body": "Hi Alex! Fellow Wayfair co-op! Happy to share. Want to grab a virtual coffee?",
+        "createdAt": "2026-12-07T18:30:00.000Z"
+      },
+      {
+        "id": "m132",
+        "senderId": "a16",
+        "type": "coffee_invite",
+        "body": "Turning a co-op into a return offer.",
+        "invite": {
+          "start": "2026-12-10T20:00:00.000Z",
+          "end": "2026-12-10T20:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "Turning a co-op into a return offer.",
+          "meetingLink": "https://zoom.us/j/3141592653",
+          "status": "accepted",
+          "respondedAt": "2026-12-07T19:00:00.000Z",
+          "meetingId": "mt13"
+        },
+        "createdAt": "2026-12-07T18:32:00.000Z"
+      },
+      {
+        "id": "m133",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Thanks Mei, that was really useful. I'll reach out to my old manager this week.",
+        "createdAt": "2026-12-10T21:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "participantIds": ["s1", "a11"],
+    "messages": [
+      {
+        "id": "m134",
+        "senderId": "s1",
+        "type": "referral_request",
+        "body": "Hi Ethan! Would you refer me for the iOS co-op on your team?",
+        "referral": {
+          "company": "Apple",
+          "role": "iOS Engineering Co-op, Spring 2027",
+          "jobLink": "https://jobs.apple.com/example",
+          "resumeFileName": "alex_chen_resume.pdf",
+          "status": "declined",
+          "respondedAt": "2026-12-07T17:00:00.000Z"
+        },
+        "createdAt": "2026-12-05T16:00:00.000Z"
+      },
+      {
+        "id": "m135",
+        "senderId": "a11",
+        "type": "text",
+        "body": "Thanks for asking, Alex! This team needs shipped Swift apps, so I can't refer you yet. Build one small iOS app and ask me again next cycle.",
+        "createdAt": "2026-12-07T17:02:00.000Z"
+      },
+      {
+        "id": "m136",
+        "senderId": "s1",
+        "type": "text",
+        "body": "That's fair, thanks for the honest feedback! I'll start on one over winter break.",
+        "createdAt": "2026-12-07T18:10:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "participantIds": ["s1", "a17"],
+    "messages": [
+      {
+        "id": "m137",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi Omar! I saw Toast is hiring backend co-ops. What does the payments team work on day to day?",
+        "createdAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "id": "m138",
+        "senderId": "a17",
+        "type": "text",
+        "body": "Hey Alex! Mostly Java services that move money reliably. Let's talk live, it's easier.",
+        "createdAt": "2026-12-14T16:30:00.000Z"
+      },
+      {
+        "id": "m139",
+        "senderId": "a17",
+        "type": "coffee_invite",
+        "body": "What backend co-ops do on the Toast payments team.",
+        "invite": {
+          "start": "2027-01-12T19:00:00.000Z",
+          "end": "2027-01-12T19:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "What backend co-ops do on the Toast payments team.",
+          "meetingLink": "https://zoom.us/j/1618033988",
+          "status": "pending",
+          "respondedAt": null,
+          "meetingId": null
+        },
+        "createdAt": "2026-12-14T16:32:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c22",
+    "participantIds": ["s1", "a12"],
+    "messages": [
+      {
+        "id": "m140",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Hi Grace! I'm deciding between infrastructure and ML for my next co-op. How did you choose ML?",
+        "createdAt": "2026-12-03T17:00:00.000Z"
+      },
+      {
+        "id": "m141",
+        "senderId": "a12",
+        "type": "text",
+        "body": "Hi Alex! I liked that ML work is measurable. But infra skills are super valuable in ML too, so you can't really go wrong.",
+        "createdAt": "2026-12-04T15:00:00.000Z"
+      },
+      {
+        "id": "m142",
+        "senderId": "s1",
+        "type": "text",
+        "body": "That's reassuring, thanks Grace!",
+        "createdAt": "2026-12-04T15:40:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "c23",
+    "participantIds": ["s1", "a18"],
+    "messages": [
+      {
+        "id": "m143",
+        "senderId": "s1",
+        "type": "referral_request",
+        "body": "Hi Anika! Would you refer me for the SDE internship on AWS?",
+        "referral": {
+          "company": "Amazon",
+          "role": "Software Development Engineer Intern, Summer 2027",
+          "jobLink": "https://www.amazon.jobs/example",
+          "resumeFileName": "alex_chen_resume.pdf",
+          "status": "accepted",
+          "respondedAt": "2026-12-11T16:00:00.000Z"
+        },
+        "createdAt": "2026-12-08T14:00:00.000Z"
+      },
+      {
+        "id": "m144",
+        "senderId": "a18",
+        "type": "text",
+        "body": "Referral submitted! Amazon's online assessment usually arrives within two weeks.",
+        "createdAt": "2026-12-11T16:02:00.000Z"
+      },
+      {
+        "id": "m145",
+        "senderId": "a18",
+        "type": "coffee_invite",
+        "body": "How to prepare for Amazon's online assessment and leadership principles.",
+        "invite": {
+          "start": "2027-01-05T18:00:00.000Z",
+          "end": "2027-01-05T18:30:00.000Z",
+          "durationMinutes": 30,
+          "description": "How to prepare for Amazon's online assessment and leadership principles.",
+          "meetingLink": "https://chime.aws/example-anika",
+          "status": "accepted",
+          "respondedAt": "2026-12-11T17:00:00.000Z",
+          "meetingId": "mt14"
+        },
+        "createdAt": "2026-12-11T16:05:00.000Z"
+      },
+      {
+        "id": "m146",
+        "senderId": "s1",
+        "type": "text",
+        "body": "Thank you so much, Anika! Accepted.",
+        "createdAt": "2026-12-11T17:01:00.000Z"
       }
     ]
   }

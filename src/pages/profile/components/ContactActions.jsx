@@ -8,7 +8,7 @@ import { fullName } from '../../../utils/format'
  * Contact buttons on someone else's profile, each with a one-line description
  * of what happens (F-E1, F-E3, IR8). Prototype testers couldn't tell
  * "Request Coffee Chat" from "Send Message" (TF2), so:
- *   - everyone gets Send Message → /chat/:userId (handoff to Christina)
+ *   - everyone gets Send Message → /chat/:userId
  *   - only an alum viewing a student gets Schedule Coffee Chat → /schedule/:userId
  */
 function contactActionsFor(viewer, profile) {

@@ -6,9 +6,9 @@
     "title": "Open to giving referrals at Google",
     "body": "I can refer 2–3 students for Summer 2027 SWE internships. Message me with your resume and the role you're targeting.",
     "company": "Google",
-    "applyBy": "2026-12-15",
+    "applyBy": "2027-01-09",
     "tags": ["Software Engineering", "Internship"],
-    "createdAt": "2026-11-17T15:00:00.000Z"
+    "createdAt": "2026-12-01T15:00:00.000Z"
   },
   {
     "id": "p2",
@@ -17,9 +17,9 @@
     "title": "Spotify ML internship referrals",
     "body": "Our ML team is hiring interns. If you have recsys or NLP project experience, reach out.",
     "company": "Spotify",
-    "applyBy": "2026-12-05",
+    "applyBy": "2027-01-15",
     "tags": ["Machine Learning", "Internship"],
-    "createdAt": "2026-11-15T18:30:00.000Z"
+    "createdAt": "2026-11-28T18:30:00.000Z"
   },
   {
     "id": "p3",
@@ -29,7 +29,7 @@
     "body": "The #1 thing I look for in APM candidates: evidence you've shipped something end-to-end. Side projects count!",
     "company": "HubSpot",
     "tags": ["Product Management", "Advice"],
-    "createdAt": "2026-11-12T13:00:00.000Z"
+    "createdAt": "2026-11-24T13:00:00.000Z"
   },
   {
     "id": "p4",
@@ -38,9 +38,9 @@
     "title": "Datadog is hiring new grads in Boston",
     "body": "We're opening new-grad SWE roles on my team next month. Happy to do coffee chats beforehand.",
     "company": "Datadog",
-    "applyBy": "2026-12-20",
+    "applyBy": "2027-01-20",
     "tags": ["Software Engineering", "New Grad"],
-    "createdAt": "2026-11-10T16:45:00.000Z"
+    "createdAt": "2026-11-30T16:45:00.000Z"
   },
   {
     "id": "p5",
@@ -50,7 +50,7 @@
     "body": "Video of your robot working > photos of your robot. Keep clips under 30 seconds.",
     "company": "Boston Dynamics",
     "tags": ["Robotics", "Advice"],
-    "createdAt": "2026-11-05T11:00:00.000Z"
+    "createdAt": "2026-11-20T11:00:00.000Z"
   },
   {
     "id": "p6",
@@ -59,9 +59,9 @@
     "title": "Referrals for Microsoft SWE internships",
     "body": "I can refer a few students for Summer 2027 Azure internships. Send me your resume and the team you're interested in.",
     "company": "Microsoft",
-    "applyBy": "2026-12-10",
+    "applyBy": "2027-01-12",
     "tags": ["Software Engineering", "Internship"],
-    "createdAt": "2026-11-08T14:00:00.000Z"
+    "createdAt": "2026-11-26T14:00:00.000Z"
   },
   {
     "id": "p7",
@@ -70,19 +70,106 @@
     "title": "Apple is hiring iOS co-ops",
     "body": "Our performance team takes two co-ops each cycle. Happy to answer questions about the interview loop.",
     "company": "Apple",
-    "applyBy": "2026-12-18",
+    "applyBy": "2027-01-30",
     "tags": ["iOS", "Co-op"],
-    "createdAt": "2026-11-06T17:30:00.000Z"
+    "createdAt": "2026-11-22T17:30:00.000Z"
   },
   {
     "id": "p8",
     "authorId": "a13",
     "type": "referral",
     "title": "Tesla hardware co-op referrals",
-    "body": "Mechanical and electrical students: I can refer you for spring hardware co-ops in Austin. Portfolio required.",
+    "body": "Mechanical and electrical students: I can refer you for summer hardware co-ops in Austin. Portfolio required.",
     "company": "Tesla",
-    "applyBy": "2026-12-01",
+    "applyBy": "2027-01-08",
     "tags": ["Mechanical Engineering", "Co-op"],
-    "createdAt": "2026-11-03T12:00:00.000Z"
+    "createdAt": "2026-11-18T12:00:00.000Z"
+  },
+  {
+    "id": "p9",
+    "authorId": "a15",
+    "type": "referral",
+    "title": "HubSpot SWE and SRE co-op referrals",
+    "body": "My team is taking summer 2027 co-ops on the platform side. Send me your resume and a project you're proud of.",
+    "company": "HubSpot",
+    "applyBy": "2027-01-16",
+    "tags": ["Software Engineering", "Co-op"],
+    "createdAt": "2026-12-10T14:00:00.000Z"
+  },
+  {
+    "id": "p10",
+    "authorId": "a17",
+    "type": "hiring",
+    "title": "Toast is hiring backend co-ops",
+    "body": "We're hiring two backend co-ops for the payments team in Boston. Java or Kotlin experience is a plus.",
+    "company": "Toast",
+    "applyBy": "2027-01-23",
+    "tags": ["Backend", "Co-op"],
+    "createdAt": "2026-12-14T16:00:00.000Z"
+  },
+  {
+    "id": "p11",
+    "authorId": "a18",
+    "type": "referral",
+    "title": "Amazon SDE internship referrals",
+    "body": "I can refer students for Summer 2027 SDE internships on AWS. Send your resume and one project you're proud of.",
+    "company": "Amazon",
+    "applyBy": "2027-01-18",
+    "tags": ["Software Engineering", "Internship"],
+    "createdAt": "2026-12-05T15:00:00.000Z"
+  },
+  {
+    "id": "p12",
+    "authorId": "a20",
+    "type": "referral",
+    "title": "Datadog co-op referrals for infra-minded students",
+    "body": "Our metrics pipeline team takes co-ops each cycle. Go or Kubernetes experience is a plus.",
+    "company": "Datadog",
+    "applyBy": "2027-01-22",
+    "tags": ["Infrastructure", "Co-op"],
+    "createdAt": "2026-12-12T17:00:00.000Z"
+  },
+  {
+    "id": "p13",
+    "authorId": "a26",
+    "type": "hiring",
+    "title": "Microsoft Cambridge is hiring new grads",
+    "body": "Azure storage has several new-grad openings at the NERD center. Happy to answer questions.",
+    "company": "Microsoft",
+    "applyBy": "2027-01-25",
+    "tags": ["Software Engineering", "New Grad"],
+    "createdAt": "2026-12-08T14:30:00.000Z"
+  },
+  {
+    "id": "p14",
+    "authorId": "a34",
+    "type": "referral",
+    "title": "HubSpot UX design co-op referrals",
+    "body": "Design students: I can refer you for summer UX co-ops. Portfolio link required.",
+    "company": "HubSpot",
+    "applyBy": "2027-01-20",
+    "tags": ["Design", "Co-op"],
+    "createdAt": "2026-12-03T16:00:00.000Z"
+  },
+  {
+    "id": "p15",
+    "authorId": "a30",
+    "type": "referral",
+    "title": "Stripe software engineering internships",
+    "body": "I can refer a few students for Stripe's Summer 2027 internships. Tell me which product area excites you.",
+    "company": "Stripe",
+    "applyBy": "2027-01-14",
+    "tags": ["Software Engineering", "Internship"],
+    "createdAt": "2026-12-15T18:00:00.000Z"
+  },
+  {
+    "id": "p16",
+    "authorId": "a24",
+    "type": "advice",
+    "title": "What makes a frontend portfolio stand out",
+    "body": "One polished, accessible project beats five tutorials. Show keyboard support and how you tested it.",
+    "company": "Spotify",
+    "tags": ["Frontend", "Advice"],
+    "createdAt": "2026-12-09T13:00:00.000Z"
   }
 ]

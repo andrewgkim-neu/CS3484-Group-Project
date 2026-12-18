@@ -1,4 +1,5 @@
-# Runs on every push and pull request: lint, tests, and a production build.
+# Runs on every push and pull request: lint, tests (with coverage), and a
+# production build, on both Node versions we support.
 # A red ❌ on a PR means something is broken. Click "Details" to see what.
 name: CI
 
@@ -10,13 +11,25 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    name: check (Node ${{ matrix.node-version }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run test:run
+      # Same tests as `npm run test:run`, plus a coverage report.
+      - run: npm run test:coverage
       - run: npm run build
+      # The HTML coverage report, downloadable from the run's Summary page.
+      - if: matrix.node-version == 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/

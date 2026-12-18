@@ -1,4 +1,4 @@
-// Lok Ye: your own profile and inline editing (/me, /me/edit).
+// Your own profile and inline editing (/me, /me/edit).
 // Requirements F-E6 – F-E11 in docs/REQUIREMENTS.md.
 
 import { screen, waitFor, within } from '@testing-library/react'

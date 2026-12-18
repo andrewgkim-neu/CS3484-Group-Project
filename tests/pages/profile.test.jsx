@@ -1,4 +1,4 @@
-// Lok Ye: viewing someone else's profile (/profile/:userId).
+// Viewing someone else's profile (/profile/:userId).
 // Requirements F-E1 – F-E5 and F-D8 in docs/REQUIREMENTS.md.
 
 import { screen, waitFor, within } from '@testing-library/react'
@@ -122,7 +122,7 @@ describe('F-E4–F-E5 Hidden and missing profiles', () => {
     expect(screen.getByRole('link', { name: 'Go home' })).toHaveAttribute('href', '/home')
   })
 
-  it('opening your own profile id goes to My Profile', async () => {
+  it('F-F10: opening your own profile id goes to My Profile', async () => {
     renderApp('/profile/s1', { as: 's1' })
     await expectPath('/me')
   })

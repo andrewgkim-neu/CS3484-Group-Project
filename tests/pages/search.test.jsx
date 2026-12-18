@@ -1,4 +1,4 @@
-// Lok Ye: alumni search page (/search). Requirements F-D1 – F-D9 in docs/REQUIREMENTS.md.
+// Alumni search page (/search). Requirements F-D1 – F-D9 in docs/REQUIREMENTS.md.
 
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'

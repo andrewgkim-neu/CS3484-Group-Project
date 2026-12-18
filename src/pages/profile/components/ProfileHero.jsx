@@ -3,7 +3,7 @@ import { ROLES } from '../../../constants'
 import { fullName } from '../../../utils/format'
 
 /**
- * Header of My Profile (Final Prototype, "Jordan Mitchell" / "Lok Ye Young"):
+ * Header of My Profile (as in the Final Prototype):
  * photo, name (the page's single <h1>), email, and a row of chips: class year,
  * major(s), current role, and networking status.
  */

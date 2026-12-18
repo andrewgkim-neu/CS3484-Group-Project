@@ -1,4 +1,4 @@
-// Interface and cross-page requirements: F-D10, DR8, IR8, IR12.
+// Interface and cross-page requirements: F-D10, DR8, IR8, IR12, IR15.
 
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -108,4 +108,38 @@ describe('IR12 One h1 per page, and the tab names the page', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     view.unmount()
   })
+})
+
+describe('IR15 Images and icon-only buttons have text alternatives', () => {
+  const pages = [
+    ['/home', 's1'],
+    ['/home', 'a1'],
+    ['/search', 's1'],
+    ['/profile/a1', 's1'],
+    ['/me', 's1'],
+    ['/chat/a1', 's1'],
+    ['/calendar', 's1'],
+    ['/settings', 's1'],
+  ]
+
+  it.each(pages)(
+    'IR15: on %s (as %s) every button and link has a name, and every image has alt text',
+    async (path, as) => {
+      const view = renderApp(path, { as })
+      await waitFor(() => expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1))
+      // Wait for the page's data to finish loading.
+      await waitFor(() => expect(screen.queryByRole('status', { name: /loading/i })).toBeNull())
+
+      for (const control of [...screen.getAllByRole('button'), ...screen.getAllByRole('link')]) {
+        expect(control).toHaveAccessibleName()
+      }
+      // <img> needs an alt attribute: the person's name, or "" when it is decorative.
+      for (const img of document.querySelectorAll('img')) expect(img).toHaveAttribute('alt')
+      // Initials avatars sit beside the name, so screen readers skip them.
+      for (const avatar of document.querySelectorAll('span.avatar')) {
+        expect(avatar).toHaveAttribute('aria-hidden', 'true')
+      }
+      view.unmount()
+    },
+  )
 })

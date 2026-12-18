@@ -4,7 +4,7 @@
 //   <Button to={paths.chat(alum.id)}>Message</Button>
 //   navigate(paths.profile(user.id))
 //
-// HANDOFF CONTRACT (Lok Ye → Christina):
+// How pages hand off to each other through the URL:
 //   Message button        → paths.chat(otherUserId)      e.g. /chat/a1
 //   Schedule Coffee Chat   → paths.schedule(studentId)   e.g. /schedule/s1
 //   (alumni viewing a student; only alumni can open /schedule, see F-G5)

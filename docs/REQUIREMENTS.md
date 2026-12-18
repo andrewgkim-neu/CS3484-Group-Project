@@ -2,6 +2,8 @@
 
 This is Part 4 of our Requirements Specification report. It is the contract the finished interface is tested against. The state diagrams it cites (D1–D3) are in the report.
 
+> **This is the specification as submitted on 2026-11-20.** We kept it unchanged so it can be compared with what we built. Since then we revised 17 requirements and added 8 (F-A10–F-A12, F-C8, F-C9, F-F10, IR14, IR15). Every change, with its reason, is in **[Changelog.md](../Changelog.md)**. Which tests cover each requirement now, including the added ones, is in **[Testing.md](../Testing.md#what-is-tested)**. The ✅ marks and "How to test" plans below date from submission.
+
 Every requirement below is written as **[Trigger / Condition] → [Observable Behavior]**. Each one can be confirmed or refuted by a test.
 
 **How to read the tables**

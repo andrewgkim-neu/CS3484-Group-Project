@@ -9,24 +9,24 @@ import { paths } from './routes'
 
 import NotFoundPage from './pages/NotFoundPage'
 import StyleguidePage from './pages/StyleguidePage'
-// Aidan: auth + onboarding
+// Log in, sign up, onboarding
 import AlumniOnboardingPage from './pages/auth/AlumniOnboardingPage'
 import LoginPage from './pages/auth/LoginPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import SignupPage from './pages/auth/SignupPage'
 import StudentOnboardingPage from './pages/auth/StudentOnboardingPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
-// Kevin: home + posts
+// Landing, home, posts
 import CreatePostPage from './pages/home/CreatePostPage'
 import HomePage from './pages/home/HomePage'
 import PostPage from './pages/home/PostPage'
 import LandingPage from './pages/landing/LandingPage'
-// Lok Ye: search + profiles
+// Search and profiles
 import EditProfilePage from './pages/profile/EditProfilePage'
 import MyProfilePage from './pages/profile/MyProfilePage'
 import ProfilePage from './pages/profile/ProfilePage'
 import SearchPage from './pages/search/SearchPage'
-// Christina: messaging + calendar
+// Messaging and calendar
 import CalendarPage from './pages/calendar/CalendarPage'
 import ScheduleCoffeePage from './pages/calendar/ScheduleCoffeePage'
 import ChatPage from './pages/chat/ChatPage'
